@@ -1,7 +1,10 @@
+import { locale, subscribeLocale, tr } from "./i18n";
 import React, {
   useEffect,
   useLayoutEffect,
   useState,
+  useSyncExternalStore,
+  useRef,
   lazy,
   Suspense,
 } from "react";
@@ -12,6 +15,7 @@ import Home from "./Home";
 import { Range } from "./Range";
 import "./style.css";
 import "./pages.css";
+import "./mobile.css";
 const Configuration = lazy(() => import("./Configuration"));
 const Stories = () => import("./Stories");
 const ModelDetail = lazy(() =>
@@ -59,14 +63,16 @@ function Page({ route }: { route: string }) {
   }
 }
 function App() {
+  const language = useSyncExternalStore(subscribeLocale, locale);
   const [route, setRoute] = useState(current);
+  const positions = useRef(new Map<number, number>());
   useEffect(() => {
     const go = () => setRoute(current());
     window.addEventListener("hashchange", go);
     return () => window.removeEventListener("hashchange", go);
   }, []);
   useLayoutEffect(() => {
-    window.scrollTo(0, 0);
+    document.documentElement.lang = language;
     const name =
       cars.find((c) => "models/" + c.id === route)?.name ||
       sections.find((s) => s.route === route)?.name ||
@@ -77,10 +83,30 @@ function App() {
         } as Record<string, string>
       )[route];
     document.title = name
-      ? name + " | Audi — Form and Motion"
-      : "Audi — Form and Motion";
+      ? tr(name) + " | " + tr("Audi — Form and Motion")
+      : tr("Audi — Form and Motion");
+  }, [route, language]);
+  useLayoutEffect(() => {
+    // Hash links create history entries. Back/forward reuses the saved entry.
+    history.scrollRestoration = "manual";
+    const entry = history.state?.audiEntry ?? performance.timeOrigin + performance.now();
+    history.replaceState({ ...history.state, audiEntry: entry }, "");
+    const top = positions.current.get(entry) ?? 0;
+    const remember = () => positions.current.set(entry, window.scrollY);
+    const restore = () => {
+      window.scrollTo(0, top);
+      if (window.scrollY >= top - 1) observer.disconnect();
+    };
+    const observer = new ResizeObserver(restore);
+    observer.observe(document.body);
+    restore();
+    window.addEventListener("scroll", remember, { passive: true });
     if (route)
       document.getElementById("main-content")?.focus({ preventScroll: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", remember);
+    };
   }, [route]);
   return (
     <>
@@ -92,14 +118,14 @@ function App() {
           document.getElementById("main-content")?.focus();
         }}
       >
-        Skip to content
+        {tr("Skip to content")}
       </a>
       <Header route={route} />
       <main id="main-content" tabIndex={-1} key={route}>
         <Suspense
           fallback={
             <div className="loader" role="status">
-              Loading the collection…
+              {tr("Loading the collection…")}
             </div>
           }
         >

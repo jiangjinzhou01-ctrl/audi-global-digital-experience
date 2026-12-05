@@ -1,7 +1,29 @@
-import { useState } from "react";
-import { cars, carImage, link } from "./data";
-import { Eyebrow, Icon, useSwipe } from "./ui";
+import { tr } from "./i18n";
+import { useCompact } from "./useCompact";
+import { useState, type ReactNode } from "react";
+import { cars, asset, carImage, link } from "./data";
+import { Eyebrow, Icon, useSwipe, useDialog } from "./ui";
 const types = ["All models", "Saloon", "SUV", "Gran turismo", "Roadster"];
+function FilterSheet({
+  close,
+  children,
+}: {
+  close: () => void;
+  children: ReactNode;
+}) {
+  const ref = useDialog(close);
+  return (
+    <dialog className="filter-sheet" aria-label={tr("Model filters")} ref={ref}>
+      <div className="sheet-head">
+        <h2>{tr("Model filters")}</h2>
+        <button onClick={close} aria-label={tr("Close panel")}>
+          <Icon name="close" />
+        </button>
+      </div>
+      {children}
+    </dialog>
+  );
+}
 export function Range({
   page = false,
   initial = "All models",
@@ -9,6 +31,9 @@ export function Range({
   page?: boolean;
   initial?: string;
 }) {
+  const phone = useCompact();
+  const [sheet, setSheet] = useState(false),
+    [direction, setDirection] = useState(1);
   const [type, setType] = useState(initial),
     [power, setPower] = useState("All"),
     [family, setFamily] = useState("All"),
@@ -22,6 +47,7 @@ export function Range({
     ),
     c = list[index] || list[0];
   const step = (n: number) => {
+      setDirection(n);
       if (list.length) setIndex((index + n + list.length) % list.length);
     },
     swipe = useSwipe(step);
@@ -32,6 +58,66 @@ export function Range({
     setFamily("All");
     setIndex(0);
   }
+  const fields = (
+    <div className="filter-row">
+      {phone && (
+        <label>
+          {tr("Body style")}
+          <select
+            value={type}
+            onChange={(e) => {
+              setType(e.target.value);
+              setIndex(0);
+            }}
+          >
+            {types.map((x) => (
+              <option value={x} key={x}>
+                {tr(x)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <label>
+        {tr("Powertrain")}
+        <select
+          aria-label={tr("Powertrain")}
+          value={power}
+          onChange={(e) => {
+            setPower(e.target.value);
+            setIndex(0);
+          }}
+        >
+          {["All", "Electric", "Combustion"].map((x) => (
+            <option key={x} value={x}>
+              {tr(x)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        {tr("Series")}
+        <select
+          aria-label={tr("Series")}
+          value={family}
+          onChange={(e) => {
+            setFamily(e.target.value);
+            setIndex(0);
+          }}
+        >
+          {["All", "A", "Q", "RS", "Concept"].map((x) => (
+            <option key={x} value={x}>
+              {tr(x)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button className="plain-link" onClick={reset}>
+        {tr("Reset filters")}
+      </button>
+      <span className="metadata">{tr(list.length + " models")}</span>
+    </div>
+  );
   return (
     <section
       className={"range section-pad " + (page ? "range-page" : "")}
@@ -39,102 +125,101 @@ export function Range({
     >
       <div className="section-heading">
         <div>
-          <Eyebrow>Model range</Eyebrow>
-          <Head>Explore the range.</Head>
+          <Eyebrow>{tr("Model range")}</Eyebrow>
+          <Head>{tr("Explore the range.")}</Head>
         </div>
         {!page && (
           <a href={link("models")} className="underlink">
-            View all models
+            {tr("View all models")}
           </a>
         )}
       </div>
       <div className="range-toolbar">
-        <div className="range-tabs" role="group" aria-label="Body style">
-          {types.map((t) => (
-            <button
-              key={t}
-              aria-pressed={t === type}
-              className={type === t ? "active" : ""}
-              onClick={() => {
-                setType(t);
-                setIndex(0);
-              }}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+        {phone ? (
+          <span className="range-selection">
+            {tr(
+              [type, power, family]
+                .filter((x, i) => i === 0 || x !== "All")
+                .join(" / "),
+            )}
+          </span>
+        ) : (
+          <div
+            className="range-tabs"
+            role="group"
+            aria-label={tr("Body style")}
+          >
+            {types.map((t) => (
+              <button
+                key={t}
+                aria-pressed={t === type}
+                className={type === t ? "active" : ""}
+                onClick={() => {
+                  setType(t);
+                  setIndex(0);
+                }}
+              >
+                {tr(t)}
+              </button>
+            ))}
+          </div>
+        )}
         <button
           className={"filter-button " + (filters ? "filter-open" : "")}
-          aria-expanded={filters}
-          onClick={() => setFilters(!filters)}
+          aria-expanded={phone ? sheet : filters}
+          onClick={() => (phone ? setSheet(true) : setFilters(!filters))}
         >
           <Icon name="sliders" size={16} />
-          Filters{(power !== "All" || family !== "All") && <b>•</b>}
+          {tr("Filters")}
+          {(power !== "All" || family !== "All" || type !== "All models") && (
+            <b aria-hidden="true">•</b>
+          )}
         </button>
       </div>
-      {filters && (
-        <div className="filter-row">
-          <label>
-            Powertrain
-            <select
-              aria-label="Powertrain"
-              value={power}
-              onChange={(e) => {
-                setPower(e.target.value);
-                setIndex(0);
-              }}
-            >
-              {["All", "Electric", "Combustion"].map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Series
-            <select
-              aria-label="Series"
-              value={family}
-              onChange={(e) => {
-                setFamily(e.target.value);
-                setIndex(0);
-              }}
-            >
-              {["All", "A", "Q", "RS", "Concept"].map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </select>
-          </label>
-          <button className="plain-link" onClick={reset}>
-            Reset filters
-          </button>
-          <span className="metadata">{list.length} models</span>
-        </div>
-      )}
+      {phone
+        ? sheet && (
+            <FilterSheet close={() => setSheet(false)}>
+              {fields}
+              <button
+                className="button primary"
+                onClick={() => setSheet(false)}
+              >
+                {tr("View results")}
+              </button>
+            </FilterSheet>
+          )
+        : filters && fields}
       {c ? (
         <>
           <div
             className={
               "showroom " + (c.id === "concept-c" ? "concept-showroom" : "")
             }
+            data-direction={direction}
             {...swipe}
           >
-            <div className="showroom-copy" key={c.id + "text"}>
+            <div className="showroom-copy">
               <span className="metadata">
-                {c.family === "Concept"
-                  ? "Concept study"
-                  : c.power + " / " + c.shape}
+                {tr(
+                  c.family === "Concept"
+                    ? "Concept study"
+                    : c.power + " / " + c.shape,
+                )}
               </span>
-              <h3>{c.name}</h3>
-              <p>{c.line}</p>
+              <h3>{tr(c.name)}</h3>
+              <p>{tr(c.line)}</p>
               <a className="underlink" href={link("models/" + c.id)}>
-                Explore model
+                {tr("Explore model")}
               </a>
             </div>
             <img
               key={c.id}
-              src={carImage(c)}
-              alt={c.caption}
+              src={
+                phone && c.id === "concept-c"
+                  ? asset("concept-c-cut.webp")
+                  : carImage(c)
+              }
+              alt={tr(c.caption)}
               loading="lazy"
               className="showroom-car"
             />
@@ -145,14 +230,14 @@ export function Range({
               </span>
               <div className="step-controls">
                 <button
-                  aria-label="Previous model"
+                  aria-label={tr("Previous model")}
                   disabled={list.length < 2}
                   onClick={() => step(-1)}
                 >
                   <Icon name="prev" size={15} />
                 </button>
                 <button
-                  aria-label="Next model"
+                  aria-label={tr("Next model")}
                   disabled={list.length < 2}
                   onClick={() => step(1)}
                 >
@@ -161,29 +246,32 @@ export function Range({
               </div>
             </div>
           </div>
-          <div className="model-rail" aria-label="Choose a model">
-            {list.map((m, i) => (
-              <button
-                key={m.id}
-                onClick={() => setIndex(i)}
-                className={i === index ? "active" : ""}
-                aria-pressed={i === index}
-              >
-                {m.name.replace("Audi ", "")}
-                {m.family === "Concept" && <small>Study</small>}
-              </button>
-            ))}
-          </div>
+          {!phone && (
+            <div className="model-rail" aria-label={tr("Choose a model")}>
+              {list.map((m, i) => (
+                <button
+                  key={m.id}
+                  onClick={() => setIndex(i)}
+                  className={i === index ? "active" : ""}
+                  aria-pressed={i === index}
+                >
+                  {tr(m.name.replace("Audi ", ""))}
+                  {m.family === "Concept" && <small>{tr("Study")}</small>}
+                </button>
+              ))}
+            </div>
+          )}
         </>
       ) : (
         <div className="empty-range">
-          <h3>No matching models</h3>
+          <h3>{tr("No matching models")}</h3>
           <p>
-            Change the body style, powertrain or series to explore another
-            combination.
+            {tr(
+              "Change the body style, powertrain or series to explore another combination.",
+            )}
           </p>
           <button className="button primary" onClick={reset}>
-            Show all models
+            {tr("Show all models")}
           </button>
         </div>
       )}

@@ -1,3 +1,4 @@
+import { tr } from "./i18n";
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { asset, link } from "./data";
@@ -194,9 +195,10 @@ export function Stats() {
   return (
     <section
       data-tone="dark"
-      aria-label="RS e-tron GT performance specifications"
+      aria-label={tr("RS e-tron GT performance specifications")}
       className="stats"
     >
+      <div className="spec-model">{tr("RS e-tron GT performance")}</div>
       {[
         ["bolt", "680", "kW", "Peak power with launch control"],
         ["timer", "2.5", "s", "Acceleration 0–100 km/h"],
@@ -210,7 +212,7 @@ export function Stats() {
               {val}
               <small>{unit}</small>
             </span>
-            <span className="stat-label">{label}</span>
+            <span className="stat-label">{tr(label)}</span>
           </div>
         </div>
       ))}

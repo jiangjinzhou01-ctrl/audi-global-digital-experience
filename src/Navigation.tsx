@@ -1,3 +1,5 @@
+import { useCompact } from "./useCompact";
+import { tr, locale, setLocale, toChinese } from "./i18n";
 import { useEffect, useState } from "react";
 import { cars, carImage, sections, link, disclaimer } from "./data";
 import { Rings, Icon, useDialog } from "./ui";
@@ -15,20 +17,21 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
     ...sections.map((s) => ({ ...s, tag: "Explore Audi" })),
   ];
   const hits = entries.filter((e) =>
-    (e.name + " " + e.tag + " " + e.route)
+    [e.name, e.tag, e.route, toChinese(e.name), toChinese(e.tag)]
+      .join(" ")
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
   );
   return (
     <dialog
-      aria-label={
+      aria-label={tr(
         {
           models: "Model collection",
           menu: "Site menu",
           search: "Search Audi",
           region: "Language and region",
-        }[type]
-      }
+        }[type],
+      )}
       className={"nav-dialog " + type}
       ref={ref}
       onClick={(e) => {
@@ -37,13 +40,13 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
     >
       <div className="dialog-body">
         <div className="dialog-head">
-          <a href="#/" aria-label="Audi home" onClick={onClose}>
+          <a href="#/" aria-label={tr("Audi home")} onClick={onClose}>
             <Rings />
           </a>
           <button
             className="icon-button"
             onClick={onClose}
-            aria-label="Close panel"
+            aria-label={tr("Close panel")}
           >
             <Icon name="close" />
           </button>
@@ -51,9 +54,9 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
         {type === "models" && (
           <div className="mega">
             <div>
-              <h2>Models</h2>
+              <h2>{tr("Models")}</h2>
               <a className="text-link" href={link("models")} onClick={onClose}>
-                View all models
+                {tr("View all models")}
               </a>
               <div className="mega-list">
                 {cars.map((c, i) => (
@@ -64,87 +67,103 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
                     onMouseEnter={() => setHover(i)}
                     onClick={onClose}
                   >
-                    {c.name}
-                    {c.family === "Concept" && <small>Design study</small>}
+                    {tr(c.name)}
+                    {c.family === "Concept" && (
+                      <small>{tr("Design study")}</small>
+                    )}
                   </a>
                 ))}
               </div>
             </div>
             <div className="mega-visual">
-              <img src={carImage(cars[hover])} alt={cars[hover].name} />
-              <span>{cars[hover].caption}</span>
+              <img src={carImage(cars[hover])} alt={tr(cars[hover].name)} />
+              <span>{tr(cars[hover].caption)}</span>
             </div>
           </div>
         )}
         {type === "menu" && (
           <div className="menu-grid">
-            <nav aria-label="Full navigation">
+            <nav aria-label={tr("Full navigation")}>
               {sections.map((s) => (
                 <a key={s.route} href={link(s.route)} onClick={onClose}>
-                  {s.name}
+                  {tr(s.name)}
                 </a>
               ))}
             </nav>
             <div className="menu-secondary">
-              <p>Model collection</p>
+              <p>{tr("Model collection")}</p>
               {cars.map((c) => (
                 <a key={c.id} href={link("models/" + c.id)} onClick={onClose}>
-                  {c.name}
+                  {tr(c.name)}
                 </a>
               ))}
               <a className="mini-link" href={link("about")} onClick={onClose}>
-                About this design study
+                {tr("About this design study")}
               </a>
             </div>
           </div>
         )}
         {type === "search" && (
           <div className="search-content">
-            <h2>Search Audi</h2>
+            <h2>{tr("Search Audi")}</h2>
             <div className="search-box">
               <Icon name="search" size={28} />
               <input
                 autoFocus
-                aria-label="Search models, technology and stories"
-                placeholder="Search models, technology and stories"
+                aria-label={tr("Search models, technology and stories")}
+                placeholder={tr("Search models, technology and stories")}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
               {query && (
-                <button aria-label="Clear search" onClick={() => setQuery("")}>
+                <button
+                  aria-label={tr("Clear search")}
+                  onClick={() => setQuery("")}
+                >
                   <Icon name="close" />
                 </button>
               )}
             </div>
             <p className="metadata" aria-live="polite">
-              {query ? hits.length + " results" : "Explore the collection"}
+              {tr(query ? hits.length + " results" : "Explore the collection")}
             </p>
             <div className="search-results">
               {(query ? hits : hits.slice(0, 6)).map((e) => (
                 <a href={link(e.route)} key={e.route} onClick={onClose}>
-                  {e.name}
-                  <small>{e.tag}</small>
+                  {tr(e.name)}
+                  <small>{tr(e.tag)}</small>
                 </a>
               ))}
             </div>
-            {!hits.length && <p>Try a model name, “electric” or “design”.</p>}
+            {!hits.length && (
+              <p>{tr("Try a model name, “electric” or “design”.")}</p>
+            )}
           </div>
         )}
         {type === "region" && (
           <div className="region-content">
-            <h2>Language & region</h2>
-            <p>This design study is presented in English.</p>
-            <div className="region-row">
-              Global · English <Icon name="check" />
-            </div>
-            <p className="metadata">Official Audi websites</p>
+            <h2>{tr("Language & region")}</h2>
+            {(["en", "zh-CN"] as const).map((code) => (
+              <button
+                key={code}
+                className="region-row"
+                lang={code}
+                aria-pressed={locale() === code}
+                onClick={() => setLocale(code)}
+              >
+                {code === "en" ? "English" : "简体中文"}
+                {locale() === code && <Icon name="check" />}
+              </button>
+            ))}
+            <p className="metadata">{tr("Official Audi websites")}</p>
             <a
               className="region-row"
               href="https://www.audi.de/de/"
               target="_blank"
               rel="noreferrer"
             >
-              Deutschland · Deutsch <Icon name="external" />
+              {tr("Deutschland · Deutsch ")}
+              <Icon name="external" />
             </a>
             <a
               className="region-row"
@@ -152,7 +171,8 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
               target="_blank"
               rel="noreferrer"
             >
-              Worldwide · English <Icon name="external" />
+              {tr("Worldwide · English ")}
+              <Icon name="external" />
             </a>
           </div>
         )}
@@ -162,12 +182,14 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
 }
 export function Header({ route }: { route: string }) {
   const [open, setOpen] = useState<Panel | null>(null),
-    [dark, setDark] = useState(false);
+    [dark, setDark] = useState(false),
+    [atTop, setAtTop] = useState(true);
   useEffect(() => {
     setOpen(null);
     let id = 0;
     const read = () => {
       id = 0;
+      setAtTop(window.scrollY < 12);
       setDark(
         window.scrollY > 70 &&
           Array.from(document.querySelectorAll('[data-tone="dark"]')).some(
@@ -193,23 +215,26 @@ export function Header({ route }: { route: string }) {
   }, [route]);
   return (
     <>
-      <header className={"header " + (dark ? "header-dark" : "")}>
+      <header
+        data-cover={(route === "" && atTop) || undefined}
+        className={"header " + (dark ? "header-dark" : "")}
+      >
         <div className="nav-wrap">
           <a
             href="#/"
-            aria-label="Audi home"
+            aria-label={tr("Audi home")}
             className="brand"
             onClick={() => window.scrollTo(0, 0)}
           >
             <Rings />
           </a>
-          <nav className="topnav" aria-label="Main navigation">
+          <nav className="topnav" aria-label={tr("Main navigation")}>
             <button
               aria-haspopup="dialog"
               onClick={() => setOpen("models")}
               className={route.startsWith("models") ? "selected" : ""}
             >
-              Models
+              {tr("Models")}
             </button>
             {sections.slice(1, 5).map((s) => (
               <a
@@ -217,14 +242,24 @@ export function Header({ route }: { route: string }) {
                 className={route === s.route ? "selected" : ""}
                 href={link(s.route)}
               >
-                {s.name}
+                {tr(s.name)}
               </a>
             ))}
           </nav>
           <div className="nav-actions">
             <button
+              className="language-toggle"
+              lang={locale() === "en" ? "zh-CN" : "en"}
+              aria-label={
+                locale() === "en" ? "切换为简体中文" : "Switch to English"
+              }
+              onClick={() => setLocale(locale() === "en" ? "zh-CN" : "en")}
+            >
+              {locale() === "en" ? "中文" : "EN"}
+            </button>
+            <button
               className="icon-button"
-              aria-label="Search"
+              aria-label={tr("Search")}
               onClick={() => setOpen("search")}
             >
               <Icon name="search" size={22} />
@@ -232,7 +267,7 @@ export function Header({ route }: { route: string }) {
             <span />
             <button
               className="icon-button"
-              aria-label="Open menu"
+              aria-label={tr("Open menu")}
               onClick={() => setOpen("menu")}
             >
               <Icon name="menu" size={24} />
@@ -245,10 +280,11 @@ export function Header({ route }: { route: string }) {
   );
 }
 export function Footer() {
+  const phone = useCompact();
   return (
     <footer data-tone="dark">
       <div className="foot-top">
-        <a className="brand" href="#/" aria-label="Audi home">
+        <a className="brand" href="#/" aria-label={tr("Audi home")}>
           <Rings />
         </a>
         <button
@@ -263,7 +299,8 @@ export function Footer() {
             })
           }
         >
-          Back to top <span>↑</span>
+          {tr("Back to top ")}
+          <span>↑</span>
         </button>
       </div>
       <div className="footer-cols">
@@ -286,37 +323,50 @@ export function Footer() {
             ["About this study", "about"],
             ["Image credits", "credits"],
           ],
-        ].map((col) => (
-          <div key={col[0][0]}>
-            <h3>
-              <a href={link(col[0][1])}>{col[0][0]}</a>
-            </h3>
-            {col.slice(1).map(([t, h]) => (
-              <a key={h} href={link(h)}>
-                {t}
-              </a>
-            ))}
-          </div>
-        ))}
+        ].map(([group, ...links]) => {
+          const items = links.map(([title, route]) => (
+            <a href={link(route)} key={route}>
+              {tr(title)}
+            </a>
+          ));
+          return phone ? (
+            <details key={group[0]}>
+              <summary>
+                {tr(group[0])}
+                <Icon name="down" size={16} />
+              </summary>
+              {items}
+            </details>
+          ) : (
+            <div key={group[0]}>
+              <h3>
+                <a href={link(group[1])}>{tr(group[0])}</a>
+              </h3>
+              {items}
+            </div>
+          );
+        })}
         <div>
-          <h3>Contact</h3>
+          <h3>{tr("Contact")}</h3>
           <a
             href="https://www.audi.com/en/contact/"
             target="_blank"
             rel="noreferrer"
           >
-            Contact Audi <Icon name="external" size={12} />
+            {tr("Contact Audi ")}
+            <Icon name="external" size={12} />
           </a>
           <button
             onClick={() => window.dispatchEvent(new Event("region-open"))}
           >
-            <Icon name="globe" size={16} /> Global / English
+            <Icon name="globe" size={16} />
+            {tr(" Global / English")}
           </button>
         </div>
       </div>
       <div className="foot-bottom">
-        <span>{disclaimer}</span>
-        <a href={link("about")}>Legal & privacy</a>
+        <span>{tr(disclaimer)}</span>
+        <a href={link("about")}>{tr("Legal & privacy")}</a>
       </div>
     </footer>
   );

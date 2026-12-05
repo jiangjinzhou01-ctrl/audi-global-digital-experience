@@ -1,3 +1,5 @@
+import { tr, locale } from "./i18n";
+import { useCompact } from "./useCompact";
 import { useEffect, useState, useRef, lazy, Suspense } from "react";
 import { asset, link } from "./data";
 import { Eyebrow, Icon, Btn, Stats, useSwipe, Photo } from "./ui";
@@ -11,6 +13,7 @@ const stories = [
     copy: "The Audi RS e-tron GT performance.",
     image: "hero-desktop.webp",
     mobile: "hero-mobile.webp",
+    poster: "poster-rs.webp",
     alt: "Bedford green Audi RS e-tron GT performance in a concrete pavilion",
     to: "models/rs-gt",
     action: "Explore the model",
@@ -23,6 +26,7 @@ const stories = [
     copy: "Explore the Audi Q6 e-tron.",
     image: "cockpit.webp",
     mobile: "cockpit.webp",
+    poster: "poster-q6.webp",
     alt: "Q6 e-tron cockpit with curved panoramic display",
     to: "models/q6",
     action: "Explore the model",
@@ -35,6 +39,7 @@ const stories = [
     copy: "A new design language. The Audi Concept C.",
     image: "concept-c.webp",
     mobile: "concept-c.webp",
+    poster: "poster-concept.webp",
     alt: "Silver Audi Concept C in an architectural exhibition space",
     to: "models/concept-c",
     action: "Explore Concept C",
@@ -42,11 +47,13 @@ const stories = [
     secondName: "Discover Audi design",
   },
 ];
-function Hero() {
+function Hero({ onStory }: { onStory: (index: number) => void }) {
+  const phone = useCompact();
   const [i, setI] = useState(0),
     [paused, setPaused] = useState(false),
     hero = useRef<HTMLElement>(null),
     s = stories[i];
+  useEffect(() => onStory(i), [i, onStory]);
   const step = (n: number) => setI((i + n + stories.length) % stories.length),
     swipe = useSwipe(step);
   useEffect(() => {
@@ -70,33 +77,92 @@ function Hero() {
       cancelAnimationFrame(frame);
     };
   }, [paused]);
+  if (phone)
+    return (
+      <section
+        className={"poster poster-" + i}
+        aria-label={tr("Featured stories")}
+        aria-roledescription={tr("carousel")}
+        {...swipe}
+      >
+        <div
+          className="poster-art"
+          key={s.to}
+          style={{ backgroundImage: "url(" + asset(s.poster) + ")" }}
+        >
+          <img
+            src={asset(s.poster)}
+            alt={tr(
+              ["RS e-tron GT performance", "Audi Q6 e-tron", "Audi Concept C"][
+                i
+              ],
+            )}
+            fetchPriority="high"
+          />
+        </div>
+        <div className="poster-heading">
+          <Eyebrow sport={i === 0}>{tr(s.tag)}</Eyebrow>
+          <h1>
+            {locale() === "zh-CN" && i === 0 ? (
+              <>
+                进取，
+                <br />
+                至纯之形。
+              </>
+            ) : (
+              tr(s.title.join(" "))
+            )}
+          </h1>
+          <p>{tr(s.copy)}</p>
+        </div>
+        <div className="poster-foot">
+          <div className="poster-pager">
+            <span>0{i + 1} / 03</span>
+            {stories.map((item, n) => (
+              <button
+                key={item.to}
+                onClick={() => setI(n)}
+                aria-label={tr("Show " + item.tag + " story")}
+                aria-pressed={n === i}
+              >
+                <i />
+              </button>
+            ))}
+          </div>
+          <div className="poster-actions">
+            <Btn to={s.to}>{tr(s.action)}</Btn>
+            <a href={link(s.second)}>{tr(s.secondName)}</a>
+          </div>
+        </div>
+      </section>
+    );
   return (
     <section
       ref={hero}
       className={"hero slide-" + i + (paused ? " paused" : "")}
-      aria-roledescription="carousel"
-      aria-label="Featured stories"
+      aria-roledescription={tr("carousel")}
+      aria-label={tr("Featured stories")}
       data-tone="dark"
       {...swipe}
     >
       <div className="hero-media">
         <picture key={s.image}>
           <source media="(max-width: 800px)" srcSet={asset(s.mobile)} />
-          <img src={asset(s.image)} alt={s.alt} fetchPriority="high" />
+          <img src={asset(s.image)} alt={tr(s.alt)} fetchPriority="high" />
         </picture>
       </div>
       <div className="hero-shade" />
       <div className="hero-content" key={s.title[0]}>
-        <Eyebrow sport={i === 0}>{s.tag}</Eyebrow>
+        <Eyebrow sport={i === 0}>{tr(s.tag)}</Eyebrow>
         <h1>
-          {s.title[0]}
-          <br /> {s.title[1]}
+          {tr(s.title[0])}
+          <br /> {tr(s.title[1])}
         </h1>
-        <p>{s.copy}</p>
+        <p>{tr(s.copy)}</p>
         <div className="actions">
-          <Btn to={s.to}>{s.action}</Btn>
+          <Btn to={s.to}>{tr(s.action)}</Btn>
           <Btn to={s.second} secondary>
-            {s.secondName}
+            {tr(s.secondName)}
           </Btn>
         </div>
       </div>
@@ -107,7 +173,7 @@ function Hero() {
             {stories.map((a, j) => (
               <button
                 key={a.tag}
-                aria-label={"Show " + a.tag + " story"}
+                aria-label={tr("Show " + a.tag + " story")}
                 aria-pressed={i === j}
                 onClick={() => setI(j)}
               >
@@ -118,9 +184,9 @@ function Hero() {
           <span className="pager-total">03</span>
           <button
             className="motion-button"
-            aria-label={
-              paused ? "Resume camera movement" : "Pause camera movement"
-            }
+            aria-label={tr(
+              paused ? "Resume camera movement" : "Pause camera movement",
+            )}
             aria-pressed={paused}
             onClick={() => setPaused(!paused)}
           >
@@ -130,16 +196,15 @@ function Hero() {
         <button
           className="scroll-cue"
           onClick={() =>
-            document
-              .getElementById("range")
-              ?.scrollIntoView({
-                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-                  ? "instant"
-                  : "smooth",
-              })
+            document.getElementById("range")?.scrollIntoView({
+              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "instant"
+                : "smooth",
+            })
           }
         >
-          Scroll to explore <Icon name="scroll" size={15} />
+          {tr("Scroll to explore ")}
+          <Icon name="scroll" size={15} />
         </button>
       </div>
     </section>
@@ -150,13 +215,13 @@ export function SportFeature() {
     <section className="sport-feature" data-tone="dark">
       <Photo
         file="sport-track.webp"
-        alt="Audi R8 LMS ultra on track at Spa-Francorchamps"
+        alt={tr("Audi R8 LMS ultra on track at Spa-Francorchamps")}
       />
       <div>
-        <Eyebrow sport>Audi Sport</Eyebrow>
-        <h2>Born on the track.</h2>
-        <p>Racing in the bloodline. Precision in every corner.</p>
-        <Btn to="sport">Explore Audi Sport</Btn>
+        <Eyebrow sport>{tr("Audi Sport")}</Eyebrow>
+        <h2>{tr("Born on the track.")}</h2>
+        <p>{tr("Racing in the bloodline. Precision in every corner.")}</p>
+        <Btn to="sport">{tr("Explore Audi Sport")}</Btn>
       </div>
     </section>
   );
@@ -165,37 +230,39 @@ export function FutureFeature() {
   return (
     <section className="future section-pad">
       <div className="future-copy">
-        <Eyebrow>Future design</Eyebrow>
+        <Eyebrow>{tr("Future design")}</Eyebrow>
         <h2>
-          The shape
-          <br />
-          of tomorrow.
+          {tr("The shape")} <br />
+          {tr("of tomorrow.")}
         </h2>
         <p>
-          Meet the Audi Concept C. A two-seat electric study in clarity,
-          proportion and presence.
+          {tr(
+            "Meet the Audi Concept C. A two-seat electric study in clarity, proportion and presence.",
+          )}
         </p>
         <a className="underlink" href={link("discover")}>
-          Discover Concept C
+          {tr("Discover Concept C")}
         </a>
       </div>
       <figure className="reveal">
         <Photo
           file="concept-c.webp"
-          alt="Audi Concept C, photographed in Munich"
+          alt={tr("Audi Concept C, photographed in Munich")}
         />
         <figcaption>
-          Audi Concept C <span>Design study · 2025</span>
+          {tr("Audi Concept C ")}
+          <span>{tr("Design study · 2025")}</span>
         </figcaption>
       </figure>
     </section>
   );
 }
 export default function Home() {
+  const [story, setStory] = useState(0);
   return (
     <>
-      <Hero />
-      <Stats />
+      <Hero onStory={setStory} />
+      {story === 0 && <Stats />}
       <Range />
       <Engineering />
       <Suspense fallback={<div className="loader" />}>

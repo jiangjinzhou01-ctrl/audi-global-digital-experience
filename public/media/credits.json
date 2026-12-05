@@ -403,5 +403,32 @@
     "license": "CC0 1.0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "changes": "Resized and WebP encoded."
+  },
+  {
+    "file": "poster-rs.webp",
+    "title": "Audi RS e-tron GT Performance Bedford Green Metallic 01.jpg",
+    "author": "Ethan Llamas",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_RS_e-tron_GT_Performance_Bedford_Green_Metallic_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Portrait composition using the masked photograph, generated concrete pavilion and contact shadow."
+  },
+  {
+    "file": "poster-q6.webp",
+    "title": "Audi Q6 e-tron DSC 2909.jpg",
+    "author": "Alexander Migl",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Q6_e-tron_DSC_2909.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Studio composition of the masked vehicle on a silver-grey ground with contact shadow."
+  },
+  {
+    "file": "poster-concept.webp",
+    "title": "Audi Concept C IAA 2025 DSC 2018.jpg",
+    "author": "Alexander-93",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Concept_C_IAA_2025_DSC_2018.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Portrait study with the original frontal photograph and extended backdrop."
   }
 ]

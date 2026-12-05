@@ -1,0 +1,215 @@
+{
+  "browser": "Playwright Chromium, CSS viewport pixels, DPR 1",
+  "reducedMotion": "reduce for baseline and page sweep; no-preference for portrait and landscape cover checks",
+  "languages": {
+    "en": {
+      "pageCaptures": 165,
+      "errors": [],
+      "viewports": [
+        "1440 × 900",
+        "1280 × 800",
+        "1920 × 1080",
+        "320 × 640",
+        "375 × 812",
+        "360 × 800",
+        "430 × 932",
+        "390 × 844",
+        "412 × 915",
+        "768 × 1024",
+        "844 × 390"
+      ],
+      "pages": [
+        "/",
+        "models",
+        "models/a5",
+        "models/a6",
+        "models/q5",
+        "models/q6",
+        "models/rs-gt",
+        "models/concept-c",
+        "configure",
+        "electric",
+        "sport",
+        "technology",
+        "discover",
+        "credits",
+        "about"
+      ]
+    },
+    "zh-CN": {
+      "pageCaptures": 165,
+      "errors": [],
+      "viewports": [
+        "1920 × 1080",
+        "1280 × 800",
+        "1440 × 900",
+        "320 × 640",
+        "360 × 800",
+        "375 × 812",
+        "412 × 915",
+        "430 × 932",
+        "390 × 844",
+        "768 × 1024",
+        "844 × 390"
+      ],
+      "pages": [
+        "/",
+        "models",
+        "models/a5",
+        "models/a6",
+        "models/q5",
+        "models/q6",
+        "models/rs-gt",
+        "models/concept-c",
+        "configure",
+        "electric",
+        "sport",
+        "technology",
+        "discover",
+        "credits",
+        "about"
+      ]
+    }
+  },
+  "baseline": "2c655ef (English)",
+  "desktopChangedPixelsPercentBelowHeader": {
+    "1280x800-about": 1.3848,
+    "1280x800-configure": 0.0,
+    "1280x800-credits": 0.0,
+    "1280x800-discover": 0.0,
+    "1280x800-electric": 0.0,
+    "1280x800-home": 0.0,
+    "1280x800-models-a5": 0.0,
+    "1280x800-models-a6": 0.0,
+    "1280x800-models-concept-c": 0.0,
+    "1280x800-models-q5": 0.0,
+    "1280x800-models-q6": 0.0,
+    "1280x800-models-rs-gt": 0.0,
+    "1280x800-models": 0.0034,
+    "1280x800-sport": 0.0,
+    "1280x800-technology": 0.0,
+    "1440x900-about": 1.7979,
+    "1440x900-configure": 0.0,
+    "1440x900-credits": 0.0,
+    "1440x900-discover": 0.0,
+    "1440x900-electric": 0.0,
+    "1440x900-home": 0.0,
+    "1440x900-models-a5": 0.0,
+    "1440x900-models-a6": 0.0,
+    "1440x900-models-concept-c": 0.0,
+    "1440x900-models-q5": 0.0,
+    "1440x900-models-q6": 0.0,
+    "1440x900-models-rs-gt": 0.0,
+    "1440x900-models": 0.003,
+    "1440x900-sport": 0.0,
+    "1440x900-technology": 0.0,
+    "1920x1080-about": 1.5416,
+    "1920x1080-configure": 0.0,
+    "1920x1080-credits": 0.0,
+    "1920x1080-discover": 0.0,
+    "1920x1080-electric": 0.0,
+    "1920x1080-home": 0.0,
+    "1920x1080-models-a5": 0.0,
+    "1920x1080-models-a6": 0.0,
+    "1920x1080-models-concept-c": 0.0,
+    "1920x1080-models-q5": 0.0,
+    "1920x1080-models-q6": 0.0,
+    "1920x1080-models-rs-gt": 0.0,
+    "1920x1080-models": 0.0,
+    "1920x1080-sport": 0.0,
+    "1920x1080-technology": 0.0
+  },
+  "comparison": "Paired JPEG captures; counts pixels where the maximum channel difference exceeds 16 on a 0–255 scale. Excludes the first 74 navigation pixels.",
+  "interactionChecks": {
+    "chromium": {
+      "checks": [
+        [
+          390,
+          "Three features and RS data attribution"
+        ],
+        [
+          390,
+          "Filter intersections, empty state, reset, next model and live language switch"
+        ],
+        [
+          390,
+          "Chinese search, model routing and back navigation"
+        ],
+        [
+          390,
+          "12 exterior combinations, both interiors, save, locale persistence and reset"
+        ],
+        [
+          390,
+          "Engineering, gallery, attribution and regional language picker"
+        ],
+        [
+          1440,
+          "Three features and RS data attribution"
+        ],
+        [
+          1440,
+          "Filter intersections, empty state, reset, next model and live language switch"
+        ],
+        [
+          1440,
+          "Chinese search, model routing and back navigation"
+        ],
+        [
+          1440,
+          "12 exterior combinations, both interiors, save, locale persistence and reset"
+        ],
+        [
+          1440,
+          "Engineering, gallery, attribution and regional language picker"
+        ]
+      ],
+      "errors": []
+    },
+    "webkit": {
+      "checks": [
+        [
+          390,
+          "Three features and RS data attribution"
+        ],
+        [
+          390,
+          "Filter intersections, empty state, reset, next model and live language switch"
+        ],
+        [
+          390,
+          "Chinese search, model routing and back navigation"
+        ],
+        [
+          390,
+          "12 exterior combinations, both interiors, save, locale persistence and reset"
+        ],
+        [
+          390,
+          "Engineering, gallery, attribution and regional language picker"
+        ],
+        [
+          1440,
+          "Three features and RS data attribution"
+        ],
+        [
+          1440,
+          "Filter intersections, empty state, reset, next model and live language switch"
+        ],
+        [
+          1440,
+          "Chinese search, model routing and back navigation"
+        ],
+        [
+          1440,
+          "12 exterior combinations, both interiors, save, locale persistence and reset"
+        ],
+        [
+          1440,
+          "Engineering, gallery, attribution and regional language picker"
+        ]
+      ],
+      "errors": []
+    }
+  }
+}

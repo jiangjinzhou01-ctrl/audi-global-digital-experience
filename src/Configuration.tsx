@@ -1,5 +1,6 @@
+import { tr } from "./i18n";
 import { useEffect, useState } from "react";
-import { asset } from "./data";
+import { MaterialPhoto } from "./MaterialPhoto";
 import { Eyebrow, Icon, useSwipe } from "./ui";
 const paints = { green: "Bedford green", silver: "Silver", red: "Carmine red" },
   wheels = { graphite: "Graphite", silver: "Bright machined" },
@@ -84,49 +85,61 @@ export default function Configuration({ page = true }: { page?: boolean }) {
     >
       <div className="section-heading">
         <div>
-          <Eyebrow>Configuration studio</Eyebrow>
-          <Head>Your RS e-tron GT.</Head>
+          <Eyebrow>{tr("Configuration studio")}</Eyebrow>
+          <Head>{tr("Your RS e-tron GT.")}</Head>
         </div>
         {!page && (
           <a href="#/configure" className="underlink">
-            Open the studio
+            {tr("Open the studio")}
           </a>
         )}
       </div>
       <div className="config-grid">
         <div className="config-stage" {...swipe}>
-          <img
-            key={file}
-            src={asset("config/" + file + ".webp")}
-            loading="lazy"
+          <MaterialPhoto
+            file={file}
+            neighbors={
+              view === "interior"
+                ? Object.keys(trims).map((id) => "interior-" + id)
+                : tab === "Paint"
+                  ? Object.keys(paints).map(
+                      (id) => view + "-" + id + "-" + build.wheel,
+                    )
+                  : Object.keys(wheels).map(
+                      (id) => view + "-" + build.paint + "-" + id,
+                    )
+            }
             alt={
               view === "interior"
-                ? trims[build.trim] + " interior material study"
-                : paints[build.paint] +
-                  " RS e-tron GT performance, " +
-                  wheels[build.wheel] +
-                  " wheels, " +
-                  view +
-                  " view"
+                ? tr(trims[build.trim]) + tr(" interior material study")
+                : [
+                    tr(paints[build.paint]),
+                    "RS e-tron GT performance",
+                    tr(wheels[build.wheel]) + tr(" wheels"),
+                    tr(view === "rear" ? "Rear" : "Front"),
+                  ].join(" · ")
             }
           />
-          <div className="view-picker" aria-label="Vehicle view">
+          <div className="view-picker" aria-label={tr("Vehicle view")}>
             {views.map((v) => (
               <button
                 key={v}
                 aria-pressed={view === v}
                 onClick={() => changeView(v)}
               >
-                {v === "interior" ? "Detail" : v === "rear" ? "Rear" : "Front"}
+                {tr(
+                  v === "interior" ? "Detail" : v === "rear" ? "Rear" : "Front",
+                )}
               </button>
             ))}
           </div>
         </div>
         <div className="config-controls">
-          <span className="metadata">Photographic material study</span>
+          <span className="metadata">{tr("Photographic material study")}</span>
           <h3>
-            RS e-tron GT
-            <br /> performance
+            {tr("RS e-tron GT")}
+            <br />
+            {tr(" performance")}
           </h3>
           <div className="option-tabs">
             {(["Paint", "Wheels", "Interior"] as const).map((t) => (
@@ -135,7 +148,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
                 aria-pressed={t === tab}
                 onClick={() => chooseTab(t)}
               >
-                {t}
+                {tr(t)}
               </button>
             ))}
           </div>
@@ -144,8 +157,8 @@ export default function Configuration({ page = true }: { page?: boolean }) {
               <button
                 className={"swatch " + tab.toLowerCase() + "-" + id}
                 key={tab + id}
-                title={label}
-                aria-label={label}
+                title={tr(label)}
+                aria-label={tr(label)}
                 aria-pressed={active === id}
                 onClick={() => select(id)}
               >
@@ -154,14 +167,14 @@ export default function Configuration({ page = true }: { page?: boolean }) {
             ))}
           </div>
           <p aria-live="polite" className="finish-name">
-            {Object.entries(options).find(([id]) => id === active)?.[1]}
+            {tr(Object.entries(options).find(([id]) => id === active)?.[1])}
           </p>
           <button
             className="summary-trigger"
             aria-expanded={summary}
             onClick={() => setSummary(!summary)}
           >
-            Configuration summary
+            {tr("Configuration summary")}
             <Icon name={summary ? "minus" : "plus"} size={17} />
           </button>
           {summary && (
@@ -172,21 +185,22 @@ export default function Configuration({ page = true }: { page?: boolean }) {
                 ["Interior", trims[build.trim]],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
+                  <dt>{tr(k)}</dt>
+                  <dd>{tr(v)}</dd>
                 </div>
               ))}
             </dl>
           )}
           <button className="reset" onClick={reset}>
             <Icon name="reset" size={15} />
-            Reset configuration
+            {tr("Reset configuration")}
           </button>
         </div>
       </div>
       <p className="caption">
-        Illustrative finishes. Interior detail photographed on a 2021 RS e-tron
-        GT. Your selections are saved on this device.
+        {tr(
+          "Illustrative finishes. Interior detail photographed on a 2021 RS e-tron GT. Your selections are saved on this device.",
+        )}
       </p>
     </section>
   );
