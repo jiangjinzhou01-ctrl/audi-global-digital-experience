@@ -1,7 +1,9 @@
 import { tr } from "./i18n";
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { asset, link } from "./data";
+import { useCompact } from "./useCompact";
+import { photoProps } from "./photography";
+import { link } from "./data";
 export function Rings() {
   return (
     <svg
@@ -137,17 +139,24 @@ export function Photo({
   file,
   alt,
   className = "",
+  sizes = "(max-width: 700px) 100vw, 60vw",
+  priority = false,
+  compactFirstFrame = false,
 }: {
   file: string;
   alt: string;
   className?: string;
+  sizes?: string;
+  priority?: boolean;
+  compactFirstFrame?: boolean;
 }) {
   return (
     <img
       className={className}
-      src={asset(file)}
-      loading="lazy"
-      decoding="async"
+      {...photoProps(file, sizes, compactFirstFrame)}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
+      decoding={priority ? "sync" : "async"}
       alt={alt}
     />
   );
@@ -155,8 +164,14 @@ export function Photo({
 export function useSwipe(step: (n: number) => void) {
   const start = useRef<{ x: number; y: number } | null>(null);
   return {
+    onTouchCancel: () => {
+      start.current = null;
+    },
     onTouchStart: (e: React.TouchEvent) => {
-      start.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      start.current =
+        e.touches.length === 1
+          ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+          : null;
     },
     onTouchEnd: (e: React.TouchEvent) => {
       if (!start.current) return;
@@ -191,25 +206,47 @@ export function useDialog(close: () => void) {
   }, []);
   return ref;
 }
-export function Stats() {
+const featureFacts = [
+  [
+    ["bolt", "680", "kW", "Peak power with launch control"],
+    ["timer", "2.5", "s", "Acceleration 0–100 km/h"],
+    ["battery", "800", "V", "Electrical architecture"],
+    ["drive", "quattro", "", "All-wheel drive"],
+  ],
+  [
+    ["bolt", "PPE", "", "Electric architecture"],
+    ["drive", "SUV", "", "Body style"],
+    ["battery", "Electric", "", "Powertrain"],
+    ["drive", "Q6", "", "Model series"],
+  ],
+  [
+    ["drive", "Roadster", "", "Body style"],
+    ["bolt", "Electric", "", "Powertrain"],
+    ["drive", "2", "", "Seats"],
+    ["timer", "2025", "", "Design study"],
+  ],
+];
+export function Stats({ story = 0 }: { story?: number }) {
+  const compact = useCompact();
+  const model = [
+    "RS e-tron GT performance",
+    "Audi Q6 e-tron",
+    "Audi Concept C",
+  ][story];
   return (
     <section
       data-tone="dark"
-      aria-label={tr("RS e-tron GT performance specifications")}
+      aria-label={tr(model)}
       className="stats"
+      tabIndex={compact ? 0 : undefined}
     >
-      <div className="spec-model">{tr("RS e-tron GT performance")}</div>
-      {[
-        ["bolt", "680", "kW", "Peak power with launch control"],
-        ["timer", "2.5", "s", "Acceleration 0–100 km/h"],
-        ["battery", "800", "V", "Electrical architecture"],
-        ["drive", "quattro", "", "All-wheel drive"],
-      ].map(([icon, val, unit, label]) => (
+      <div className="spec-model">{tr(model)}</div>
+      {featureFacts[story].map(([icon, val, unit, label]) => (
         <div className="stat" key={label}>
           <Icon name={icon} size={26} />
           <div>
             <span className="stat-value">
-              {val}
+              {tr(val)}
               <small>{unit}</small>
             </span>
             <span className="stat-label">{tr(label)}</span>

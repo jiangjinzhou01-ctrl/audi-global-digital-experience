@@ -339,7 +339,7 @@ export function Footer() {
             </details>
           ) : (
             <div key={group[0]}>
-              <h3>
+              <h3 aria-level={2}>
                 <a href={link(group[1])}>{tr(group[0])}</a>
               </h3>
               {items}
@@ -347,7 +347,7 @@ export function Footer() {
           );
         })}
         <div>
-          <h3>{tr("Contact")}</h3>
+          <h3 aria-level={2}>{tr("Contact")}</h3>
           <a
             href="https://www.audi.com/en/contact/"
             target="_blank"

@@ -19,7 +19,41 @@
       type="font/woff2"
       crossorigin
     />
-    <title>Audi — Form and Motion</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Audi — Form and Motion V3" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:description"
+      content="An independent photographic study of Audi form, materials and engineering."
+    />
+    <meta
+      property="og:image"
+      content="https://jiangjinzhou01-ctrl.github.io/audi-global-digital-experience/media/hero-desktop.webp"
+    />
+    <meta
+      property="og:image:alt"
+      content="RS e-tron GT performance in a concrete pavilion"
+    />
+    <title>Audi — Form and Motion V3</title>
+    <script>
+      if (matchMedia("(max-width: 700px), (max-height: 500px) and (max-width: 950px)").matches) {
+        const route = location.hash.replace(/^#\/?/, "").split("?")[0].replace(/\/$/, "");
+        const cover = route === "";
+        const name = route === "models" ? "a5-cut" : route === "technology" ? "detail-wheel" : "";
+        if (cover || name) {
+          const preload = document.createElement("link");
+          preload.rel = "preload";
+          preload.as = "image";
+          preload.type = cover ? "image/avif" : "image/webp";
+          preload.imageSrcset = cover
+            ? "./media/compact/poster-rs-540.avif 540w, ./media/compact/poster-rs-900.avif 900w"
+            : "./media/compact/" + name + "-640.webp 640w, ./media/compact/" + name + "-1100.webp 1100w";
+          preload.imageSizes = cover ? "(max-height: 500px) and (orientation: landscape) 54vw, 100vw" : "100vw";
+          preload.fetchPriority = "high";
+          document.head.append(preload);
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -2,24 +2,25 @@ import { tr } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import { asset } from "./data";
 
-// Keep the last decoded photograph on screen during a material change.
-export function MaterialPhoto({
-  file,
-  alt,
-  neighbors,
-}: {
-  file: string;
-  alt: string;
-  neighbors: string[];
-}) {
+type Frame = { file: string; alt: string };
+type Layers = { current: Frame | null; previous: Frame | null };
+const photo = (file: string) => asset("config/" + file + ".webp");
+
+export function MaterialPhoto({ file, alt, eager = false }: Frame & { eager?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  const [frames, setFrames] = useState({ current: file, previous: "" });
+  const [visible, setVisible] = useState(eager);
+  const [layers, setLayers] = useState<Layers>({
+    current: null,
+    previous: null,
+  });
+  const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState("");
+
   useEffect(() => {
+    if (eager) return;
     const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
+      ([entry]) => {
+        if (entry.isIntersecting) {
           setVisible(true);
           observer.disconnect();
         }
@@ -28,59 +29,78 @@ export function MaterialPhoto({
     );
     if (box.current) observer.observe(box.current);
     return () => observer.disconnect();
-  }, []);
+  }, [eager]);
+
   useEffect(() => {
     if (!visible) return;
     let active = true;
     const image = new Image();
-    image.src = asset("config/" + file + ".webp");
-    image
-      .decode()
-      .then(() => {
-        if (active) {
-          setFailed("");
-          setFrames((f) =>
-            f.current === file ? f : { current: file, previous: f.current },
-          );
+    image.fetchPriority = eager ? "high" : "auto";
+    image.onerror = () => {
+      if (active) setFailed(file);
+    };
+    image.onload = async () => {
+      try {
+        await image.decode();
+      } catch {
+        // Some engines reject decode() for a loaded surface.
+        if (!image.complete || !image.naturalWidth) {
+          if (active) setFailed(file);
+          return;
         }
-      })
-      .catch(() => {
-        if (active) setFailed(file);
-      });
+      }
+      if (!active) return;
+      setFailed("");
+      setLayers((old) => ({
+        current: { file, alt },
+        previous: old.current?.file === file ? old.previous : old.current,
+      }));
+    };
+    image.src = photo(file);
     return () => {
       active = false;
+      image.onload = null;
+      image.onerror = null;
     };
-  }, [file, visible]);
-  const nearby = neighbors.join("|");
-  useEffect(() => {
-    if (!visible) return;
-    const timer = window.setTimeout(
-      () =>
-        nearby.split("|").forEach((name) => {
-          const image = new Image();
-          image.src = asset("config/" + name + ".webp");
-        }),
-      140,
-    );
-    return () => clearTimeout(timer);
-  }, [visible, nearby]);
+  }, [file, alt, visible, eager, attempt]);
+
   return (
-    <div className="material-photo" ref={box}>
-      {frames.previous && (
-        <img
-          src={asset("config/" + frames.previous + ".webp")}
-          alt=""
-          aria-hidden="true"
-        />
+    <div
+      className="material-photo"
+      ref={box}
+      aria-busy={layers.current?.file !== file && failed !== file}
+    >
+      {[layers.previous, layers.current].map(
+        (frame) =>
+          frame && (
+            <img
+              key={frame.file}
+              src={photo(frame.file)}
+              fetchPriority={eager && frame === layers.current ? "high" : undefined}
+              className={
+                frame === layers.current ? "material-current" : undefined
+              }
+              alt={frame === layers.current ? frame.alt : ""}
+              onAnimationEnd={() =>
+                setLayers((old) =>
+                  old.current === frame
+                    ? { current: old.current, previous: null }
+                    : old,
+                )
+              }
+            />
+          ),
       )}
-      <img
-        key={frames.current}
-        src={asset("config/" + frames.current + ".webp")}
-        alt={alt}
-        loading="lazy"
-      />
       {failed === file && (
-        <span role="status">{tr("Preview unavailable")}</span>
+        <div className="material-error">
+          <span role="status">{tr("Preview unavailable")}</span>
+          <button
+            className="plain-link"
+            onClick={() => setAttempt((n) => n + 1)}
+          >
+            {tr("Retry")}
+          </button>
+        </div>
       )}
     </div>
   );

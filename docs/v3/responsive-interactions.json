@@ -1,0 +1,46 @@
+[
+  {
+    "viewport": {
+      "width": 320,
+      "height": 640
+    },
+    "filters": "passed",
+    "configuration": [
+      {
+        "expected": "red",
+        "layers": 2
+      },
+      {
+        "expected": "silver",
+        "layers": 2
+      },
+      {
+        "expected": "green",
+        "layers": 2
+      }
+    ],
+    "dialogWithinViewport": true
+  },
+  {
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "filters": "passed",
+    "configuration": [
+      {
+        "expected": "red",
+        "layers": 2
+      },
+      {
+        "expected": "silver",
+        "layers": 2
+      },
+      {
+        "expected": "green",
+        "layers": 2
+      }
+    ],
+    "dialogWithinViewport": true
+  }
+]
