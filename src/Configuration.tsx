@@ -76,6 +76,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
         <div className="config-stage" {...swipe}>
           <MaterialPhoto
             file={file}
+            eager={page}
             alt={
               view === "interior"
                 ? tr(finishLabel(build, "trim")) +

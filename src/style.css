@@ -115,6 +115,9 @@ p {
 main {
   min-height: 65svh;
 }
+#root:has(main > .loader) > footer {
+  visibility: hidden;
+}
 .page-enter {
   animation: page-in 0.4s var(--ease);
 }

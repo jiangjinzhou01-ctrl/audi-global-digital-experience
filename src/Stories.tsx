@@ -437,7 +437,7 @@ export function Technology() {
             <article id={"tech-" + i} key={s.title}>
               {phone && (
                 <figure>
-                  <Photo file={s.image} alt={tr(s.alt)} />
+                  <Photo file={s.image} alt={tr(s.alt)} priority={i === 0} />
                   <figcaption>0{i + 1} / 06</figcaption>
                 </figure>
               )}
