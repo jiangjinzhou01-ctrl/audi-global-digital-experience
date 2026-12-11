@@ -2,25 +2,41 @@ import { tr } from "./i18n";
 import { useCompact } from "./useCompact";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cars, carPhoto, link } from "./data";
-import { Eyebrow, Icon, Photo, useSwipe, useDialog } from "./ui";
+import { Disclosure, Eyebrow, Icon, Photo, useSwipe, useDialog } from "./ui";
+import { PhotoSwap } from "./PhotoSwap";
+import { reduceMotion } from "./motion";
 const types = ["All models", "Saloon", "SUV", "Gran turismo", "Roadster"];
 function FilterSheet({
   close,
   children,
+  count,
 }: {
   close: () => void;
   children: ReactNode;
+  count: number;
 }) {
-  const ref = useDialog(close);
+  const { ref, dismiss } = useDialog(close);
   return (
-    <dialog className="filter-sheet" aria-label={tr("Model filters")} ref={ref}>
+    <dialog
+      className="filter-sheet"
+      aria-label={tr("Model filters")}
+      ref={ref}
+      onClick={(event) => {
+        if (event.target !== ref.current) return;
+        const box = ref.current.getBoundingClientRect();
+        if (event.clientY < box.top) dismiss();
+      }}
+    >
       <div className="sheet-head">
         <h2>{tr("Model filters")}</h2>
-        <button onClick={close} aria-label={tr("Close panel")}>
+        <button onClick={dismiss} aria-label={tr("Close panel")}>
           <Icon name="close" />
         </button>
       </div>
       {children}
+      <button className="button primary" onClick={dismiss}>
+        {tr("View results")} · {count}
+      </button>
     </dialog>
   );
 }
@@ -52,14 +68,20 @@ export function Range({
     },
     swipe = useSwipe(step);
   const railRef = useRef<HTMLDivElement>(null);
+  const railInitialized = useRef(false);
   useEffect(() => {
     const rail = railRef.current;
     const active = rail?.querySelector<HTMLElement>(".active");
-    if (!phone || !rail || !active) return;
-    rail.scrollLeft +=
-      active.getBoundingClientRect().left -
-      rail.getBoundingClientRect().left -
-      (rail.clientWidth - active.clientWidth) / 2;
+    if (!phone || !rail || !active) {
+      railInitialized.current = false;
+      return;
+    }
+    rail.scrollTo({
+      left: rail.scrollLeft + active.getBoundingClientRect().left -
+        rail.getBoundingClientRect().left - (rail.clientWidth - active.clientWidth) / 2,
+      behavior: railInitialized.current && !reduceMotion() ? "smooth" : "instant",
+    });
+    railInitialized.current = true;
   }, [phone, c?.id]);
   const rail = (
     <div
@@ -71,7 +93,10 @@ export function Range({
       {list.map((m, i) => (
         <button
           key={m.id}
-          onClick={() => setIndex(i)}
+          onClick={() => {
+            setDirection(i < index ? -1 : 1);
+            setIndex(i);
+          }}
           className={i === index ? "active" : ""}
           aria-pressed={i === index}
         >
@@ -146,7 +171,9 @@ export function Range({
         {tr("Reset filters")}
       </button>
       <span className="metadata" role="status">
-        {tr(list.length + (list.length === 1 ? " model" : " models"))}
+        <span key={list.length} data-motion>
+          {tr(list.length + (list.length === 1 ? " model" : " models"))}
+        </span>
       </span>
     </div>
   );
@@ -212,28 +239,20 @@ export function Range({
       </div>
       {phone
         ? sheet && (
-            <FilterSheet close={() => setSheet(false)}>
+            <FilterSheet close={() => setSheet(false)} count={list.length}>
               {fields}
-              <button
-                className="button primary"
-                onClick={() => setSheet(false)}
-              >
-                {tr("View results")} · {list.length}
-              </button>
             </FilterSheet>
           )
-        : filters && fields}
+        : <Disclosure open={filters}>{fields}</Disclosure>}
       {c ? (
         <>
           {phone && rail}
           <div
-            className={
-              "showroom " + (c.id === "concept-c" ? "concept-showroom" : "")
-            }
+            className="showroom"
             data-direction={direction}
             {...swipe}
           >
-            <div className="showroom-copy">
+            <div className="showroom-copy" key={c.id} data-motion>
               <span className="metadata">
                 {tr(
                   c.family === "Concept"
@@ -247,20 +266,24 @@ export function Range({
                 {tr("Explore model")}
               </a>
             </div>
-            <Photo
-              key={c.id}
-              file={
-                phone && c.id === "concept-c"
-                  ? "concept-c-cut.webp"
-                  : carPhoto(c)
-              }
-              alt={tr(c.caption)}
-              className="showroom-car"
-              priority={page}
-              compactFirstFrame={page && phone && c.id === "a5"}
+            <PhotoSwap
+              photo={cars.indexOf(c)}
+              className="showroom-photo"
+              render={(i) => {
+                const model = cars[i];
+                return (
+                  <Photo
+                    file={phone && model.id === "concept-c" ? "concept-c-cut.webp" : carPhoto(model)}
+                    alt={tr(model.caption)}
+                    className={"showroom-car " + (model.id === "concept-c" ? "concept-car" : "")}
+                    priority={page}
+                    compactFirstFrame={page && phone && model.id === "a5"}
+                  />
+                );
+              }}
             />
             <div className="stage-foot">
-              <span>
+              <span key={c.id} data-motion>
                 {String(index + 1).padStart(2, "0")} <i />{" "}
                 {String(list.length).padStart(2, "0")}
               </span>
@@ -285,7 +308,7 @@ export function Range({
           {!phone && rail}
         </>
       ) : (
-        <div className="empty-range">
+        <div className="empty-range" data-motion>
           <h3 aria-level={page ? 2 : undefined}>{tr("No matching models")}</h3>
           <p>
             {tr(

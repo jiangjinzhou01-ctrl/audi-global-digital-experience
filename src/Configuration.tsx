@@ -1,7 +1,7 @@
 import { tr } from "./i18n";
 import { useEffect, useState } from "react";
 import { MaterialPhoto } from "./MaterialPhoto";
-import { Eyebrow, Icon, useSwipe } from "./ui";
+import { Disclosure, Eyebrow, Icon, useSwipe } from "./ui";
 import {
   currentKey,
   defaults,
@@ -121,7 +121,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
               </button>
             ))}
           </div>
-          <div className="swatches">
+          <div className="swatches" key={tab} data-motion>
             {Object.entries(options).map(([id, label]) => (
               <button
                 className={
@@ -141,7 +141,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
             ))}
           </div>
           <p aria-live="polite" className="finish-name">
-            {tr(finishLabel(build, tab))}
+            <span key={tab + active} data-motion>{tr(finishLabel(build, tab))}</span>
           </p>
           <button
             className="summary-trigger"
@@ -151,7 +151,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
             {tr("Configuration summary")}
             <Icon name={summary ? "minus" : "plus"} size={17} />
           </button>
-          {summary && (
+          <Disclosure open={summary}>
             <dl className="summary-list">
               {materials.map((key) => (
                 <div key={key}>
@@ -160,7 +160,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
                 </div>
               ))}
             </dl>
-          )}
+          </Disclosure>
           <button className="reset" onClick={reset}>
             <Icon name="reset" size={15} />
             {tr("Reset configuration")}

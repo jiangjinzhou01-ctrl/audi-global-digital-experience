@@ -28,7 +28,7 @@ export function StudyLibrary({
   apply: (value: Build) => void;
   close: () => void;
 }) {
-  const dialog = useDialog(close);
+  const { ref: dialog, dismiss } = useDialog(close);
   const [saved, setSaved] = useState(loadLibrary);
   const [message, setMessage] = useState("");
   useEffect(() => {
@@ -73,7 +73,7 @@ export function StudyLibrary({
         <h2 id="studies-title">{tr("Saved studies")}</h2>
         <button
           className="icon-button"
-          onClick={close}
+          onClick={dismiss}
           aria-label={tr("Close panel")}
         >
           <Icon name="close" />
@@ -120,7 +120,7 @@ export function StudyLibrary({
                     className="studio-action"
                     onClick={() => {
                       apply(study);
-                      close();
+                      dismiss();
                     }}
                   >
                     {tr("Apply study")}
@@ -158,7 +158,7 @@ export function StudyLibrary({
         </button>
       </div>
       <p className="studio-status" role="status">
-        {tr(message)}
+        {message && <span key={message} data-motion>{tr(message)}</span>}
       </p>
     </dialog>
   );

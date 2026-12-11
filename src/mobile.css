@@ -365,7 +365,7 @@
     object-fit: cover;
     object-position: 50% 55%;
   }
-  .poster-art::after {
+  .poster-art .photo-frame:not([data-photo="1"])::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -447,9 +447,6 @@
   .poster-1 {
     background: #e4e5e6;
     color: #101112;
-  }
-  .poster-1 .poster-art:after {
-    background: none;
   }
   .poster-1 .primary {
     background: #101112;
@@ -539,32 +536,20 @@
     overflow: visible;
     min-height: 0;
   }
-  .showroom-car,
-  .concept-showroom .showroom-car {
+  .showroom-photo {
     grid-column: 1/-1;
     grid-row: 1;
+    background: linear-gradient(#f6f6f5, #e9eaea 78%, #eeefef);
+  }
+  .showroom-car,
+  .concept-car {
     max-height: none;
     margin: 0;
     padding: 28px 3% 40px;
     width: 100%;
     height: clamp(232px, 66vw, 320px);
     object-fit: contain;
-    background: linear-gradient(#f6f6f5, #e9eaea 78%, #eeefef);
     filter: none;
-    animation: car-slide 0.3s var(--ease);
-  }
-  .showroom[data-direction="-1"] {
-    --travel: -18px;
-  }
-  @keyframes car-slide {
-    from {
-      transform: translateX(var(--travel, 18px));
-      opacity: 0.7;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
   }
   .stage-foot {
     position: relative;

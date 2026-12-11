@@ -1,0 +1,277 @@
+:root {
+  --motion-press: 100ms;
+  --motion-control: 180ms;
+  --motion-panel: 240ms;
+  --motion-media: 300ms;
+}
+
+:where(button, summary, a, select, input) {
+  transition:
+    color var(--motion-control) ease,
+    background-color var(--motion-control) ease,
+    border-color var(--motion-control) ease,
+    opacity var(--motion-control) ease,
+    scale var(--motion-press) var(--ease);
+}
+.button,
+.underlink,
+.text-link {
+  transition:
+    color var(--motion-control) ease,
+    background-color var(--motion-control) ease,
+    border-color var(--motion-control) ease,
+    scale var(--motion-press) var(--ease);
+}
+:where(button:not(:disabled), summary, a):active {
+  scale: 0.98;
+  transition-duration: var(--motion-press);
+}
+:where(
+  .icon-button,
+  .step-controls button,
+  .motion-button,
+  .lightbox-close
+):active {
+  scale: 0.92;
+}
+.search-box {
+  transition: border-color var(--motion-control) ease;
+}
+.search-box:focus-within {
+  border-color: #a5142b;
+}
+.feature-bars i,
+.poster-pager i,
+.chapter-picker button::after,
+.footer-cols summary svg,
+.button svg,
+.studio-tools .underlink svg,
+.plain-link span,
+.gallery-frame i,
+.related svg {
+  transition:
+    opacity var(--motion-control) ease,
+    background-color var(--motion-control) ease,
+    color var(--motion-control) ease,
+    transform var(--motion-control) var(--ease);
+}
+.topnav > :focus-visible::after {
+  transform: scaleX(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:hover svg,
+  .studio-tools .underlink:hover svg,
+  .related a:hover svg {
+    transform: translateX(3px);
+  }
+  .foot-top .plain-link:hover span {
+    transform: translateY(-3px);
+  }
+  .gallery-grid button:hover .gallery-frame i {
+    background-color: #151617;
+    color: white;
+  }
+}
+.swatch[aria-pressed="true"] > svg {
+  animation: motion-in var(--motion-control) var(--ease);
+}
+
+.page-enter {
+  animation: page-arrive var(--motion-panel) var(--ease);
+}
+.route-progress {
+  position: fixed;
+  z-index: 21;
+  top: 0;
+  left: 0;
+  width: 32%;
+  height: 2px;
+  background: var(--red);
+  pointer-events: none;
+  transform-origin: left;
+  animation: route-wait 1s var(--ease) 160ms both;
+}
+@keyframes route-wait {
+  from {
+    opacity: 0;
+    transform: scaleX(0.1);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+@keyframes page-arrive {
+  from {
+    opacity: 0.82;
+  }
+  to {
+    opacity: 1;
+  }
+}
+[data-motion],
+.footer-cols details[open] .footer-detail-links,
+.credit-list details[open] .credit-detail {
+  animation: motion-in var(--motion-panel) var(--ease);
+}
+@keyframes motion-in {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.motion-disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--motion-panel) var(--ease),
+    opacity var(--motion-control) ease;
+}
+.motion-disclosure[data-expanded="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.motion-disclosure > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+dialog[open] {
+  --dialog-offset: -14px;
+  animation: dialog-in var(--motion-panel) var(--ease);
+}
+dialog.filter-sheet[open] {
+  --dialog-offset: 26px;
+}
+dialog.lightbox[open],
+dialog.study-library[open] {
+  --dialog-offset: 10px;
+}
+dialog[open]::backdrop {
+  animation: backdrop-in var(--motion-panel) ease;
+}
+dialog[open][data-closing] {
+  animation: dialog-out var(--motion-control) ease both;
+}
+dialog[open][data-closing]::backdrop {
+  animation: backdrop-out var(--motion-control) ease both;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--dialog-offset));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes dialog-out {
+  from {
+    opacity: var(--dialog-opacity, 1);
+    transform: var(--dialog-transform, none);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--dialog-offset) * 0.65));
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes backdrop-out {
+  from {
+    opacity: var(--backdrop-opacity, 1);
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.photo-swap {
+  display: grid;
+  isolation: isolate;
+  min-width: 0;
+}
+.photo-frame {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+}
+.photo-frame[data-frame="pending"] {
+  opacity: 0;
+}
+.photo-frame:not([data-frame="current"]) {
+  pointer-events: none;
+}
+.photo-frame[data-frame="current"] {
+  z-index: 1;
+}
+.photo-frame[data-blend] {
+  animation: photo-arrive var(--motion-media) var(--ease);
+}
+@keyframes photo-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.showroom-photo [data-frame="old"] {
+  animation: backdrop-out var(--motion-media) var(--ease) both;
+}
+.showroom[data-direction="-1"] {
+  --vehicle-offset: -10px;
+}
+.showroom-photo [data-blend] img {
+  animation: vehicle-settle var(--motion-media) var(--ease);
+}
+@keyframes vehicle-settle {
+  from {
+    transform: translateX(var(--vehicle-offset, 10px));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.engineering-photo {
+  height: 100%;
+}
+.engineering figcaption,
+.tech-sticky > span,
+.chapter-picker {
+  z-index: 1;
+}
+.lightbox-photo .photo-frame {
+  background: #101112;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hero-media {
+    transform: none !important;
+  }
+  .reveal {
+    clip-path: none !important;
+  }
+  :where(button, summary, a):active {
+    scale: none;
+  }
+}

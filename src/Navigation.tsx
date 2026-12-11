@@ -3,9 +3,11 @@ import { tr, locale, setLocale, toChinese } from "./i18n";
 import { useEffect, useState } from "react";
 import { cars, carImage, sections, link, disclaimer } from "./data";
 import { Rings, Icon, useDialog } from "./ui";
+import { PhotoSwap } from "./PhotoSwap";
+import { reduceMotion } from "./motion";
 type Panel = "models" | "menu" | "search" | "region";
 function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
-  const ref = useDialog(onClose),
+  const { ref, dismiss } = useDialog(onClose),
     [query, setQuery] = useState(""),
     [hover, setHover] = useState(0);
   const entries = [
@@ -35,7 +37,7 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
       className={"nav-dialog " + type}
       ref={ref}
       onClick={(e) => {
-        if (e.target === ref.current) onClose();
+        if (e.target === ref.current) dismiss();
       }}
     >
       <div className="dialog-body">
@@ -45,7 +47,7 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
           </a>
           <button
             className="icon-button"
-            onClick={onClose}
+            onClick={dismiss}
             aria-label={tr("Close panel")}
           >
             <Icon name="close" />
@@ -76,8 +78,12 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
               </div>
             </div>
             <div className="mega-visual">
-              <img src={carImage(cars[hover])} alt={tr(cars[hover].name)} />
-              <span>{tr(cars[hover].caption)}</span>
+              <PhotoSwap
+                className="mega-photo"
+                photo={hover}
+                render={(index) => <img src={carImage(cars[index])} alt={tr(cars[index].name)} />}
+              />
+              <span key={hover} data-motion>{tr(cars[hover].caption)}</span>
             </div>
           </div>
         )}
@@ -129,14 +135,14 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
             </p>
             <div className="search-results">
               {(query ? hits : hits.slice(0, 6)).map((e) => (
-                <a href={link(e.route)} key={e.route} onClick={onClose}>
+                <a href={link(e.route)} key={e.route} onClick={onClose} data-motion>
                   {tr(e.name)}
                   <small>{tr(e.tag)}</small>
                 </a>
               ))}
             </div>
             {!hits.length && (
-              <p>{tr("Try a model name, “electric” or “design”.")}</p>
+              <p data-motion>{tr("Try a model name, “electric” or “design”.")}</p>
             )}
           </div>
         )}
@@ -292,10 +298,7 @@ export function Footer() {
           onClick={() =>
             window.scrollTo({
               top: 0,
-              behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
-                .matches
-                ? "instant"
-                : "smooth",
+              behavior: reduceMotion() ? "instant" : "smooth",
             })
           }
         >
@@ -335,7 +338,7 @@ export function Footer() {
                 {tr(group[0])}
                 <Icon name="down" size={16} />
               </summary>
-              {items}
+              <div className="footer-detail-links">{items}</div>
             </details>
           ) : (
             <div key={group[0]}>

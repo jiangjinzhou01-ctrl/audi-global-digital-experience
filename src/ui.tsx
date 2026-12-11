@@ -1,9 +1,10 @@
 import { tr } from "./i18n";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { useCompact } from "./useCompact";
 import { photoProps } from "./photography";
 import { link } from "./data";
+import { reduceMotion } from "./motion";
 export function Rings() {
   return (
     <svg
@@ -185,7 +186,32 @@ export function useSwipe(step: (n: number) => void) {
 }
 export function useDialog(close: () => void) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  const onClose = useRef(close);
+  useLayoutEffect(() => {
+    onClose.current = close;
+  }, [close]);
+  const dismiss = () => {
+    const dialog = ref.current;
+    if (!dialog?.open || dialog.hasAttribute("data-closing")) return;
+    if (reduceMotion()) {
+      onClose.current();
+      return;
+    }
+    const state = getComputedStyle(dialog);
+    dialog.style.setProperty("--dialog-opacity", state.opacity);
+    dialog.style.setProperty("--dialog-transform", state.transform);
+    dialog.style.setProperty("--backdrop-opacity", getComputedStyle(dialog, "::backdrop").opacity);
+    dialog.setAttribute("data-closing", "");
+    const animation = dialog.getAnimations().find(
+      (entry) => entry instanceof CSSAnimation && entry.animationName === "dialog-out",
+    );
+    const finish = () => {
+      if (ref.current === dialog && dialog.open) onClose.current();
+    };
+    if (animation) void animation.finished.then(finish, finish);
+    else finish();
+  };
+  useLayoutEffect(() => {
     const d = ref.current,
       prev = document.activeElement as HTMLElement;
     if (!d) return;
@@ -194,17 +220,33 @@ export function useDialog(close: () => void) {
     document.body.style.overflow = "hidden";
     const cancel = (e: Event) => {
       e.preventDefault();
-      close();
+      dismiss();
     };
     d.addEventListener("cancel", cancel);
     return () => {
       d.removeEventListener("cancel", cancel);
+      const restore = d.contains(document.activeElement) ||
+        document.activeElement === document.body;
       d.close();
       document.body.style.overflow = old;
-      prev?.focus({ preventScroll: true });
+      if (restore) prev?.focus({ preventScroll: true });
     };
   }, []);
-  return ref;
+  return { ref, dismiss };
+}
+
+export function Disclosure({
+  open,
+  children,
+}: {
+  open: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div className="motion-disclosure" data-expanded={open} inert={!open}>
+      <div>{children}</div>
+    </div>
+  );
 }
 const featureFacts = [
   [
@@ -240,9 +282,11 @@ export function Stats({ story = 0 }: { story?: number }) {
       className="stats"
       tabIndex={compact ? 0 : undefined}
     >
-      <div className="spec-model">{tr(model)}</div>
+      <div className="spec-model" key={model} data-motion={story !== 0 || undefined}>
+        {tr(model)}
+      </div>
       {featureFacts[story].map(([icon, val, unit, label]) => (
-        <div className="stat" key={label}>
+        <div className="stat" key={model + label} data-motion={compact && story !== 0 || undefined}>
           <Icon name={icon} size={26} />
           <div>
             <span className="stat-value">

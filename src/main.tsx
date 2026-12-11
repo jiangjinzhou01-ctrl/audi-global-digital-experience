@@ -7,6 +7,7 @@ import React, {
   useRef,
   lazy,
   Suspense,
+  useTransition,
 } from "react";
 import { createRoot } from "react-dom/client";
 import { Header, Footer } from "./Navigation";
@@ -16,6 +17,7 @@ import { Range } from "./Range";
 import "./style.css";
 import "./pages.css";
 import "./mobile.css";
+import "./motion.css";
 const Configuration = lazy(() => import("./Configuration"));
 const Stories = () => import("./Stories");
 const ModelDetail = lazy(() =>
@@ -85,14 +87,18 @@ class PageBoundary extends React.Component<
 function App() {
   const language = useSyncExternalStore(subscribeLocale, locale);
   const [locationKey, setRoute] = useState(current);
+  const [navigating, startTransition] = useTransition();
   const route = locationKey.split("?")[0].replace(/\/$/, "");
   const initialEntry = useRef(locationKey);
   const positions = useRef(new Map<number, number>());
   useEffect(() => {
-    const go = () => setRoute(current());
+    const go = () => {
+      const next = current();
+      startTransition(() => setRoute(next));
+    };
     window.addEventListener("hashchange", go);
     return () => window.removeEventListener("hashchange", go);
-  }, []);
+  }, [startTransition]);
   useLayoutEffect(() => {
     document.documentElement.lang = language;
     const name =
@@ -166,14 +172,8 @@ function App() {
         {tr("Skip to content")}
       </a>
       <Header route={route} />
-      <main
-        className={
-          locationKey !== initialEntry.current ? "page-enter" : undefined
-        }
-        id="main-content"
-        tabIndex={-1}
-        key={locationKey}
-      >
+      {navigating && <div className="route-progress" aria-hidden="true" />}
+      <main id="main-content" tabIndex={-1} aria-busy={navigating || undefined}>
         <Suspense
           fallback={
             <div className="loader" role="status">
@@ -181,9 +181,14 @@ function App() {
             </div>
           }
         >
-          <PageBoundary>
-            <Page route={route} />
-          </PageBoundary>
+          <div
+            className={locationKey !== initialEntry.current ? "page-enter" : undefined}
+            key={locationKey}
+          >
+            <PageBoundary>
+              <Page route={route} />
+            </PageBoundary>
+          </div>
         </Suspense>
       </main>
       <Footer />

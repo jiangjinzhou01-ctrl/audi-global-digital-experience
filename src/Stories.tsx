@@ -3,6 +3,8 @@ import { useCompact } from "./useCompact";
 import { useEffect, useRef, useState } from "react";
 import { asset, cars, carPhoto, link, subjects, technicalSource } from "./data";
 import { Eyebrow, Icon, Btn, Photo, Stats, useDialog, useSwipe } from "./ui";
+import { PhotoSwap } from "./PhotoSwap";
+import { reduceMotion } from "./motion";
 type Frame = { file: string; caption: string };
 function Lightbox({
   frames,
@@ -14,7 +16,7 @@ function Lightbox({
   close: () => void;
 }) {
   const [n, setN] = useState(initial),
-    ref = useDialog(close);
+    { ref, dismiss } = useDialog(close);
   const step = (v: number) =>
       setN((x) => (x + v + frames.length) % frames.length),
     swipe = useSwipe(step);
@@ -31,13 +33,17 @@ function Lightbox({
       <button
         className="lightbox-close"
         aria-label={tr("Close image")}
-        onClick={close}
+        onClick={dismiss}
       >
         <Icon name="close" />
       </button>
-      <img {...swipe} src={asset(frames[n].file)} alt={tr(frames[n].caption)} />
+      <PhotoSwap
+        className="lightbox-photo"
+        photo={n}
+        render={(index) => <img {...swipe} src={asset(frames[index].file)} alt={tr(frames[index].caption)} />}
+      />
       <div className="lightbox-foot">
-        <span>{tr(frames[n].caption)}</span>
+        <span key={n} data-motion>{tr(frames[n].caption)}</span>
         <div className="step-controls">
           <button
             aria-label={tr("Previous photograph")}
@@ -406,12 +412,12 @@ export function Technology() {
       <div className="technical-narrative" ref={scrollRef} data-tone="dark">
         {!phone && (
           <div className="tech-sticky">
-            <img
-              key={current}
-              src={asset(subjects[current].image)}
-              alt={tr(subjects[current].alt)}
+            <PhotoSwap
+              className="tech-photo"
+              photo={current}
+              render={(index) => <img src={asset(subjects[index].image)} alt={tr(subjects[index].alt)} />}
             />
-            <span>{tr(subjects[current].alt)}</span>
+            <span key={current} data-motion>{tr(subjects[current].alt)}</span>
             <div className="chapter-picker">
               {subjects.map((s, i) => (
                 <button
@@ -420,10 +426,7 @@ export function Technology() {
                   aria-pressed={current === i}
                   onClick={() =>
                     document.getElementById("tech-" + i)?.scrollIntoView({
-                      behavior: matchMedia("(prefers-reduced-motion: reduce)")
-                        .matches
-                        ? "instant"
-                        : "smooth",
+                      behavior: reduceMotion() ? "instant" : "smooth",
                       block: "center",
                     })
                   }
