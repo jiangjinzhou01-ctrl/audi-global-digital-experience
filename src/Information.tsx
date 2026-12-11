@@ -10,6 +10,7 @@ type Credit = {
   license: string;
   licenseUrl: string;
   changes: string;
+  responsive?: "AVIF" | "WebP";
 };
 export function Credits() {
   const [records, setRecords] = useState<Credit[]>([]),
@@ -24,7 +25,9 @@ export function Credits() {
       .then((v) => {
         if (alive) setRecords(v);
       })
-      .catch(() => setError(true));
+      .catch(() => {
+        if (alive) setError(true);
+      });
     return () => {
       alive = false;
     };
@@ -71,7 +74,8 @@ export function Credits() {
                   {r.file}
                 </a>
                 <br />
-                {tr(r.changes)}
+                {tr(r.changes)}{" "}
+                {r.responsive && tr("Responsive " + r.responsive + " edition.")}
               </p>
             ))}
           </details>
@@ -99,7 +103,7 @@ export function About() {
       <h2>{tr("Privacy")}</h2>
       <p>
         {tr(
-          "Language preference and configuration choices are stored in your browser on this device. Use “Reset configuration” in the studio to return to the default finishes. The experience has no account, enquiry or payment forms.",
+          "Language preference, configuration choices and saved studies are stored in your browser. Reset restores the default finishes. You can remove either saved study from the studio. Sharing a link includes the selected finishes and language.",
         )}
       </p>
       <h2>{tr("Identity and imagery")}</h2>

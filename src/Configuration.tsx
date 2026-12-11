@@ -2,7 +2,16 @@ import { tr } from "./i18n";
 import { useEffect, useState } from "react";
 import { MaterialPhoto } from "./MaterialPhoto";
 import { Eyebrow, Icon, useSwipe } from "./ui";
-import { currentKey, defaults, finishes, finishLabel, loadBuild, materials, persist, selectFinish } from "./materials";
+import {
+  currentKey,
+  defaults,
+  finishes,
+  finishLabel,
+  loadBuild,
+  materials,
+  persist,
+  selectFinish,
+} from "./materials";
 import type { Build, Material } from "./materials";
 import { materialTitles, StudyLibrary } from "./StudyLibrary";
 const views = ["front", "rear", "interior"] as const;
@@ -69,7 +78,8 @@ export default function Configuration({ page = true }: { page?: boolean }) {
             file={file}
             alt={
               view === "interior"
-                ? tr(finishLabel(build, "trim")) + tr(" interior material study")
+                ? tr(finishLabel(build, "trim")) +
+                  tr(" interior material study")
                 : [
                     tr(finishLabel(build, "paint")),
                     "RS e-tron GT performance",
@@ -113,12 +123,16 @@ export default function Configuration({ page = true }: { page?: boolean }) {
           <div className="swatches">
             {Object.entries(options).map(([id, label]) => (
               <button
-                className={"swatch " + materialTitles[tab].toLowerCase() + "-" + id}
+                className={
+                  "swatch " + materialTitles[tab].toLowerCase() + "-" + id
+                }
                 key={tab + id}
                 title={tr(label)}
                 aria-label={tr(label)}
                 aria-pressed={active === id}
-                onClick={() => setBuild(value => selectFinish(value, tab, id))}
+                onClick={() =>
+                  setBuild((value) => selectFinish(value, tab, id))
+                }
               >
                 {active === id && <Icon name="check" size={17} />}
                 <span className="swatch-label">{tr(label)}</span>
@@ -138,7 +152,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
           </button>
           {summary && (
             <dl className="summary-list">
-              {materials.map(key => (
+              {materials.map((key) => (
                 <div key={key}>
                   <dt>{tr(materialTitles[key])}</dt>
                   <dd>{tr(finishLabel(build, key))}</dd>
@@ -153,13 +167,24 @@ export default function Configuration({ page = true }: { page?: boolean }) {
         </div>
       </div>
       <div className="studio-tools">
-        <p className="caption">{tr("Photographic simulation of finishes. Interior detail from a 2021 RS e-tron GT.")}
-          {!storageOK && " " + tr("Device storage is unavailable. Keep a share link.")}</p>
+        <p className="caption">
+          {tr(
+            "Photographic simulation of finishes. Interior detail from a 2021 RS e-tron GT.",
+          )}
+          {!storageOK &&
+            " " + tr("Device storage is unavailable. Keep a share link.")}
+        </p>
         <button className="underlink" onClick={() => setLibrary(true)}>
           {tr("Save, compare & share")} <Icon name="next" size={14} />
         </button>
       </div>
-      {library && <StudyLibrary build={build} apply={setBuild} close={() => setLibrary(false)} />}
+      {library && (
+        <StudyLibrary
+          build={build}
+          apply={setBuild}
+          close={() => setLibrary(false)}
+        />
+      )}
     </section>
   );
 }

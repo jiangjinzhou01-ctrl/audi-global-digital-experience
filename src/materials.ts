@@ -6,7 +6,11 @@ export const finishes = {
 export const materials = ["paint", "wheel", "trim"] as const;
 export type Material = (typeof materials)[number];
 export type Build = { [K in Material]: keyof (typeof finishes)[K] };
-export const defaults: Build = { paint: "green", wheel: "graphite", trim: "anthracite" };
+export const defaults: Build = {
+  paint: "green",
+  wheel: "graphite",
+  trim: "anthracite",
+};
 export const currentKey = "audi-material-study";
 export const libraryKey = "audi-material-studies-v3";
 export const slots = ["A", "B"] as const;
@@ -16,7 +20,13 @@ type Library = Partial<Record<Slot, Build>>;
 function parseBuild(raw: unknown): Build | undefined {
   if (!raw || typeof raw !== "object") return;
   const fields = raw as Record<string, unknown>;
-  if (materials.every(key => typeof fields[key] === "string" && Object.hasOwn(finishes[key], fields[key]))) {
+  if (
+    materials.every(
+      (key) =>
+        typeof fields[key] === "string" &&
+        Object.hasOwn(finishes[key], fields[key]),
+    )
+  ) {
     const { paint, wheel, trim } = fields as Build;
     return { paint, wheel, trim };
   }
@@ -42,9 +52,10 @@ export function persist(key: string, value: Build | Library) {
 export function loadBuild() {
   const [rawRoute, query] = location.hash.split("?");
   const route = rawRoute.replace(/^#\/?/, "").replace(/\/$/, "");
-  const shared = route === "configure" && query
-    ? parseBuild(Object.fromEntries(new URLSearchParams(query)))
-    : undefined;
+  const shared =
+    route === "configure" && query
+      ? parseBuild(Object.fromEntries(new URLSearchParams(query)))
+      : undefined;
   return shared ?? parseBuild(read(currentKey)) ?? defaults;
 }
 

@@ -79,14 +79,13 @@ export const cars: Car[] = [
     caption: "Design study · Concept vehicle",
   },
 ];
-export const carImage = (car: Car) =>
-  asset(
-    car.id === "rs-gt"
-      ? "rs-gt-front-cutout.webp"
-      : car.id === "concept-c"
-        ? "concept-c.webp"
-        : car.id + "-cut.webp",
-  );
+export const carPhoto = (car: Car) =>
+  car.id === "rs-gt"
+    ? "rs-gt-front-cutout.webp"
+    : car.id === "concept-c"
+      ? "concept-c.webp"
+      : car.id + "-cut.webp";
+export const carImage = (car: Car) => asset(carPhoto(car));
 export const subjects = [
   {
     title: "quattro",

@@ -1,7 +1,7 @@
 import { tr } from "./i18n";
 import { useCompact } from "./useCompact";
 import { useEffect, useRef, useState } from "react";
-import { asset, cars, carImage, link, subjects, technicalSource } from "./data";
+import { asset, cars, carPhoto, link, subjects, technicalSource } from "./data";
 import { Eyebrow, Icon, Btn, Photo, Stats, useDialog, useSwipe } from "./ui";
 type Frame = { file: string; caption: string };
 function Lightbox({
@@ -150,7 +150,7 @@ export function ModelDetail({ id }: { id: string }) {
               )}
             </Btn>
           </div>
-          <img src={carImage(car)} alt={tr(car.caption)} />
+          <Photo file={carPhoto(car)} alt={tr(car.caption)} priority />
         </div>
       </section>
       {isRS && <Stats />}
@@ -216,8 +216,10 @@ export function Sport() {
   return (
     <>
       <section className="story-hero sport-story" data-tone="dark">
-        <img
-          src={asset("sport-track.webp")}
+        <Photo
+          priority
+          sizes="100vw"
+          file="sport-track.webp"
           alt={tr("Audi R8 LMS ultra number 25 racing at Spa-Francorchamps")}
         />
         <div>
@@ -271,7 +273,7 @@ export function Electric() {
           <h1>{tr("Electric by design.")}</h1>
           <p>{tr("Two interpretations of electric mobility.")}</p>
         </div>
-        <img src={carImage(cars[3])} alt={tr("Audi Q6 e-tron")} />
+        <Photo file={carPhoto(cars[3])} alt={tr("Audi Q6 e-tron")} priority />
       </section>
       <section className="electric-models section-pad">
         {[cars[3], cars[4]].map((c) => (
@@ -328,6 +330,8 @@ export function Discover() {
       <figure className="design-cover">
         <Photo
           file="concept-c.webp"
+          priority
+          sizes="100vw"
           alt={tr("Silver Audi Concept C in the Munich exhibition pavilion")}
         />
       </figure>
@@ -366,6 +370,7 @@ export function Technology() {
   const [current, setCurrent] = useState(0),
     scrollRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    if (phone) return;
     const update = () => {
       const chapters = Array.from(
         scrollRef.current?.querySelectorAll("article") || [],
@@ -390,7 +395,7 @@ export function Technology() {
       window.removeEventListener("scroll", scroll);
       cancelAnimationFrame(f);
     };
-  }, []);
+  }, [phone]);
   return (
     <>
       <section className="technology-title section-pad">

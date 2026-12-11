@@ -1,8 +1,8 @@
 import { tr } from "./i18n";
 import { useCompact } from "./useCompact";
 import { useState } from "react";
-import { subjects, asset } from "./data";
-import { Eyebrow, Icon, useSwipe } from "./ui";
+import { subjects } from "./data";
+import { Eyebrow, Icon, Photo, useSwipe } from "./ui";
 export function Engineering({ page = false }: { page?: boolean }) {
   const phone = useCompact();
   const [selected, setSelected] = useState(0),
@@ -29,10 +29,9 @@ export function Engineering({ page = false }: { page?: boolean }) {
       </div>
       <div className="engineering-grid">
         <figure {...swipe}>
-          <img
+          <Photo
             key={subject.image}
-            src={asset(subject.image)}
-            loading="lazy"
+            file={subject.image}
             alt={tr(subject.alt)}
           />
           <figcaption>

@@ -1,0 +1,82 @@
+{
+  "a5-cut.webp": [
+    1600,
+    693
+  ],
+  "a6-cut.webp": [
+    1600,
+    647
+  ],
+  "q5-cut.webp": [
+    1600,
+    845
+  ],
+  "q6-cut.webp": [
+    1600,
+    928
+  ],
+  "rs-gt-front-cutout.webp": [
+    2300,
+    1217
+  ],
+  "concept-c-cut.webp": [
+    1467,
+    742
+  ],
+  "concept-c.webp": [
+    2000,
+    1333
+  ],
+  "concept-wheel.webp": [
+    2000,
+    1500
+  ],
+  "concept-architecture.webp": [
+    2000,
+    1337
+  ],
+  "sport-track.webp": [
+    2400,
+    1532
+  ],
+  "sport-crest.webp": [
+    2400,
+    1600
+  ],
+  "cockpit.webp": [
+    2000,
+    1335
+  ],
+  "detail-cockpit.webp": [
+    1800,
+    1013
+  ],
+  "detail-drive.webp": [
+    1750,
+    1400
+  ],
+  "detail-platform.webp": [
+    1800,
+    1200
+  ],
+  "detail-headlight.webp": [
+    1404,
+    911
+  ],
+  "detail-spaceframe.webp": [
+    1800,
+    1350
+  ],
+  "detail-surfacing.webp": [
+    1385,
+    1100
+  ],
+  "detail-switchgear.webp": [
+    1800,
+    1350
+  ],
+  "detail-wheel.webp": [
+    1800,
+    1350
+  ]
+}

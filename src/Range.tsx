@@ -1,8 +1,8 @@
 import { tr } from "./i18n";
 import { useCompact } from "./useCompact";
-import { useState, type ReactNode } from "react";
-import { cars, asset, carImage, link } from "./data";
-import { Eyebrow, Icon, useSwipe, useDialog } from "./ui";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { cars, carPhoto, link } from "./data";
+import { Eyebrow, Icon, Photo, useSwipe, useDialog } from "./ui";
 const types = ["All models", "Saloon", "SUV", "Gran turismo", "Roadster"];
 function FilterSheet({
   close,
@@ -51,6 +51,36 @@ export function Range({
       if (list.length) setIndex((index + n + list.length) % list.length);
     },
     swipe = useSwipe(step);
+  const railRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const rail = railRef.current;
+    const active = rail?.querySelector<HTMLElement>(".active");
+    if (!phone || !rail || !active) return;
+    rail.scrollLeft +=
+      active.getBoundingClientRect().left -
+      rail.getBoundingClientRect().left -
+      (rail.clientWidth - active.clientWidth) / 2;
+  }, [phone, c?.id]);
+  const rail = (
+    <div
+      ref={railRef}
+      className="model-rail"
+      role="group"
+      aria-label={tr("Choose a model")}
+    >
+      {list.map((m, i) => (
+        <button
+          key={m.id}
+          onClick={() => setIndex(i)}
+          className={i === index ? "active" : ""}
+          aria-pressed={i === index}
+        >
+          {tr(m.name.replace("Audi ", ""))}
+          {m.family === "Concept" && <small>{tr("Study")}</small>}
+        </button>
+      ))}
+    </div>
+  );
   const Head = page ? "h1" : "h2";
   function reset() {
     setType("All models");
@@ -115,7 +145,9 @@ export function Range({
       <button className="plain-link" onClick={reset}>
         {tr("Reset filters")}
       </button>
-      <span className="metadata">{tr(list.length + " models")}</span>
+      <span className="metadata" role="status">
+        {tr(list.length + (list.length === 1 ? " model" : " models"))}
+      </span>
     </div>
   );
   return (
@@ -165,7 +197,9 @@ export function Range({
           </div>
         )}
         <button
-          className={"filter-button " + (filters ? "filter-open" : "")}
+          className={
+            "filter-button " + ((phone ? sheet : filters) ? "filter-open" : "")
+          }
           aria-expanded={phone ? sheet : filters}
           onClick={() => (phone ? setSheet(true) : setFilters(!filters))}
         >
@@ -184,13 +218,14 @@ export function Range({
                 className="button primary"
                 onClick={() => setSheet(false)}
               >
-                {tr("View results")}
+                {tr("View results")} · {list.length}
               </button>
             </FilterSheet>
           )
         : filters && fields}
       {c ? (
         <>
+          {phone && rail}
           <div
             className={
               "showroom " + (c.id === "concept-c" ? "concept-showroom" : "")
@@ -212,16 +247,16 @@ export function Range({
                 {tr("Explore model")}
               </a>
             </div>
-            <img
+            <Photo
               key={c.id}
-              src={
+              file={
                 phone && c.id === "concept-c"
-                  ? asset("concept-c-cut.webp")
-                  : carImage(c)
+                  ? "concept-c-cut.webp"
+                  : carPhoto(c)
               }
               alt={tr(c.caption)}
-              loading="lazy"
               className="showroom-car"
+              priority={page}
             />
             <div className="stage-foot">
               <span>
@@ -246,21 +281,7 @@ export function Range({
               </div>
             </div>
           </div>
-          {!phone && (
-            <div className="model-rail" aria-label={tr("Choose a model")}>
-              {list.map((m, i) => (
-                <button
-                  key={m.id}
-                  onClick={() => setIndex(i)}
-                  className={i === index ? "active" : ""}
-                  aria-pressed={i === index}
-                >
-                  {tr(m.name.replace("Audi ", ""))}
-                  {m.family === "Concept" && <small>{tr("Study")}</small>}
-                </button>
-              ))}
-            </div>
-          )}
+          {!phone && rail}
         </>
       ) : (
         <div className="empty-range">
