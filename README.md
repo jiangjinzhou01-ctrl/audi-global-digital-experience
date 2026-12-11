@@ -1,10 +1,10 @@
-# Audi — Form and Motion
+# Audi — Form and Motion V3
 
 独立设计作品。手机与桌面均支持简体中文和英文，包含品牌首页、车型展厅、六个车型详情页、配置器、电动汽车、Audi Sport、工程技术、设计专题、摄影署名及法律信息，共 15 个页面。
 
 首次访问跟随浏览器语言，也可以用右上角的“中文 / EN”即时切换。普通入口会记住选择，带 `?lang=zh-CN` 或 `?lang=en` 的分享链接优先使用指定语言。英文车型标识、作品原名和许可名称保留原文。
 
-[移动端艺术指导](DESIGN.md) · [V2 视觉与交互验收](V2-QA.md)
+[V3 变更记录](V3-CHANGES.md) · [V3 实测与截图](V3-QA.md) · [移动端艺术指导](DESIGN.md) · [V2 验收档案](V2-QA.md)
 
 ## 本地运行
 
@@ -28,7 +28,17 @@ npm run preview
 
 本项目已使用公开仓库的 GitHub Actions 部署。`main` 分支的更新会触发构建与发布。[中文站点](https://jiangjinzhou01-ctrl.github.io/audi-global-digital-experience/?lang=zh-CN) · [英文站点](https://jiangjinzhou01-ctrl.github.io/audi-global-digital-experience/?lang=en)
 
-工作流会安装依赖、执行类型检查和生产构建，再将 `dist/` 发布到 GitHub Pages。Vite 使用相对资源路径和 hash 路由，支持 `https://<用户名>.github.io/<仓库名>/` 的仓库子路径。
+Pull Request 会运行类型检查、生产构建和浏览器测试，并上传 Playwright 报告。合入 main 后，工作流在通过同样的检查后发布 `dist/`。Vite 的相对资源路径和 Hash 路由支持 `https://<用户名>.github.io/<仓库名>/`。
+
+## 浏览器测试
+
+```sh
+npm run build
+npx playwright install --with-deps chromium firefox webkit
+npm test
+```
+
+Playwright 启动仓库子路径上的 Vite 生产预览，检查全部路由、双语、11 种视口、导航、材质与故障恢复。运行 `npx playwright show-report` 查看本地报告。
 
 可从 **Actions → Deploy static site to GitHub Pages** 查看部署状态与线上链接。
 
@@ -50,6 +60,8 @@ npm run preview
 RS e-tron GT performance 首屏来自真实摄影，经过抠像、色调处理和接触阴影合成。混凝土展厅是为本次设计生成的建筑背景。手机和桌面分别构图。
 
 配置器采用同一辆 RS e-tron GT performance 的前、后两张照片。三种车漆、两种轮毂表面处理形成 12 张外观视图。两张内饰材质视图取自 2021 款 RS e-tron GT 的车门细节。界面标明为摄影材质研究，颜色与配置用于视觉演示。程序将选择保存在本地浏览器。
+
+通过“保存、对比与分享”可以存入方案 A 或 B、比较差异、重新应用或移除方案。分享地址包含语言、车漆、轮毂和内饰，其他设备可直接打开。浏览器存储兼容 V2 的当前配置。
 
 所有再加工摄影延续各自的原始许可。品牌商标归相应权利人所有。
 

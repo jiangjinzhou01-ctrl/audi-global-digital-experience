@@ -1,0 +1,47 @@
+{
+  "chromium": "156.0.8078.79",
+  "cpuThrottle": 4,
+  "metrics": [
+    {
+      "route": "home",
+      "events": [
+        "Show Audi electric story",
+        "Show Future design story",
+        "Show Audi Sport story",
+        "Open menu",
+        "Close panel"
+      ],
+      "inpUpdatesMs": [],
+      "eventTimings": [],
+      "countedInteractions": 5
+    },
+    {
+      "route": "models",
+      "events": [
+        "Next model",
+        "Next model",
+        "Previous model",
+        "Filters",
+        "Close panel"
+      ],
+      "inpUpdatesMs": [],
+      "eventTimings": [],
+      "countedInteractions": 5
+    },
+    {
+      "route": "configure",
+      "events": [
+        "Carmine red",
+        "Rear",
+        "Wheels",
+        "Bright machined",
+        "Interior",
+        "Cognac",
+        "Save, compare & share"
+      ],
+      "inpUpdatesMs": [],
+      "eventTimings": [],
+      "countedInteractions": 7
+    }
+  ]
+}

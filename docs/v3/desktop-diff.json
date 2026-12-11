@@ -1,0 +1,272 @@
+[
+  {
+    "width": 1280,
+    "route": "home",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "models",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "configure",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "electric",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "sport",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "technology",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "discover",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "credits",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "about",
+    "pixelsOver16": 10443,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "models-a5",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "models-a6",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "models-q5",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "models-q6",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "models-rs-gt",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1280,
+    "route": "models-concept-c",
+    "pixelsOver16": 0,
+    "pixels": 1024000
+  },
+  {
+    "width": 1440,
+    "route": "home",
+    "pixelsOver16": 0,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "models",
+    "pixelsOver16": 0,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "configure",
+    "pixelsOver16": 4878,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "electric",
+    "pixelsOver16": 0,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "sport",
+    "pixelsOver16": 0,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "technology",
+    "pixelsOver16": 0,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "discover",
+    "pixelsOver16": 0,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "credits",
+    "pixelsOver16": 0,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "about",
+    "pixelsOver16": 10431,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "models-a5",
+    "pixelsOver16": 0,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "models-a6",
+    "pixelsOver16": 0,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "models-q5",
+    "pixelsOver16": 0,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "models-q6",
+    "pixelsOver16": 0,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "models-rs-gt",
+    "pixelsOver16": 0,
+    "pixels": 1296000
+  },
+  {
+    "width": 1440,
+    "route": "models-concept-c",
+    "pixelsOver16": 0,
+    "pixels": 1296000
+  },
+  {
+    "width": 1920,
+    "route": "home",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "models",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "configure",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "electric",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "sport",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "technology",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "discover",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "credits",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "about",
+    "pixelsOver16": 10441,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "models-a5",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "models-a6",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "models-q5",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "models-q6",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "models-rs-gt",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  },
+  {
+    "width": 1920,
+    "route": "models-concept-c",
+    "pixelsOver16": 0,
+    "pixels": 2073600
+  }
+]
