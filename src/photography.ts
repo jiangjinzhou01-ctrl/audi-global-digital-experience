@@ -1,14 +1,17 @@
 import { asset } from "./data";
 import dimensions from "./photo-sizes.json";
 
-export function photoProps(file: string, sizes: string) {
+export function photoProps(file: string, sizes: string, compactFirstFrame: boolean) {
   const size = dimensions[file as keyof typeof dimensions];
   if (!size) return { src: asset(file) };
-  const compact = asset("compact/" + file.replace(".webp", "-640.webp"));
+  const stem = "compact/" + file.replace(".webp", "-");
+  const compact = asset(stem + "640.webp");
   return {
     src: asset(file),
-    srcSet: compact + " 640w, " + asset(file) + " " + size[0] + "w",
-    sizes,
+    srcSet: compact + " 640w, " + (compactFirstFrame
+      ? asset(stem + "1100.webp") + " 1100w"
+      : asset(file) + " " + size[0] + "w"),
+    sizes: compactFirstFrame ? "100vw" : sizes,
     width: size[0],
     height: size[1],
   };

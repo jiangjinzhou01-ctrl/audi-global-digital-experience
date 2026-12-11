@@ -105,7 +105,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
         </div>
         <div className="config-controls">
           <span className="metadata">{tr("Photographic material study")}</span>
-          <h3>
+          <h3 aria-level={page ? 2 : undefined}>
             {tr("RS e-tron GT")}
             <br />
             {tr(" performance")}

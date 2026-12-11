@@ -98,12 +98,7 @@ function App() {
     const name =
       cars.find((c) => "models/" + c.id === route)?.name ||
       sections.find((s) => s.route === route)?.name ||
-      (
-        {
-          about: "About this project",
-          credits: "Photography credits",
-        } as Record<string, string>
-      )[route];
+      (route === "about" ? "About this project" : route === "credits" ? "Photography credits" : undefined);
     const title = tr("Audi — Form and Motion V3");
     document.title = name ? tr(name) + " | " + title : title;
     const descriptions: Record<string, string> = {
@@ -118,11 +113,10 @@ function App() {
       credits: "Photography credits.",
       about: "About this project",
     };
-    const description = tr(
-      cars.find((car) => route === "models/" + car.id)?.line ??
-        descriptions[route] ??
-        "Independent Audi model, engineering and design studies.",
-    );
+    const routeDescription = Object.hasOwn(descriptions, route)
+      ? descriptions[route]
+      : "Independent Audi model, engineering and design studies.";
+    const description = tr(cars.find(car => route === "models/" + car.id)?.line ?? routeDescription);
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", description);

@@ -141,17 +141,19 @@ export function Photo({
   className = "",
   sizes = "(max-width: 700px) 100vw, 60vw",
   priority = false,
+  compactFirstFrame = false,
 }: {
   file: string;
   alt: string;
   className?: string;
   sizes?: string;
   priority?: boolean;
+  compactFirstFrame?: boolean;
 }) {
   return (
     <img
       className={className}
-      {...photoProps(file, sizes)}
+      {...photoProps(file, sizes, compactFirstFrame)}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       decoding={priority ? "sync" : "async"}

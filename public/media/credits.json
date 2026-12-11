@@ -690,5 +690,25 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "changes": "Portrait study with the original frontal photograph and extended backdrop.",
     "responsive": "AVIF"
+  },
+  {
+    "file": "compact/a5-cut-1100.webp",
+    "title": "Audi A5 S line (B10) – f 01032025.jpg",
+    "author": "© M 93",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_S_line_(B10)_%E2%80%93_f_01032025.jpg",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "changes": "Isolated the vehicle using a transparency mask, cropped, resized and converted to WebP. This adaptation retains the source photograph’s license.",
+    "responsive": "WebP"
+  },
+  {
+    "file": "compact/detail-wheel-1100.webp",
+    "title": "2023 Denver Auto Show Audi Wheel 2.jpg",
+    "author": "Corqe",
+    "source": "https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Audi_Wheel_2.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized and WebP encoded.",
+    "responsive": "WebP"
   }
 ]

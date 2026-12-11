@@ -241,7 +241,7 @@ export function Range({
                     : c.power + " / " + c.shape,
                 )}
               </span>
-              <h3>{tr(c.name)}</h3>
+              <h3 aria-level={page ? 2 : undefined}>{tr(c.name)}</h3>
               <p>{tr(c.line)}</p>
               <a className="underlink" href={link("models/" + c.id)}>
                 {tr("Explore model")}
@@ -257,6 +257,7 @@ export function Range({
               alt={tr(c.caption)}
               className="showroom-car"
               priority={page}
+              compactFirstFrame={page && phone && c.id === "a5"}
             />
             <div className="stage-foot">
               <span>
@@ -285,7 +286,7 @@ export function Range({
         </>
       ) : (
         <div className="empty-range">
-          <h3>{tr("No matching models")}</h3>
+          <h3 aria-level={page ? 2 : undefined}>{tr("No matching models")}</h3>
           <p>
             {tr(
               "Change the body style, powertrain or series to explore another combination.",
