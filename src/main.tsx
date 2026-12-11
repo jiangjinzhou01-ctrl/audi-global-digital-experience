@@ -62,9 +62,21 @@ function Page({ route }: { route: string }) {
       return <NotFound />;
   }
 }
+class PageBoundary extends React.Component<React.PropsWithChildren, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return <section role="alert" className="section-pad">
+      <h1>{tr("This page could not be loaded.")}</h1>
+      <button className="button primary" onClick={() => location.reload()}>{tr("Reload page")}</button>
+    </section>;
+  }
+}
 function App() {
   const language = useSyncExternalStore(subscribeLocale, locale);
-  const [route, setRoute] = useState(current);
+  const [locationKey, setRoute] = useState(current);
+  const route = locationKey.split("?")[0].replace(/\/$/, "");
   const positions = useRef(new Map<number, number>());
   useEffect(() => {
     const go = () => setRoute(current());
@@ -82,9 +94,24 @@ function App() {
           credits: "Photography credits",
         } as Record<string, string>
       )[route];
-    document.title = name
-      ? tr(name) + " | " + tr("Audi — Form and Motion")
-      : tr("Audi — Form and Motion");
+    const title = tr("Audi — Form and Motion V3");
+    document.title = name ? tr(name) + " | " + title : title;
+    const descriptions: Record<string, string> = {
+      models: "Explore six photographed models by body style, powertrain and series.",
+      configure: "A photographic material studio for the RS e-tron GT performance.",
+      electric: "Two interpretations of electric mobility.",
+      technology: "Six perspectives on how an Audi works.",
+      sport: "The Audi R8 LMS ultra at Spa-Francorchamps.",
+      discover: "A new design language. The Audi Concept C.",
+      credits: "Photography credits.",
+      about: "About this project",
+    };
+    const description = tr(cars.find(car => route === "models/" + car.id)?.line
+      ?? descriptions[route] ?? "Independent Audi model, engineering and design studies.");
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute("content", language === "en" ? "en_US" : "zh_CN");
   }, [route, language]);
   useLayoutEffect(() => {
     // Hash links create history entries. Back/forward reuses the saved entry.
@@ -121,7 +148,7 @@ function App() {
         {tr("Skip to content")}
       </a>
       <Header route={route} />
-      <main id="main-content" tabIndex={-1} key={route}>
+      <main id="main-content" tabIndex={-1} key={locationKey}>
         <Suspense
           fallback={
             <div className="loader" role="status">
@@ -129,7 +156,7 @@ function App() {
             </div>
           }
         >
-          <Page route={route} />
+          <PageBoundary><Page route={route} /></PageBoundary>
         </Suspense>
       </main>
       <Footer />

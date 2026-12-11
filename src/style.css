@@ -1076,12 +1076,65 @@ footer {
     opacity: 1;
   }
 }
-.material-photo [role="status"] {
+.material-error {
   position: absolute;
-  bottom: 0;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
   background: white;
   padding: 4px 10px;
 }
+.material-error button { min-height: 44px; }
+.swatch-label { display: none; }
+.studio-tools {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 28px;
+  margin-top: 16px;
+}
+.studio-tools .caption { margin: 0; }
+.studio-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  flex: none;
+}
+.study-library {
+  margin: auto;
+  width: min(620px, calc(100% - 24px));
+  max-height: 90dvh;
+  padding: clamp(18px, 4vw, 32px);
+  overscroll-behavior: contain;
+}
+.study-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.study-library h2 { font-size: clamp(25px, 5vw, 36px); }
+.study-library > p { color: #565758; font-size: 14px; margin-block: 8px 18px; }
+.study-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.study-pair section { border-top: 1px solid #777; padding-top: 13px; }
+.study-pair h3 { font-size: 18px; margin-bottom: 10px; }
+.study-pair img { width: 100%; height: auto; aspect-ratio: 5/3; object-fit: contain; background: #e6e6e6; }
+.study-pair dl { font-size: 14px; margin: 12px 0; }
+.study-pair dl div { border-bottom: 1px solid #ddd; padding: 7px 0; }
+.study-pair dt { font-size: 12px; color: #57595b; }
+.study-pair dd { margin: 3px 0 0; }
+.study-pair .different dd { font-weight: 750; }
+.unused-slot { padding: 20px 0; font-size: 14px; color: #595b5c; }
+.studio-action, .studio-save, .study-pair .plain-link { min-height: 44px; font-size: 13px; padding-inline: 9px; }
+.studio-action { color: white; background: var(--ink); }
+.studio-save { display: block; width: 100%; margin-top: 6px; border: 1px solid #888; }
+.share-label { display: block; margin: 24px 0 8px; font-size: 14px; font-weight: 650; }
+.share-row { display: flex; }
+.share-row input { min-width: 0; flex: 1; padding: 8px; border: 1px solid #888; font-size: 14px; }
+.study-library .studio-status { margin-bottom: 0; min-height: 1.6em; }
 .language-toggle {
   min-width: 44px;
   min-height: 44px;

@@ -2,85 +2,72 @@ import { tr } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import { asset } from "./data";
 
-// Keep the last decoded photograph on screen during a material change.
-export function MaterialPhoto({
-  file,
-  alt,
-  neighbors,
-}: {
-  file: string;
-  alt: string;
-  neighbors: string[];
-}) {
+type Frame = { file: string; alt: string };
+type Layers = { current: Frame | null; previous: Frame | null };
+const photo = (file: string) => asset("config/" + file + ".webp");
+
+export function MaterialPhoto({ file, alt }: Frame) {
   const box = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const [frames, setFrames] = useState({ current: file, previous: "" });
+  const [layers, setLayers] = useState<Layers>({ current: null, previous: null });
+  const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState("");
+
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "200px" },
-    );
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "200px" });
     if (box.current) observer.observe(box.current);
     return () => observer.disconnect();
   }, []);
+
   useEffect(() => {
     if (!visible) return;
     let active = true;
     const image = new Image();
-    image.src = asset("config/" + file + ".webp");
-    image
-      .decode()
-      .then(() => {
-        if (active) {
-          setFailed("");
-          setFrames((f) =>
-            f.current === file ? f : { current: file, previous: f.current },
-          );
+    image.onerror = () => { if (active) setFailed(file); };
+    image.onload = async () => {
+      try {
+        await image.decode();
+      } catch {
+        // Some engines reject decode() for a loaded surface.
+        if (!image.complete || !image.naturalWidth) {
+          if (active) setFailed(file);
+          return;
         }
-      })
-      .catch(() => {
-        if (active) setFailed(file);
-      });
+      }
+      if (!active) return;
+      setFailed("");
+      setLayers(old => ({
+        current: { file, alt },
+        previous: old.current?.file === file ? old.previous : old.current,
+      }));
+    };
+    image.src = photo(file);
     return () => {
       active = false;
+      image.onload = null;
+      image.onerror = null;
     };
-  }, [file, visible]);
-  const nearby = neighbors.join("|");
-  useEffect(() => {
-    if (!visible) return;
-    const timer = window.setTimeout(
-      () =>
-        nearby.split("|").forEach((name) => {
-          const image = new Image();
-          image.src = asset("config/" + name + ".webp");
-        }),
-      140,
-    );
-    return () => clearTimeout(timer);
-  }, [visible, nearby]);
+  }, [file, alt, visible, attempt]);
+
   return (
-    <div className="material-photo" ref={box}>
-      {frames.previous && (
-        <img
-          src={asset("config/" + frames.previous + ".webp")}
-          alt=""
-          aria-hidden="true"
-        />
-      )}
-      <img
-        key={frames.current}
-        src={asset("config/" + frames.current + ".webp")}
-        alt={alt}
-        loading="lazy"
-      />
+    <div className="material-photo" ref={box} aria-busy={layers.current?.file !== file && failed !== file}>
+      {[layers.previous, layers.current].map(frame => frame && (
+        <img key={frame.file} src={photo(frame.file)}
+          className={frame === layers.current ? "material-current" : undefined}
+          alt={frame === layers.current ? frame.alt : ""}
+          onAnimationEnd={() => setLayers(old => old.current === frame
+            ? { current: old.current, previous: null } : old)} />
+      ))}
       {failed === file && (
-        <span role="status">{tr("Preview unavailable")}</span>
+        <div className="material-error">
+          <span role="status">{tr("Preview unavailable")}</span>
+          <button className="plain-link" onClick={() => setAttempt(n => n + 1)}>{tr("Retry")}</button>
+        </div>
       )}
     </div>
   );
