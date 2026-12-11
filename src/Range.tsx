@@ -2,7 +2,15 @@ import { tr } from "./i18n";
 import { useCompact } from "./useCompact";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cars, carPhoto, link } from "./data";
-import { Disclosure, Eyebrow, Icon, Photo, useSwipe, useDialog } from "./ui";
+import {
+  Disclosure,
+  Eyebrow,
+  Icon,
+  Photo,
+  SelectionLine,
+  useSwipe,
+  useDialog,
+} from "./ui";
 import { PhotoSwap } from "./PhotoSwap";
 import { reduceMotion } from "./motion";
 const types = ["All models", "Saloon", "SUV", "Gran turismo", "Roadster"];
@@ -77,9 +85,13 @@ export function Range({
       return;
     }
     rail.scrollTo({
-      left: rail.scrollLeft + active.getBoundingClientRect().left -
-        rail.getBoundingClientRect().left - (rail.clientWidth - active.clientWidth) / 2,
-      behavior: railInitialized.current && !reduceMotion() ? "smooth" : "instant",
+      left:
+        rail.scrollLeft +
+        active.getBoundingClientRect().left -
+        rail.getBoundingClientRect().left -
+        (rail.clientWidth - active.clientWidth) / 2,
+      behavior:
+        railInitialized.current && !reduceMotion() ? "smooth" : "instant",
     });
     railInitialized.current = true;
   }, [phone, c?.id]);
@@ -104,6 +116,7 @@ export function Range({
           {m.family === "Concept" && <small>{tr("Study")}</small>}
         </button>
       ))}
+      <SelectionLine selection={c?.id ?? ""} />
     </div>
   );
   const Head = page ? "h1" : "h2";
@@ -221,6 +234,7 @@ export function Range({
                 {tr(t)}
               </button>
             ))}
+            <SelectionLine selection={type} />
           </div>
         )}
         <button
@@ -237,21 +251,19 @@ export function Range({
           )}
         </button>
       </div>
-      {phone
-        ? sheet && (
-            <FilterSheet close={() => setSheet(false)} count={list.length}>
-              {fields}
-            </FilterSheet>
-          )
-        : <Disclosure open={filters}>{fields}</Disclosure>}
+      {phone ? (
+        sheet && (
+          <FilterSheet close={() => setSheet(false)} count={list.length}>
+            {fields}
+          </FilterSheet>
+        )
+      ) : (
+        <Disclosure open={filters}>{fields}</Disclosure>
+      )}
       {c ? (
         <>
           {phone && rail}
-          <div
-            className="showroom"
-            data-direction={direction}
-            {...swipe}
-          >
+          <div className="showroom" data-direction={direction} {...swipe}>
             <div className="showroom-copy" key={c.id} data-motion>
               <span className="metadata">
                 {tr(
@@ -273,9 +285,16 @@ export function Range({
                 const model = cars[i];
                 return (
                   <Photo
-                    file={phone && model.id === "concept-c" ? "concept-c-cut.webp" : carPhoto(model)}
+                    file={
+                      phone && model.id === "concept-c"
+                        ? "concept-c-cut.webp"
+                        : carPhoto(model)
+                    }
                     alt={tr(model.caption)}
-                    className={"showroom-car " + (model.id === "concept-c" ? "concept-car" : "")}
+                    className={
+                      "showroom-car " +
+                      (model.id === "concept-c" ? "concept-car" : "")
+                    }
                     priority={page}
                     compactFirstFrame={page && phone && model.id === "a5"}
                   />
@@ -283,8 +302,17 @@ export function Range({
               }}
             />
             <div className="stage-foot">
-              <span key={c.id} data-motion>
-                {String(index + 1).padStart(2, "0")} <i />{" "}
+              <span>
+                <span key={c.id} data-motion>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <i>
+                  <b
+                    style={{
+                      transform: `scaleX(${(index + 1) / list.length})`,
+                    }}
+                  />
+                </i>
                 {String(list.length).padStart(2, "0")}
               </span>
               <div className="step-controls">
@@ -293,14 +321,14 @@ export function Range({
                   disabled={list.length < 2}
                   onClick={() => step(-1)}
                 >
-                  <Icon name="prev" size={15} />
+                  <Icon name="back" size={21} />
                 </button>
                 <button
                   aria-label={tr("Next model")}
                   disabled={list.length < 2}
                   onClick={() => step(1)}
                 >
-                  <Icon name="next" size={15} />
+                  <Icon name="forward" size={21} />
                 </button>
               </div>
             </div>

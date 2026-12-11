@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { tr } from "./i18n";
 import { reduceMotion } from "./motion";
 
 export function PhotoSwap<T extends string | number>({
@@ -21,41 +22,42 @@ export function PhotoSwap<T extends string | number>({
     previous: null,
   });
   const { shown, previous } = layers;
+  const [failed, setFailed] = useState<T | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const pending = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const image = pending.current?.querySelector("img");
-    if (!image) return;
+    const frame = pending.current;
+    if (!frame) return;
     let active = true;
-    const fail = () => {
-      if (active) onFailure?.(shown);
-    };
-    const ready = async () => {
+    const images = [...frame.querySelectorAll("img")];
+    const decode = async (image: HTMLImageElement) => {
+      // Lazy offscreen images are not guaranteed to start decoding on request.
+      image.loading = "eager";
       try {
         await image.decode();
-      } catch {
-        if (!image.naturalWidth) {
-          fail();
-          return;
-        }
+      } catch (error) {
+        if (!image.complete || !image.naturalWidth) throw error;
       }
-      if (!active) return;
-      setLayers({ shown: photo, previous: reduceMotion() ? null : shown });
-      onShown?.(photo);
     };
-    if (image.complete) {
-      if (image.naturalWidth) void ready();
-      else fail();
-    } else {
-      image.addEventListener("load", ready);
-      image.addEventListener("error", fail);
-    }
+    // A comparison must have both sides decoded before replacing the old view.
+    void Promise.all(images.map(decode)).then(
+      () => {
+        if (!active) return;
+        setFailed(null);
+        setLayers({ shown: photo, previous: reduceMotion() ? null : shown });
+        onShown?.(photo);
+      },
+      () => {
+        if (!active) return;
+        if (onFailure) onFailure(shown);
+        else setFailed(photo);
+      },
+    );
     return () => {
       active = false;
-      image.removeEventListener("load", ready);
-      image.removeEventListener("error", fail);
     };
-  }, [photo, shown, onShown, onFailure]);
+  }, [photo, shown, onShown, onFailure, attempt]);
 
   useEffect(() => {
     if (previous === null) return;
@@ -70,20 +72,27 @@ export function PhotoSwap<T extends string | number>({
   }, [shown, previous]);
 
   return (
-    <div className={"photo-swap " + className}>
+    <div
+      className={"photo-swap " + className}
+      aria-busy={photo !== shown && failed !== photo}
+      data-failed={failed === photo || undefined}
+    >
       {[...new Set([previous, shown, photo])].map((id) => {
         if (id === null) return null;
         const phase =
           id === shown ? "current" : id === previous ? "old" : "pending";
         return (
           <div
-            key={id}
+            key={id + ":" + attempt}
+            onErrorCapture={() => {
+              if (id === shown && shown === photo) setFailed(photo);
+            }}
             className="photo-frame"
             ref={id === photo && photo !== shown ? pending : undefined}
             data-frame={phase}
             data-photo={id}
             data-blend={(phase === "current" && previous !== null) || undefined}
-            aria-hidden={phase !== "current" || undefined}
+            aria-hidden={phase !== "current" || failed === photo || undefined}
             onAnimationEnd={(event) => {
               if (
                 event.target !== event.currentTarget ||
@@ -99,6 +108,20 @@ export function PhotoSwap<T extends string | number>({
           </div>
         );
       })}
+      {failed === photo && (
+        <div className="material-error">
+          <span role="status">{tr("Preview unavailable")}</span>
+          <button
+            className="plain-link"
+            onClick={() => {
+              setFailed(null);
+              setAttempt((count) => count + 1);
+            }}
+          >
+            {tr("Retry")}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

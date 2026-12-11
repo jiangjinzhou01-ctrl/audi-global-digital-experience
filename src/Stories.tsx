@@ -2,7 +2,16 @@ import { tr } from "./i18n";
 import { useCompact } from "./useCompact";
 import { useEffect, useRef, useState } from "react";
 import { asset, cars, carPhoto, link, subjects, technicalSource } from "./data";
-import { Eyebrow, Icon, Btn, Photo, Stats, useDialog, useSwipe } from "./ui";
+import {
+  Eyebrow,
+  Icon,
+  Btn,
+  Photo,
+  Stats,
+  SelectionLine,
+  useDialog,
+  useSwipe,
+} from "./ui";
 import { PhotoSwap } from "./PhotoSwap";
 import { reduceMotion } from "./motion";
 type Frame = { file: string; caption: string };
@@ -40,22 +49,30 @@ function Lightbox({
       <PhotoSwap
         className="lightbox-photo"
         photo={n}
-        render={(index) => <img {...swipe} src={asset(frames[index].file)} alt={tr(frames[index].caption)} />}
+        render={(index) => (
+          <img
+            {...swipe}
+            src={asset(frames[index].file)}
+            alt={tr(frames[index].caption)}
+          />
+        )}
       />
       <div className="lightbox-foot">
-        <span key={n} data-motion>{tr(frames[n].caption)}</span>
+        <span key={n} data-motion>
+          {tr(frames[n].caption)}
+        </span>
         <div className="step-controls">
           <button
             aria-label={tr("Previous photograph")}
             onClick={() => step(-1)}
           >
-            <Icon name="prev" />
+            <Icon name="back" />
           </button>
           <span>
             {n + 1} / {frames.length}
           </span>
           <button aria-label={tr("Next photograph")} onClick={() => step(1)}>
-            <Icon name="next" />
+            <Icon name="forward" />
           </button>
         </div>
       </div>
@@ -130,7 +147,13 @@ export function ModelDetail({ id }: { id: string }) {
               {tr(concept ? "Design study" : car.shape + " / " + car.power)}
             </Eyebrow>
             <h1>
-              {tr(car.name)}
+              {isRS ? (
+                <>
+                  {tr("Audi RS")} <span>e-tron GT</span>
+                </>
+              ) : (
+                tr(car.name)
+              )}
               {isRS && <small>{tr("performance")}</small>}
             </h1>
             <p className="lead">{tr(car.line)}</p>
@@ -212,7 +235,7 @@ export function ModelDetail({ id }: { id: string }) {
           )}
         >
           {tr(cars[(cars.indexOf(car) + 1) % cars.length].name)}
-          <Icon name="next" size={28} />
+          <Icon name="forward" size={28} />
         </a>
       </section>
     </>
@@ -365,15 +388,21 @@ export function Discover() {
         <span className="metadata">{tr("Concept vehicle")}</span>
         <a href="#/models/concept-c">
           {tr("Audi Concept C ")}
-          <Icon name="next" size={28} />
+          <Icon name="forward" size={28} />
         </a>
       </div>
     </>
   );
 }
+const engineeringFrames = subjects.map(({ image, alt }) => ({
+  file: image,
+  caption: alt,
+}));
+
 export function Technology() {
   const phone = useCompact();
   const [current, setCurrent] = useState(0),
+    [activePhoto, setActivePhoto] = useState<number | null>(null),
     scrollRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (phone) return;
@@ -415,9 +444,23 @@ export function Technology() {
             <PhotoSwap
               className="tech-photo"
               photo={current}
-              render={(index) => <img src={asset(subjects[index].image)} alt={tr(subjects[index].alt)} />}
+              render={(index) => (
+                <img
+                  src={asset(subjects[index].image)}
+                  alt={tr(subjects[index].alt)}
+                />
+              )}
             />
-            <span key={current} data-motion>{tr(subjects[current].alt)}</span>
+            <button
+              className="tech-expand"
+              onClick={() => setActivePhoto(current)}
+              aria-label={tr("Enlarge photograph · " + subjects[current].alt)}
+            >
+              <span key={current} data-motion>
+                {tr(subjects[current].alt)}
+              </span>
+              <Icon name="expand" size={23} />
+            </button>
             <div className="chapter-picker">
               {subjects.map((s, i) => (
                 <button
@@ -432,6 +475,7 @@ export function Technology() {
                   }
                 />
               ))}
+              <SelectionLine selection={current} />
             </div>
           </div>
         )}
@@ -440,8 +484,20 @@ export function Technology() {
             <article id={"tech-" + i} key={s.title}>
               {phone && (
                 <figure>
-                  <Photo file={s.image} alt={tr(s.alt)} priority={i === 0} compactFirstFrame={i === 0} />
-                  <figcaption>0{i + 1} / 06</figcaption>
+                  <Photo
+                    file={s.image}
+                    alt={tr(s.alt)}
+                    priority={i === 0}
+                    compactFirstFrame={i === 0}
+                  />
+                  <button
+                    className="tech-expand"
+                    onClick={() => setActivePhoto(i)}
+                    aria-label={`0${i + 1} / 06 · ${tr("Enlarge photograph · " + s.alt)}`}
+                  >
+                    <span>0{i + 1} / 06</span>
+                    <Icon name="expand" size={22} />
+                  </button>
                 </figure>
               )}
               <Eyebrow>{tr(s.title)}</Eyebrow>
@@ -451,6 +507,13 @@ export function Technology() {
           ))}
         </div>
       </div>
+      {activePhoto !== null && (
+        <Lightbox
+          frames={engineeringFrames}
+          initial={activePhoto}
+          close={() => setActivePhoto(null)}
+        />
+      )}
       <Gallery
         title={tr("In the cockpit.")}
         frames={[

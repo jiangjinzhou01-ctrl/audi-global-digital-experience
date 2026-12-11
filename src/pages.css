@@ -81,6 +81,9 @@ dialog::backdrop {
   gap: 13px;
 }
 .menu-grid nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: clamp(1.5rem, 2.3vw, 2.7rem);
   line-height: 1.25;
   letter-spacing: -0.04em;
@@ -131,9 +134,18 @@ dialog::backdrop {
   gap: 0 28px;
 }
 .search-results a {
-  padding: 13px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
   border-bottom: 1px solid #ddd;
   font-size: 1rem;
+}
+.search-results img {
+  object-fit: contain;
+  width: min(27%, 100px);
+  height: 50px;
 }
 .search-results small {
   display: block;
@@ -162,7 +174,7 @@ dialog::backdrop {
   margin: 20px 0 30px;
 }
 .model-intro {
-  background: #f1f2f2;
+  background: var(--studio);
   padding-top: 26px;
 }
 .crumb {
@@ -183,6 +195,9 @@ dialog::backdrop {
 .model-layout h1 {
   font-size: clamp(3.4rem, 5.2vw, 6rem);
   margin: 17px 0 20px;
+}
+.model-layout h1 span {
+  white-space: nowrap;
 }
 .model-layout h1 small {
   display: block;
@@ -357,7 +372,7 @@ dialog::backdrop {
   grid-template-columns: 5fr 7fr;
   align-items: center;
   gap: 4%;
-  background: #eaeced;
+  background: var(--studio);
 }
 .electric-intro img {
   filter: drop-shadow(0 16px 10px #0002);
@@ -424,12 +439,13 @@ dialog::backdrop {
 }
 .design-cover {
   margin: 0 var(--pad);
-  background: #ecebea;
+  overflow: hidden;
 }
 .design-cover img {
   width: 100%;
-  height: clamp(420px, 41vw, 780px);
-  object-fit: contain;
+  height: clamp(460px, 51vw, 950px);
+  object-fit: cover;
+  object-position: center 62%;
 }
 .technology-title h1 {
   margin: 20px 0;
@@ -454,40 +470,48 @@ dialog::backdrop {
   height: 100%;
   object-fit: cover;
 }
-.tech-sticky > span {
+.tech-expand {
   position: absolute;
-  bottom: 20px;
-  left: 5%;
-  font-size: 0.8rem;
-  background: #111c;
-  padding: 5px 10px;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 60px 5% 24px;
+  width: 100%;
+  font-size: 0.82rem;
+  letter-spacing: 0.025em;
+  color: white;
+  background: linear-gradient(0deg, #000b, transparent);
+}
+.tech-expand:focus-visible {
+  outline-offset: -4px;
 }
 .chapter-picker {
   position: absolute;
   display: flex;
   top: 16px;
   left: 5%;
-  gap: 4px;
 }
 .chapter-picker button {
-  width: 27px;
-  height: 30px;
+  width: clamp(30px, 3vw, 48px);
+  height: 44px;
   display: grid;
   align-items: center;
 }
 .chapter-picker button:after {
   content: "";
-  height: 3px;
-  background: #999;
+  height: 2px;
+  background: #0007;
 }
-.chapter-picker [aria-pressed="true"]:after {
-  background: white;
+.chapter-picker .selection-line {
+  bottom: calc(50% - 1px);
 }
 .tech-chapters {
   padding: 0 var(--pad) 0 4vw;
 }
 .tech-chapters article {
-  min-height: 65vh;
+  min-height: 65svh;
   display: flex;
   flex-direction: column;
   justify-content: center;

@@ -1,0 +1,128 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "scene": "home",
+    "changed": 233697,
+    "ratio": 0.7099799489609916
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scene": "models",
+    "changed": 257225,
+    "ratio": 0.7814588649896707
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scene": "configure",
+    "changed": 125673,
+    "ratio": 0.38179912504557056
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scene": "technology",
+    "changed": 37785,
+    "ratio": 0.11479219832300401
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scene": "discover",
+    "changed": 0,
+    "ratio": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scene": "home+search",
+    "changed": 31877,
+    "ratio": 0.09684348037428606
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scene": "configure+compare",
+    "changed": 136471,
+    "ratio": 0.41460384007777373
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scene": "configure+wheel",
+    "changed": 126108,
+    "ratio": 0.3831206707983959
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "scene": "home",
+    "changed": 201522,
+    "ratio": 0.6122311337951148
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "scene": "models",
+    "changed": 260921,
+    "ratio": 0.7926874468343663
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "scene": "configure",
+    "changed": 90376,
+    "ratio": 0.274565560821485
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "scene": "technology",
+    "changed": 2457,
+    "ratio": 0.007464454976303317
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "scene": "discover",
+    "changed": 0,
+    "ratio": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scene": "home",
+    "changed": 188656,
+    "ratio": 0.1455679012345679
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scene": "models",
+    "changed": 965254,
+    "ratio": 0.7447947530864197
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scene": "configure",
+    "changed": 545790,
+    "ratio": 0.42113425925925924
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scene": "technology",
+    "changed": 7985,
+    "ratio": 0.006161265432098766
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scene": "discover",
+    "changed": 714835,
+    "ratio": 0.5515702160493827
+  }
+]

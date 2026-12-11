@@ -1,5 +1,9 @@
 # V3 验收记录
 
+[交互与视觉修订的截图、测试范围和像素记录](docs/motion/README.md)
+
+以下为 V3 首次交付的历史记录。
+
 基线为仓库 V2 提交 `ca583ab`。浏览器通过 HTTP 打开两个版本的生产构建，站点部署在 `/audi-global-digital-experience/`，与 GitHub Pages 的仓库子目录一致。
 
 ## 视觉回归

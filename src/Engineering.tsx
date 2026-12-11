@@ -33,17 +33,28 @@ export function Engineering({ page = false }: { page?: boolean }) {
           <PhotoSwap
             className="engineering-photo"
             photo={selected}
-            render={(index) => <Photo file={subjects[index].image} alt={tr(subjects[index].alt)} />}
+            render={(index) => (
+              <Photo
+                file={subjects[index].image}
+                alt={tr(subjects[index].alt)}
+              />
+            )}
           />
           <figcaption>
-            <span key={subject.alt} data-motion>{tr(subject.alt)}</span>
-            <span key={selected} data-motion>{String(selected + 1).padStart(2, "0")} / 06</span>
+            <span key={subject.alt} data-motion>
+              {tr(subject.alt)}
+            </span>
+            <span key={selected} data-motion>
+              {String(selected + 1).padStart(2, "0")} / 06
+            </span>
           </figcaption>
         </figure>
         {phone ? (
           <div className="engineering-caption">
             <div className="chapter-head">
-              <h3 key={subject.title} data-motion>{tr(subject.title)}</h3>
+              <h3 key={subject.title} data-motion>
+                {tr(subject.title)}
+              </h3>
               <div className="step-controls">
                 {[-1, 1].map((d) => (
                   <button
@@ -55,12 +66,14 @@ export function Engineering({ page = false }: { page?: boolean }) {
                       )
                     }
                   >
-                    <Icon name={d > 0 ? "next" : "prev"} />
+                    <Icon name={d > 0 ? "forward" : "back"} />
                   </button>
                 ))}
               </div>
             </div>
-            <p key={subject.body} data-motion>{tr(subject.body)}</p>
+            <p key={subject.body} data-motion>
+              {tr(subject.body)}
+            </p>
           </div>
         ) : (
           <div className="engineering-list">
@@ -71,9 +84,11 @@ export function Engineering({ page = false }: { page?: boolean }) {
                   onClick={() => setSelected(i)}
                 >
                   {tr(s.title)}
-                  <Icon name={selected === i ? "minus" : "plus"} size={17} />
+                  <Icon name="plus" size={17} />
                 </button>
-                <Disclosure open={selected === i}><p>{tr(s.body)}</p></Disclosure>
+                <Disclosure open={selected === i}>
+                  <p>{tr(s.body)}</p>
+                </Disclosure>
               </div>
             ))}
           </div>

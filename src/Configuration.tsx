@@ -1,7 +1,8 @@
+import { asset } from "./data";
 import { tr } from "./i18n";
 import { useEffect, useState } from "react";
 import { MaterialPhoto } from "./MaterialPhoto";
-import { Disclosure, Eyebrow, Icon, useSwipe } from "./ui";
+import { Disclosure, Eyebrow, Icon, SelectionLine, useSwipe } from "./ui";
 import {
   currentKey,
   defaults,
@@ -11,11 +12,12 @@ import {
   materials,
   persist,
   selectFinish,
+  viewFile,
+  views,
 } from "./materials";
-import type { Build, Material } from "./materials";
+import type { Build, Material, View } from "./materials";
 import { materialTitles, StudyLibrary } from "./StudyLibrary";
-const views = ["front", "rear", "interior"] as const;
-type View = (typeof views)[number];
+
 export default function Configuration({ page = true }: { page?: boolean }) {
   const [build, setBuild] = useState<Build>(loadBuild),
     [view, setView] = useState<View>("front"),
@@ -50,10 +52,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
     if (t === "trim") setView("interior");
     else if (view === "interior") setView("front");
   }
-  const file =
-    view === "interior"
-      ? "interior-" + build.trim
-      : view + "-" + build.paint + "-" + build.wheel;
+  const file = viewFile(build, view);
   const options = finishes[tab];
   const active = build[tab];
   const Head = page ? "h1" : "h2";
@@ -89,7 +88,11 @@ export default function Configuration({ page = true }: { page?: boolean }) {
                   ].join(" · ")
             }
           />
-          <div className="view-picker" aria-label={tr("Vehicle view")}>
+          <div
+            className="view-picker"
+            role="group"
+            aria-label={tr("Vehicle view")}
+          >
             {views.map((v) => (
               <button
                 key={v}
@@ -101,6 +104,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
                 )}
               </button>
             ))}
+            <SelectionLine selection={view} />
           </div>
         </div>
         <div className="config-controls">
@@ -120,6 +124,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
                 {tr(materialTitles[t])}
               </button>
             ))}
+            <SelectionLine selection={tab} />
           </div>
           <div className="swatches" key={tab} data-motion>
             {Object.entries(options).map(([id, label]) => (
@@ -135,13 +140,32 @@ export default function Configuration({ page = true }: { page?: boolean }) {
                   setBuild((value) => selectFinish(value, tab, id))
                 }
               >
-                {active === id && <Icon name="check" size={17} />}
+                <span
+                  className="sample"
+                  style={
+                    tab === "paint"
+                      ? undefined
+                      : {
+                          backgroundImage: `url("${asset(
+                            "config/" +
+                              (tab === "trim"
+                                ? "interior-" + id
+                                : "front-" + build.paint + "-" + id) +
+                              ".webp",
+                          )}")`,
+                        }
+                  }
+                >
+                  {active === id && <Icon name="check" size={17} />}
+                </span>
                 <span className="swatch-label">{tr(label)}</span>
               </button>
             ))}
           </div>
           <p aria-live="polite" className="finish-name">
-            <span key={tab + active} data-motion>{tr(finishLabel(build, tab))}</span>
+            <span key={tab + active} data-motion>
+              {tr(finishLabel(build, tab))}
+            </span>
           </p>
           <button
             className="summary-trigger"
@@ -149,7 +173,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
             onClick={() => setSummary(!summary)}
           >
             {tr("Configuration summary")}
-            <Icon name={summary ? "minus" : "plus"} size={17} />
+            <Icon name="plus" size={17} />
           </button>
           <Disclosure open={summary}>
             <dl className="summary-list">
@@ -175,7 +199,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
           {!storageOK &&
             " " + tr("Device storage is unavailable. Keep a share link.")}
         </p>
-        <button className="underlink" onClick={() => setLibrary(true)}>
+        <button className="button primary" onClick={() => setLibrary(true)}>
           {tr("Save, compare & share")} <Icon name="next" size={14} />
         </button>
       </div>

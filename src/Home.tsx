@@ -3,7 +3,15 @@ import { useCompact } from "./useCompact";
 import { useEffect, useState, useRef, lazy, Suspense } from "react";
 import { posterSources } from "./photography";
 import { asset, link } from "./data";
-import { Eyebrow, Icon, Btn, Stats, useSwipe, Photo } from "./ui";
+import {
+  Eyebrow,
+  Icon,
+  Btn,
+  Stats,
+  useSwipe,
+  Photo,
+  SelectionLine,
+} from "./ui";
 import { Range } from "./Range";
 import { Engineering } from "./Engineering";
 import { PhotoSwap } from "./PhotoSwap";
@@ -50,7 +58,12 @@ const stories = [
     secondName: "Discover Audi design",
   },
 ];
-function Hero({ i, setI, shown, setShown }: {
+function Hero({
+  i,
+  setI,
+  shown,
+  setShown,
+}: {
   i: number;
   setI: (index: number) => void;
   shown: number;
@@ -113,9 +126,37 @@ function Hero({ i, setI, shown, setShown }: {
             </picture>
           )}
         />
-        <div className="poster-heading">
+        <div className="poster-heading" aria-live="polite" aria-atomic="true">
           <div className="poster-topline">
-            <Eyebrow key={s.tag} sport={shown === 0}>{tr(s.tag)}</Eyebrow>
+            <Eyebrow key={s.tag} sport={shown === 0}>
+              {tr(s.tag)}
+            </Eyebrow>
+          </div>
+          <h1 key={s.to} data-motion>
+            {locale() === "zh-CN" && shown === 0 ? (
+              <>
+                进取，
+                <br />
+                至纯之形。
+              </>
+            ) : (
+              tr(s.title.join(" "))
+            )}
+          </h1>
+          <p key={s.copy} data-motion>
+            {tr(s.copy)}
+          </p>
+        </div>
+        <div className="poster-foot">
+          <div className="poster-navigation">
+            <span
+              className="story-number"
+              aria-hidden="true"
+              key={i}
+              data-motion
+            >
+              {String(i + 1).padStart(2, "0")}
+            </span>
             <div
               className="poster-pager"
               role="group"
@@ -131,27 +172,31 @@ function Hero({ i, setI, shown, setShown }: {
                   <i />
                 </button>
               ))}
+              <SelectionLine selection={i} />
+            </div>
+            <span className="story-count" aria-hidden="true">
+              03
+            </span>
+            <div className="step-controls">
+              <button
+                onClick={() => step(-1)}
+                aria-label={tr("Previous story")}
+              >
+                <Icon name="back" size={22} />
+              </button>
+              <button onClick={() => step(1)} aria-label={tr("Next story")}>
+                <Icon name="forward" size={22} />
+              </button>
             </div>
           </div>
-          <h1 key={s.to} data-motion>
-            {locale() === "zh-CN" && shown === 0 ? (
-              <>
-                进取，
-                <br />
-                至纯之形。
-              </>
-            ) : (
-              tr(s.title.join(" "))
-            )}
-          </h1>
-          <p key={s.copy} data-motion>{tr(s.copy)}</p>
-        </div>
-        <div className="poster-foot">
           <div className="poster-actions">
             <Btn to={s.to}>
-              {tr(s.action)} <Icon name="next" size={15} />
+              {tr(shown === 2 ? "Concept C" : "Explore model")}
+              <Icon name="next" size={15} />
             </Btn>
-            <a href={link(s.second)}>{tr(s.secondName)}</a>
+            <a href={link(s.second)}>
+              {tr(shown === 2 ? "Audi design" : "Audi electric")}
+            </a>
           </div>
         </div>
       </section>
@@ -176,7 +221,11 @@ function Hero({ i, setI, shown, setShown }: {
           return (
             <picture>
               <source media="(max-width: 800px)" srcSet={asset(story.mobile)} />
-              <img src={asset(story.image)} alt={tr(story.alt)} fetchPriority="high" />
+              <img
+                src={asset(story.image)}
+                alt={tr(story.alt)}
+                fetchPriority="high"
+              />
             </picture>
           );
         }}
@@ -210,6 +259,7 @@ function Hero({ i, setI, shown, setShown }: {
                 <i />
               </button>
             ))}
+            <SelectionLine selection={i} />
           </div>
           <span className="pager-total">03</span>
           <button
