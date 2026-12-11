@@ -254,6 +254,7 @@
   "Isolated the vehicle using a transparency mask, cropped, resized and converted to WebP. This adaptation retains the source photograph’s license.": "以透明蒙版分离车辆，裁切、缩放并转换为 WebP。衍生图沿用原作许可证。",
   "Portrait composition using the masked photograph, generated concrete pavilion and contact shadow.": "竖版合成，使用实拍车辆蒙版、生成的混凝土展亭以及接触阴影。",
   "Portrait study with the original frontal photograph and extended backdrop.": "由原始正面照片延展背景，形成竖版构图。",
+  "Resized and AVIF encoded.": "调整尺寸并编码为 AVIF。",
   "Resized and WebP encoded.": "缩放并编码为 WebP。",
   "Resized and converted to WebP. Display crops vary with viewport.": "缩放并转为 WebP，展示裁切随视口变化。",
   "Resized and converted to WebP. Original photograph.": "原始摄影经缩放并转换为 WebP。",

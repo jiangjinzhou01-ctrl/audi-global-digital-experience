@@ -469,11 +469,9 @@ dialog[open][data-closing]::backdrop {
   @keyframes story-arrive {
     from {
       translate: 0 16px;
-      opacity: 0.6;
     }
     to {
       translate: 0 0;
-      opacity: 1;
     }
   }
 }

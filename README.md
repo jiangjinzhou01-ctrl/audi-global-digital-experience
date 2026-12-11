@@ -51,7 +51,8 @@ Playwright 启动仓库子路径上的 Vite 生产预览，检查全部路由、
 - `src/Home.tsx` 组织首屏和首页各章节。
 - `src/Range.tsx` 实现车身类别、动力和系列的组合筛选。
 - `src/Configuration.tsx` 管理真实前后视角、配色、轮毂表面处理、内饰材质和本机保存。
-- `src/Stories.tsx` 包含车型详情、滚动工程叙事、摄影浏览器与专题页面。
+- `src/Stories.tsx` 包含车型详情与品牌专题。
+- `src/Technology.tsx` 管理工程章节，首屏直接渲染。`src/Gallery.tsx` 负责摄影浏览器，放大后按需请求原尺寸图像。
 - `src/ui.tsx` 提供通用图形、按钮、手势与对话框行为。
 - `public/media/` 保存本地摄影资料与配置器成像。逐项署名保存在 `credits.json`，也可从页脚的 Image credits 进入。
 - `public/fonts/` 包含自托管的 Manrope 字体及 SIL 开放字体许可证。

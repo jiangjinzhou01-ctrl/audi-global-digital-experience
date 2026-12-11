@@ -13,6 +13,7 @@ import { createRoot } from "react-dom/client";
 import { Header, Footer } from "./Navigation";
 import { cars, sections } from "./data";
 import Home from "./Home";
+import { Technology } from "./Technology";
 import { Range } from "./Range";
 import "./style.css";
 import "./pages.css";
@@ -25,9 +26,6 @@ const ModelDetail = lazy(() =>
 );
 const Electric = lazy(() => Stories().then((m) => ({ default: m.Electric })));
 const Sport = lazy(() => Stories().then((m) => ({ default: m.Sport })));
-const Technology = lazy(() =>
-  Stories().then((m) => ({ default: m.Technology })),
-);
 const Discover = lazy(() => Stories().then((m) => ({ default: m.Discover })));
 const NotFound = lazy(() => Stories().then((m) => ({ default: m.NotFound })));
 const Credits = lazy(() =>
