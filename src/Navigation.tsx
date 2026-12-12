@@ -275,7 +275,7 @@ export function Header({ route }: { route: string }) {
               className="language-toggle"
               lang={locale() === "en" ? "zh-CN" : "en"}
               aria-label={
-                locale() === "en" ? "切换为简体中文" : "Switch to English"
+                locale() === "en" ? "切换为简体中文" : "EN · Switch to English"
               }
               onClick={() => setLocale(locale() === "en" ? "zh-CN" : "en")}
             >

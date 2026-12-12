@@ -11,6 +11,8 @@ test("the four measurements count once with fixed columns and staggered starts",
 }) => {
   await page.goto("?lang=zh-CN#/");
   await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator(".language-toggle")).toHaveAccessibleName(/^EN /);
+  await expect(page.locator(".tail-study img")).toHaveCount(0);
   const stats = page.locator(".stats");
   const digits = stats.locator("[data-count]");
   await expect(digits).toHaveText(["0", "0.0", "0", "0"]);

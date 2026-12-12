@@ -6,16 +6,21 @@ export function counter(source: string) {
   const digits = match[2]?.length ?? 0;
   const factor = 10 ** digits;
   const target = Math.round(Number(source.replace(/[,%]/g, "")) * factor);
-  const formatter = new Intl.NumberFormat("en", {
-    useGrouping: source.includes(","),
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  });
+  const formatter = source.includes(",")
+    ? new Intl.NumberFormat("en", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      })
+    : null;
   return (progress: number) => {
     if (progress >= 1) return source;
     const eased = 1 - (1 - Math.max(0, progress)) ** 2.6;
     // A small integer like 4 must not reach its destination halfway through.
     const n = Math.min(target - 1, Math.round(target * eased));
-    return formatter.format(Math.max(0, n) / factor) + (match[3] ?? "");
+    const value = Math.max(0, n) / factor;
+    return (
+      (formatter ? formatter.format(value) : value.toFixed(digits)) +
+      (match[3] ?? "")
+    );
   };
 }

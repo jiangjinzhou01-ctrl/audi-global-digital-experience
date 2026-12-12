@@ -108,7 +108,8 @@ export function Stats({ story = 0 }: { story?: number }) {
           : clamp((height - box.top) / (height + box.height));
         const open = reduced ? 1 : ramp(0.16, 0.54, pan);
         return () => {
-          if (!loaded) {
+          // Keep the rear plate off the critical path until the data row approaches.
+          if (!loaded && distance > -16) {
             loaded = true;
             prime(true);
           }
