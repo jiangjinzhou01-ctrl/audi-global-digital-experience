@@ -390,7 +390,6 @@ main {
   top: 49%;
   transform: translateY(-50%);
   max-width: 53%;
-  animation: motion-in var(--motion-panel) var(--ease);
 }
 .hero-content .eyebrow {
   font-size: 0.72rem;
@@ -490,48 +489,6 @@ main {
 }
 .hero-media [data-photo="2"] img {
   object-position: center 56%;
-}
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: #111213;
-  color: #fff;
-  padding: 27px var(--pad) 28px;
-}
-.stat {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 1.5vw, 30px);
-  border-left: 1px solid #454648;
-  padding-left: clamp(17px, 3vw, 66px);
-}
-.spec-model + .stat {
-  border: 0;
-  padding-left: 0;
-}
-.stat > svg {
-  color: #babbbd;
-  width: 24px;
-  height: 24px;
-}
-.stat-value {
-  font-size: clamp(1.75rem, 2.45vw, 3rem);
-  line-height: 1.2;
-  letter-spacing: -0.045em;
-  font-weight: 420;
-  display: block;
-}
-.stat-value small {
-  font-size: 0.5em;
-  margin-left: 5px;
-  letter-spacing: -0.01em;
-}
-.stat-label {
-  font-size: 0.71rem;
-  letter-spacing: 0.01em;
-  color: #bbbdc0;
-  display: block;
-  margin-top: 4px;
 }
 .range {
   background: var(--studio);
@@ -1076,9 +1033,6 @@ footer {
   to {
     transform: scale(1.035);
   }
-}
-.spec-model {
-  display: none;
 }
 .material-photo {
   position: relative;

@@ -1,3 +1,4 @@
+import { Lab } from "./Lab";
 import { useEffect, useRef, useState } from "react";
 import { tr } from "./i18n";
 import { useCompact } from "./useCompact";
@@ -5,7 +6,7 @@ import { asset, subjects } from "./data";
 import { Eyebrow, Icon, Photo, SelectionLine } from "./ui";
 import { PhotoSwap } from "./PhotoSwap";
 import { Gallery, Lightbox } from "./Gallery";
-import { reduceMotion } from "./motion";
+import { reduceMotion, onFrame, lens, revealCopy } from "./motion";
 
 const engineeringFrames = subjects.map(({ image, alt }) => ({
   file: image,
@@ -19,34 +20,20 @@ export function Technology() {
     scrollRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (phone) return;
-    const update = () => {
-      const chapters = Array.from(
-        scrollRef.current?.querySelectorAll("article") || [],
-      );
+    const chapters = Array.from(
+      scrollRef.current?.querySelectorAll("article") || [],
+    );
+    return onFrame(({ height }) => {
       let idx = 0;
       chapters.forEach((el, i) => {
-        if (el.getBoundingClientRect().top < innerHeight * 0.58) idx = i;
+        if (el.getBoundingClientRect().top < height * 0.58) idx = i;
       });
-      setCurrent(idx);
-    };
-    let f = 0;
-    const scroll = () => {
-      if (!f)
-        f = requestAnimationFrame(() => {
-          update();
-          f = 0;
-        });
-    };
-    update();
-    window.addEventListener("scroll", scroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", scroll);
-      cancelAnimationFrame(f);
-    };
+      return () => setCurrent(idx);
+    });
   }, [phone]);
   return (
     <>
-      <section className="technology-title section-pad">
+      <section ref={revealCopy} className="technology-title section-pad">
         <Eyebrow>{tr("Technology")}</Eyebrow>
         <h1>{tr("Inside the engineering.")}</h1>
         <p>{tr("Six perspectives on how an Audi works.")}</p>
@@ -94,9 +81,9 @@ export function Technology() {
         )}
         <div className="tech-chapters">
           {subjects.map((s, i) => (
-            <article id={"tech-" + i} key={s.title}>
+            <article ref={revealCopy} id={"tech-" + i} key={s.title}>
               {phone && (
-                <figure>
+                <figure ref={lens}>
                   <picture>
                     {i === 0 && (
                       <source
@@ -130,6 +117,7 @@ export function Technology() {
               <Eyebrow>{tr(s.title)}</Eyebrow>
               <h2>{tr(s.sub)}</h2>
               <p>{tr(s.body)}</p>
+              <Lab id={i} />
             </article>
           ))}
         </div>

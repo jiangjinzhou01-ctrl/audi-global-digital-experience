@@ -33,9 +33,7 @@ test("a slow cover keeps the current image and rapid selections settle", async (
       "1",
     );
     await expect(current).toHaveAttribute("data-photo", "0");
-    await expect(page.locator(".poster h1")).toHaveText(
-      "Progress in its purest form.",
-    );
+    await expect(page.locator(".poster h1")).toHaveText("Beyond form.");
 
     await concept.click();
     await expect(current).toHaveAttribute("data-photo", "2");

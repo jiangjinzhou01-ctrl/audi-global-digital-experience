@@ -1,0 +1,407 @@
+[
+  {
+    "name": "about.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 11936,
+    "total": 329160
+  },
+  {
+    "name": "configure.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 29443,
+    "total": 329160
+  },
+  {
+    "name": "credits.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 0,
+    "total": 329160
+  },
+  {
+    "name": "discover.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 0,
+    "total": 329160
+  },
+  {
+    "name": "electric.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 0,
+    "total": 329160
+  },
+  {
+    "name": "home.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 205747,
+    "total": 329160
+  },
+  {
+    "name": "models.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 9148,
+    "total": 329160
+  },
+  {
+    "name": "models_a5.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 40982,
+    "total": 329160
+  },
+  {
+    "name": "models_a6.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 42518,
+    "total": 329160
+  },
+  {
+    "name": "models_concept-c.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 7954,
+    "total": 329160
+  },
+  {
+    "name": "models_q5.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 39621,
+    "total": 329160
+  },
+  {
+    "name": "models_q6.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 38213,
+    "total": 329160
+  },
+  {
+    "name": "models_rs-gt.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 205542,
+    "total": 329160
+  },
+  {
+    "name": "sport.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 0,
+    "total": 329160
+  },
+  {
+    "name": "technology.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "pixelsOver16": 122349,
+    "total": 329160
+  },
+  {
+    "name": "about.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 8991,
+    "total": 1296000
+  },
+  {
+    "name": "configure.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 44792,
+    "total": 1296000
+  },
+  {
+    "name": "credits.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 0,
+    "total": 1296000
+  },
+  {
+    "name": "discover.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 0,
+    "total": 1296000
+  },
+  {
+    "name": "electric.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 0,
+    "total": 1296000
+  },
+  {
+    "name": "home.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 735868,
+    "total": 1296000
+  },
+  {
+    "name": "models.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 1193,
+    "total": 1296000
+  },
+  {
+    "name": "models_a5.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 128271,
+    "total": 1296000
+  },
+  {
+    "name": "models_a6.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 419931,
+    "total": 1296000
+  },
+  {
+    "name": "models_concept-c.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 244273,
+    "total": 1296000
+  },
+  {
+    "name": "models_q5.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 490228,
+    "total": 1296000
+  },
+  {
+    "name": "models_q6.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 123858,
+    "total": 1296000
+  },
+  {
+    "name": "models_rs-gt.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 741745,
+    "total": 1296000
+  },
+  {
+    "name": "sport.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 0,
+    "total": 1296000
+  },
+  {
+    "name": "technology.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelsOver16": 31769,
+    "total": 1296000
+  },
+  {
+    "name": "about.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 75718,
+    "total": 786432
+  },
+  {
+    "name": "configure.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 137427,
+    "total": 786432
+  },
+  {
+    "name": "credits.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 0,
+    "total": 786432
+  },
+  {
+    "name": "discover.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 0,
+    "total": 786432
+  },
+  {
+    "name": "electric.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 0,
+    "total": 786432
+  },
+  {
+    "name": "home.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 594233,
+    "total": 786432
+  },
+  {
+    "name": "models.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 56170,
+    "total": 786432
+  },
+  {
+    "name": "models_a5.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 71512,
+    "total": 786432
+  },
+  {
+    "name": "models_a6.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 72846,
+    "total": 786432
+  },
+  {
+    "name": "models_concept-c.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 20915,
+    "total": 786432
+  },
+  {
+    "name": "models_q5.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 71045,
+    "total": 786432
+  },
+  {
+    "name": "models_q6.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 75826,
+    "total": 786432
+  },
+  {
+    "name": "models_rs-gt.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 459557,
+    "total": 786432
+  },
+  {
+    "name": "sport.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 0,
+    "total": 786432
+  },
+  {
+    "name": "technology.png",
+    "viewport": [
+      768,
+      1024
+    ],
+    "pixelsOver16": 29723,
+    "total": 786432
+  }
+]

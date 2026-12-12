@@ -1,0 +1,153 @@
+.compare-page {
+  background: var(--studio);
+  padding-block: var(--deck);
+}
+.compare-page h1 {
+  font-size: var(--display);
+  letter-spacing: -0.055em;
+  margin: 0.25em 0;
+}
+.compare-page p,
+.dimensions p {
+  font-size: clamp(0.86rem, 1.07vw, 1.13rem);
+  line-height: 1.6;
+  color: #505356;
+  max-width: 60ch;
+}
+.choose-cars,
+.copy-cars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px var(--rail);
+  margin-top: 24px;
+}
+.choose-cars button {
+  min-height: 44px;
+  min-width: 44px;
+  border-bottom: 2px solid transparent;
+  font-weight: 550;
+}
+.choose-cars button[aria-pressed="true"] {
+  border-color: var(--signal);
+}
+.choose-cars button:disabled {
+  color: #717476;
+}
+.copy-cars input {
+  width: min(100%, 32rem);
+  padding: 10px;
+}
+.compare-cars,
+.envelopes {
+  display: flex;
+  gap: var(--rail);
+  margin-top: var(--deck);
+}
+.compare-cars a,
+.envelopes figure {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.compare-cars img {
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 18px;
+  mix-blend-mode: multiply;
+}
+.dimensions {
+  padding-block: var(--deck);
+  font-size: clamp(0.875rem, 1.05vw, 1.14rem);
+}
+.dimensions[data-single="true"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pad);
+}
+.dimensions h2 {
+  font-size: clamp(30px, 3.1vw, 64px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  margin: 16px 0;
+}
+.envelopes {
+  margin: 2em 0;
+}
+.outline {
+  display: block;
+  width: min(100%, 400px);
+  margin-bottom: 1em;
+}
+.dimensions figcaption {
+  line-height: 1.65;
+}
+.dimensions figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.dimensions table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 22px;
+}
+.dimensions :is(td, th) {
+  border-bottom: var(--hairline);
+  vertical-align: bottom;
+  position: relative;
+  text-align: left;
+  padding: 15px 4px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.dimensions thead th {
+  font-weight: 700;
+}
+.dimensions small {
+  font-size: 0.84em;
+  color: var(--muted);
+}
+.dimensions td i {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #a7132d;
+  transform-origin: left;
+}
+@media (max-width: 850px) {
+  .dimensions[data-single="true"] {
+    display: block;
+  }
+}
+@media (max-width: 650px) {
+  .compare-cars,
+  .envelopes {
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+  .dimensions table {
+    font-size: clamp(11px, 3.25vw, 15px);
+  }
+  .dimensions[data-single="true"] table {
+    font-size: 0.94rem;
+  }
+  .dimensions :is(td, th) {
+    padding: 13px 2px;
+  }
+  .dimensions thead th:first-child {
+    width: 32%;
+  }
+  .dimensions:not([data-single="true"])
+    tr:has(td:nth-child(4))
+    > *:first-child {
+    width: 25%;
+  }
+  .dimensions figcaption a {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+}

@@ -20,7 +20,7 @@
       crossorigin
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Audi — Form and Motion V3" />
+    <meta property="og:title" content="Audi — Beyond Form V4" />
     <meta property="og:locale" content="en_US" />
     <meta
       property="og:description"
@@ -34,10 +34,44 @@
       property="og:image:alt"
       content="RS e-tron GT performance in a concrete pavilion"
     />
-    <title>Audi — Form and Motion V3</title>
+    <title>Audi — Beyond Form V4</title>
     <script>
-      if (matchMedia("(max-width: 700px), (max-height: 500px) and (max-width: 950px)").matches) {
-        const route = location.hash.replace(/^#\/?/, "").split("?")[0].replace(/\/$/, "");
+      const rootBase = document.querySelector("base");
+      if (rootBase) rootBase.href = rootBase.href;
+      const route =
+        (!location.hash && document.documentElement.dataset.route) ||
+        location.hash.replace(/^#\/?/, "").split("?")[0].replace(/\/$/, "");
+      /* initial-route */
+      if (route === "configure") {
+        const query = location.hash.split("?")[1];
+        let state = query
+          ? Object.fromEntries(new URLSearchParams(query))
+          : null;
+        const valid = (value) =>
+          value &&
+          ["green", "silver", "red"].includes(value.paint) &&
+          ["graphite", "silver"].includes(value.wheel) &&
+          ["cognac", "anthracite"].includes(value.trim);
+        if (!valid(state)) {
+          try {
+            state = JSON.parse(localStorage.getItem("audi-material-study"));
+          } catch {}
+        }
+        const preview = document.createElement("link");
+        preview.rel = "preload";
+        preview.as = "image";
+        preview.href =
+          "./media/config/front-" +
+          (valid(state) ? state.paint + "-" + state.wheel : "green-graphite") +
+          ".webp";
+        preview.fetchPriority = "high";
+        document.head.append(preview);
+      }
+      if (
+        matchMedia(
+          "(max-width: 700px), (max-height: 500px) and (max-width: 950px)",
+        ).matches
+      ) {
         const cover = route === "";
         if (cover || route === "models" || route === "technology") {
           const preload = document.createElement("link");
@@ -49,7 +83,9 @@
             : route === "technology"
               ? "./media/compact/detail-wheel-640.avif 640w, ./media/compact/detail-wheel-1000.avif 1000w"
               : "./media/compact/a5-cut-640.webp 640w, ./media/compact/a5-cut-1100.webp 1100w";
-          preload.imageSizes = cover ? "(max-height: 500px) and (orientation: landscape) 54vw, 100vw" : "100vw";
+          preload.imageSizes = cover
+            ? "(max-height: 500px) and (orientation: landscape) 54vw, 100vw"
+            : "100vw";
           preload.fetchPriority = "high";
           document.head.append(preload);
         }

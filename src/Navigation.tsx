@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { cars, carImage, carPhoto, sections, link, disclaimer } from "./data";
 import { Rings, Icon, Photo, useDialog } from "./ui";
 import { PhotoSwap } from "./PhotoSwap";
-import { reduceMotion } from "./motion";
+import { onFrame, reduceMotion } from "./motion";
 type Panel = "models" | "menu" | "search" | "region";
 function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
   const { ref, dismiss } = useDialog(onClose),
@@ -48,7 +48,7 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
     >
       <div className="dialog-body">
         <div className="dialog-head">
-          <a href="#/" aria-label={tr("Audi home")} onClick={dismiss}>
+          <a href={link("")} aria-label={tr("Audi home")} onClick={dismiss}>
             <Rings />
           </a>
           <button
@@ -217,31 +217,24 @@ export function Header({ route }: { route: string }) {
     [atTop, setAtTop] = useState(true);
   useEffect(() => {
     setOpen(null);
-    let id = 0;
-    const read = () => {
-      id = 0;
-      setAtTop(window.scrollY < 12);
-      setDark(
-        window.scrollY > 70 &&
-          Array.from(document.querySelectorAll('[data-tone="dark"]')).some(
-            (el) => {
-              const r = el.getBoundingClientRect();
-              return r.top <= 34 && r.bottom > 34;
-            },
-          ),
-      );
-    };
-    const onScroll = () => {
-      if (!id) id = requestAnimationFrame(read);
-    };
-    read();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const stop = onFrame(() => {
+      const top = scrollY < 12;
+      const onDark = Array.from(
+        document.querySelectorAll('[data-tone="dark"]'),
+      ).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= 34 && r.bottom > 34;
+      });
+      return () => {
+        setAtTop(top);
+        setDark(!top && onDark);
+      };
+    });
     const region = () => setOpen("region");
     window.addEventListener("region-open", region);
     return () => {
       window.removeEventListener("region-open", region);
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(id);
+      stop();
     };
   }, [route]);
   return (
@@ -252,7 +245,7 @@ export function Header({ route }: { route: string }) {
       >
         <div className="nav-wrap">
           <a
-            href="#/"
+            href={link("")}
             aria-label={tr("Audi home")}
             className="brand"
             onClick={() => window.scrollTo(0, 0)}
@@ -282,7 +275,7 @@ export function Header({ route }: { route: string }) {
               className="language-toggle"
               lang={locale() === "en" ? "zh-CN" : "en"}
               aria-label={
-                locale() === "en" ? "切换为简体中文" : "Switch to English"
+                locale() === "en" ? "切换为简体中文" : "EN · Switch to English"
               }
               onClick={() => setLocale(locale() === "en" ? "zh-CN" : "en")}
             >
@@ -315,7 +308,7 @@ export function Footer() {
   return (
     <footer data-tone="dark">
       <div className="foot-top">
-        <a className="brand" href="#/" aria-label={tr("Audi home")}>
+        <a className="brand" href={link("")} aria-label={tr("Audi home")}>
           <Rings />
         </a>
         <button
@@ -336,6 +329,7 @@ export function Footer() {
           [
             ["Models", "models"],
             ["Model collection", "models"],
+            ["Compare models", "compare"],
             ["RS e-tron GT", "models/rs-gt"],
             ["Configuration studio", "configure"],
           ],

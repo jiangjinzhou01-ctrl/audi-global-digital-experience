@@ -1,0 +1,104 @@
+.lab {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff38;
+  max-width: 580px;
+  width: 100%;
+  font-size: clamp(0.81rem, 1vw, 1rem);
+}
+.lab-index,
+.lab label,
+.lab-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lab-index {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: #c5c7c9;
+}
+.lab svg {
+  display: block;
+  width: 100%;
+  margin: 15px 0;
+}
+.lab text {
+  fill: white;
+  font-weight: 540;
+}
+.lab .digits {
+  font-size: 32px;
+  font-weight: 350;
+}
+.lab-readout {
+  color: #d2d5d6;
+  line-height: 1.5;
+}
+.lab input {
+  width: 60%;
+  min-width: 0;
+  min-height: 44px;
+  accent-color: white;
+}
+.lab-switch {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-top: 6px;
+}
+.lab button {
+  font-weight: 550;
+  color: #c2c4c7;
+  min-height: 44px;
+  min-width: 32px;
+  border-bottom: 2px solid transparent;
+}
+.lab button[aria-pressed="true"] {
+  color: white;
+  border-color: #ff385a;
+}
+.lab button:disabled {
+  opacity: 0.5;
+}
+.flux {
+  stroke-dasharray: 8 5;
+}
+.airflow {
+  stroke-dasharray: 20 6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lab[data-active] .flux,
+  .lab[data-active] .airflow {
+    animation: flow 1s linear 4;
+  }
+  .lab[data-active] .reverse {
+    animation-direction: reverse;
+  }
+  .lab[data-active] .diode {
+    animation: light-on 0.44s ease-out both;
+  }
+  @keyframes flow {
+    from {
+      stroke-dashoffset: 52;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes light-on {
+    from {
+      opacity: 0.08;
+    }
+  }
+}
+@media (min-width: 951px) {
+  .tech-chapters article {
+    min-height: calc(100svh - var(--nav));
+    padding: 58px 0;
+  }
+  .technical-narrative {
+    grid-template-columns: 53fr 47fr;
+  }
+}

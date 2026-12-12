@@ -16,6 +16,7 @@ const sizes = [
 const routes = [
   "",
   "models",
+  "compare",
   "configure",
   "electric",
   "sport",
@@ -63,6 +64,27 @@ for (const language of ["en", "zh-CN"]) {
               () => document.documentElement.scrollWidth <= innerWidth + 1,
             ),
           ).toBe(true);
+          if (!route) {
+            const cover = page.locator(
+              ".hero-media [data-frame=current] img, .poster-art [data-frame=current] img",
+            );
+            await expect
+              .poll(async () => (await cover.boundingBox())?.height ?? 0)
+              .toBeGreaterThan(120);
+          }
+          if (route.startsWith("models/") && width >= 1280) {
+            expect(
+              await page.locator(".model-layout").evaluate((box) => {
+                const image = box.querySelector("img")!.getBoundingClientRect();
+                const copy = box.querySelector("div")!.getBoundingClientRect();
+                return (
+                  image.width > box.clientWidth * 0.42 &&
+                  image.top < copy.bottom &&
+                  image.bottom > copy.top
+                );
+              }),
+            ).toBe(true);
+          }
           for (const src of images) {
             if (verified.has(src)) continue;
             expect(
@@ -89,7 +111,7 @@ for (const language of ["en", "zh-CN"]) {
           url.hash === "#main-content"
         )
           continue;
-        if (url.hash) expect(routes).toContain(url.hash.slice(2));
+        if (url.hash) expect(routes).toContain(url.hash.slice(2).split("?")[0]);
         else expect((await request.get(href)).ok()).toBe(true);
       }
       expect(errors).toEqual([]);

@@ -362,23 +362,15 @@ dialog[open][data-closing]::backdrop {
     translate: 0 0;
   }
 }
-.poster-heading h1,
-.hero-content h1,
 .showroom-copy h3,
 .chapter-head h3,
 .menu-grid nav a,
 .search-results a[data-motion] {
   animation: caption-rise 340ms var(--ease) both;
 }
-.poster-heading p,
-.hero-content p,
 .showroom-copy p,
 .engineering-caption p {
   animation: caption-rise 380ms var(--ease) 48ms both;
-}
-.poster-heading .eyebrow,
-.hero-content .eyebrow {
-  animation: motion-in var(--motion-panel) ease;
 }
 .menu-grid nav a:nth-child(2) {
   animation-delay: 24ms;
@@ -453,43 +445,6 @@ dialog[open][data-closing]::backdrop {
 }
 
 /* View progress follows native scrolling. Photographs never affect layout. */
-@supports (animation-timeline: view()) {
-  .tech-chapters figure {
-    overflow: hidden;
-  }
-  .tech-chapters figure img,
-  .gallery-frame img,
-  .design-cover img {
-    animation: lens-settle linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 95%;
-  }
-  @keyframes lens-settle {
-    from {
-      scale: 1.055;
-    }
-    to {
-      scale: 1;
-    }
-  }
-  :is(.engineering, .configuration, .range) .section-heading,
-  .editorial-intro > div,
-  .future-copy,
-  .tech-chapters article > :is(h2, p) {
-    animation: story-arrive linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 75%;
-  }
-  @keyframes story-arrive {
-    from {
-      translate: 0 16px;
-    }
-    to {
-      translate: 0 0;
-    }
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

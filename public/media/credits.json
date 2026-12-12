@@ -730,5 +730,301 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "changes": "Resized and AVIF encoded.",
     "responsive": "AVIF"
+  },
+  {
+    "file": "a5-night.webp",
+    "title": "Audi A5 40 TFSI S-line B10 Myhos Black Metallic (8).jpg",
+    "author": "Damian B Oh",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_40_TFSI_S-line_B10_Myhos_Black_Metallic_(8).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "compact/a5-night-640.webp",
+    "title": "Audi A5 40 TFSI S-line B10 Myhos Black Metallic (8).jpg",
+    "author": "Damian B Oh",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_40_TFSI_S-line_B10_Myhos_Black_Metallic_(8).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "a5-rear.webp",
+    "title": "Audi A5 40 TFSI S-line B10 Myhos Black Metallic (10).jpg",
+    "author": "Damian B Oh",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_40_TFSI_S-line_B10_Myhos_Black_Metallic_(10).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "compact/a5-rear-640.webp",
+    "title": "Audi A5 40 TFSI S-line B10 Myhos Black Metallic (10).jpg",
+    "author": "Damian B Oh",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_40_TFSI_S-line_B10_Myhos_Black_Metallic_(10).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "a6-rear.webp",
+    "title": "Audi A6 40 TFSI S-line C9 Daytona Grey Metallic (21).jpg",
+    "author": "Damian B Oh",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_40_TFSI_S-line_C9_Daytona_Grey_Metallic_(21).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "compact/a6-rear-640.webp",
+    "title": "Audi A6 40 TFSI S-line C9 Daytona Grey Metallic (21).jpg",
+    "author": "Damian B Oh",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_40_TFSI_S-line_C9_Daytona_Grey_Metallic_(21).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "q5-rear.webp",
+    "title": "Audi Q5 2.0 TDI quattro S line (GU) – h 13102025.jpg",
+    "author": "© M 93",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_2.0_TDI_quattro_S_line_(GU)_%E2%80%93_h_13102025.jpg",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "compact/q5-rear-640.webp",
+    "title": "Audi Q5 2.0 TDI quattro S line (GU) – h 13102025.jpg",
+    "author": "© M 93",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_2.0_TDI_quattro_S_line_(GU)_%E2%80%93_h_13102025.jpg",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "q5-cabin.webp",
+    "title": "Audi Q5 GU DSC 8375.jpg",
+    "author": "Alexander Migl",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_GU_DSC_8375.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "compact/q5-cabin-640.webp",
+    "title": "Audi Q5 GU DSC 8375.jpg",
+    "author": "Alexander Migl",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_GU_DSC_8375.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "a6l-cabin.webp",
+    "title": "AUDI A6L C9 INTERIOR.jpg",
+    "author": "Dinkun Chen",
+    "source": "https://commons.wikimedia.org/wiki/File:AUDI_A6L_C9_INTERIOR.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "compact/a6l-cabin-640.webp",
+    "title": "AUDI A6L C9 INTERIOR.jpg",
+    "author": "Dinkun Chen",
+    "source": "https://commons.wikimedia.org/wiki/File:AUDI_A6L_C9_INTERIOR.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "a6-light.webp",
+    "title": "Audi A6 S-line C9 Black (7).jpg",
+    "author": "Damian B Oh",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_S-line_C9_Black_(7).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "compact/a6-light-640.webp",
+    "title": "Audi A6 S-line C9 Black (7).jpg",
+    "author": "Damian B Oh",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_S-line_C9_Black_(7).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "concept-fin.webp",
+    "title": "Audi Concept C, IAA Open Space 2025, Munich (20250909-P1050344).jpg",
+    "author": "Matti Blume",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Concept_C,_IAA_Open_Space_2025,_Munich_(20250909-P1050344).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "compact/concept-fin-640.webp",
+    "title": "Audi Concept C, IAA Open Space 2025, Munich (20250909-P1050344).jpg",
+    "author": "Matti Blume",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Concept_C,_IAA_Open_Space_2025,_Munich_(20250909-P1050344).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "concept-roof.webp",
+    "title": "Audi Concept C, IAA Open Space 2025, Munich (20250909-P1050347).jpg",
+    "author": "Matti Blume",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Concept_C,_IAA_Open_Space_2025,_Munich_(20250909-P1050347).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "compact/concept-roof-640.webp",
+    "title": "Audi Concept C, IAA Open Space 2025, Munich (20250909-P1050347).jpg",
+    "author": "Matti Blume",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Concept_C,_IAA_Open_Space_2025,_Munich_(20250909-P1050347).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "a5-cabin.webp",
+    "title": "Audi A5 Avant B10 Auto Zuerich 2024 DSC 6924.jpg",
+    "author": "Alexander-93",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_Avant_B10_Auto_Zuerich_2024_DSC_6924.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "compact/a5-cabin-640.webp",
+    "title": "Audi A5 Avant B10 Auto Zuerich 2024 DSC 6924.jpg",
+    "author": "Alexander-93",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_Avant_B10_Auto_Zuerich_2024_DSC_6924.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "a6-cabin.webp",
+    "title": "Audi A6 S-line C9 Black (2).jpg",
+    "author": "Damian B Oh",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_S-line_C9_Black_(2).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "compact/a6-cabin-640.webp",
+    "title": "Audi A6 S-line C9 Black (2).jpg",
+    "author": "Damian B Oh",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_S-line_C9_Black_(2).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "a6-seat.webp",
+    "title": "Audi A6 S-line C9 Black (4).jpg",
+    "author": "Damian B Oh",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_S-line_C9_Black_(4).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "compact/a6-seat-640.webp",
+    "title": "Audi A6 S-line C9 Black (4).jpg",
+    "author": "Damian B Oh",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_S-line_C9_Black_(4).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph."
+  },
+  {
+    "file": "compact/q6-cut-960.avif",
+    "title": "Audi Q6 e-tron DSC 2909.jpg",
+    "author": "Alexander Migl",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Q6_e-tron_DSC_2909.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Isolated the vehicle using a transparency mask, cropped, resized and converted to WebP. This adaptation retains the source photograph’s license.",
+    "responsive": "AVIF"
+  },
+  {
+    "file": "compact/a5-cut-960.avif",
+    "title": "Audi A5 S line (B10) – f 01032025.jpg",
+    "author": "© M 93",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_S_line_(B10)_%E2%80%93_f_01032025.jpg",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "changes": "Isolated the vehicle using a transparency mask, cropped, resized and converted to WebP. This adaptation retains the source photograph’s license.",
+    "responsive": "AVIF"
+  },
+  {
+    "file": "compact/a6-cut-960.avif",
+    "title": "Audi A6 C9 IAA 2025 DSC 1920.jpg",
+    "author": "Alexander-93",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_C9_IAA_2025_DSC_1920.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Isolated the vehicle using a transparency mask, cropped, resized and converted to WebP. This adaptation retains the source photograph’s license.",
+    "responsive": "AVIF"
+  },
+  {
+    "file": "compact/q5-cut-960.avif",
+    "title": "Audi Q5 2.0 TDI quattro S line (GU) – f 13102025.jpg",
+    "author": "© M 93",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_2.0_TDI_quattro_S_line_(GU)_%E2%80%93_f_13102025.jpg",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "changes": "Isolated the vehicle using a transparency mask, cropped, resized and converted to WebP. This adaptation retains the source photograph’s license.",
+    "responsive": "AVIF"
+  },
+  {
+    "file": "compact/rs-gt-front-cutout-960.avif",
+    "title": "Audi RS e-tron GT Performance Bedford Green Metallic 01.jpg",
+    "author": "Ethan Llamas",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_RS_e-tron_GT_Performance_Bedford_Green_Metallic_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Hand-traced alpha mask, retouched exhibition reflections, neutral color grade, resized and encoded as WebP.",
+    "responsive": "AVIF"
+  },
+  {
+    "file": "compact/concept-c-960.avif",
+    "title": "Audi Concept C, IAA Open Space 2025, Munich (20250909-P1050334).jpg",
+    "author": "Matti Blume",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Concept_C,_IAA_Open_Space_2025,_Munich_(20250909-P1050334).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "changes": "Resized and converted to WebP. Original photograph.",
+    "responsive": "AVIF"
+  },
+  {
+    "file": "compact/a6-640.webp",
+    "title": "Audi A6 C9 IAA 2025 DSC 1920.jpg",
+    "author": "Alexander-93",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_C9_IAA_2025_DSC_1920.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph.",
+    "responsive": "WebP"
+  },
+  {
+    "file": "compact/q6-640.webp",
+    "title": "Audi Q6 e-tron DSC 2909.jpg",
+    "author": "Alexander Migl",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Q6_e-tron_DSC_2909.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP. Original photograph.",
+    "responsive": "WebP"
   }
 ]

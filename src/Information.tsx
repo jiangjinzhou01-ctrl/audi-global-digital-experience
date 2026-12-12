@@ -1,4 +1,6 @@
-import { tr } from "./i18n";
+import { revealCopy } from "./motion";
+import { link } from "./routes";
+import { tr, locale } from "./i18n";
 import { useEffect, useState } from "react";
 import { asset, disclaimer } from "./data";
 import { Eyebrow } from "./ui";
@@ -36,7 +38,7 @@ export function Credits() {
     records.filter((r) => r.source === url),
   );
   return (
-    <section className="info-page section-pad">
+    <section ref={revealCopy} className="info-page section-pad">
       <Eyebrow>{tr("Colophon")}</Eyebrow>
       <h1>{tr("Photography credits.")}</h1>
       <p className="lead">
@@ -76,19 +78,58 @@ export function Credits() {
                   </a>
                   <br />
                   {tr(r.changes)}{" "}
-                  {r.responsive && tr("Responsive " + r.responsive + " edition.")}
+                  {r.responsive &&
+                    tr("Responsive " + r.responsive + " edition.")}
                 </p>
               ))}
             </div>
           </details>
         ))}
       </div>
+      {records.length === 0 && !error ? (
+        <p role="status">{tr("Loading the collection…")}</p>
+      ) : (
+        <>
+          <h2>
+            {locale() === "zh-CN"
+              ? "光照工作台 · 环境贴图"
+              : "Lighting environments"}
+          </h2>
+          <p>
+            <a className="underlink" href="https://polyhaven.com/license">
+              Poly Haven · CC0
+            </a>
+          </p>
+          <div className="credit-list">
+            {[
+              ["studio_small_08", "Studio Small 08", "Sergej Majboroda"],
+              ["potsdamer_platz", "Potsdamer Platz", "Greg Zaal"],
+              ["shanghai_bund", "Shanghai Bund", "Greg Zaal"],
+            ].map(([id, title, by]) => (
+              <details key={id}>
+                <summary>
+                  {title}
+                  <small>{by}</small>
+                </summary>
+                <div className="credit-detail">
+                  <p>
+                    <a href={"https://polyhaven.com/a/" + id}>
+                      Poly Haven · {title}
+                    </a>{" "}
+                    · <a href={asset("light/" + id + ".hdr")}>1K HDR</a>
+                  </p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }
 export function About() {
   return (
-    <section className="info-page section-pad">
+    <section ref={revealCopy} className="info-page section-pad">
       <Eyebrow>{tr("About this project")}</Eyebrow>
       <h1>
         {tr("An independent")}
@@ -108,6 +149,11 @@ export function About() {
           "Language preference, configuration choices and saved studies are stored in your browser. Reset restores the default finishes. You can remove either saved study from the studio. Sharing a link includes the selected finishes and language.",
         )}
       </p>
+      <p>
+        {locale() === "zh-CN"
+          ? "车型收藏和对比保存在此浏览器中。对比链接包含车型代号。页面仅在本机记录性能指标，不上传浏览数据。"
+          : "Favourites and comparisons stay in this browser. Comparison links include model IDs. Page performance measurements are local and never sent to an analytics service."}
+      </p>
       <h2>{tr("Identity and imagery")}</h2>
       <p>
         {tr(
@@ -115,7 +161,7 @@ export function About() {
         )}
       </p>
       <div className="actions">
-        <a className="underlink" href="#/credits">
+        <a className="underlink" href={link("credits")}>
           {tr("Photography credits")}
         </a>
         <a className="underlink" href="./fonts/LICENSE.txt">

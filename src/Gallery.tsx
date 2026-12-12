@@ -1,3 +1,4 @@
+import { revealCopy, lens } from "./motion";
 import { useState } from "react";
 import { tr } from "./i18n";
 import { asset } from "./data";
@@ -72,7 +73,7 @@ export function Lightbox({
 export function Gallery({ title, frames }: { title: string; frames: Frame[] }) {
   const [active, setActive] = useState<number | null>(null);
   return (
-    <section className="gallery section-pad">
+    <section ref={revealCopy} className="gallery section-pad">
       <h2>{tr(title)}</h2>
       <div className="gallery-grid">
         {frames.map((f, i) => (
@@ -81,7 +82,7 @@ export function Gallery({ title, frames }: { title: string; frames: Frame[] }) {
             onClick={() => setActive(i)}
             aria-label={tr("Enlarge photograph · " + f.caption)}
           >
-            <div className="gallery-frame reveal">
+            <div ref={lens} className="gallery-frame reveal">
               <Photo file={f.file} alt={tr(f.caption)} />
               <i>
                 <Icon name="plus" size={19} />
