@@ -8,7 +8,7 @@
 
 首次访问跟随浏览器语言，也可以用右上角的“中文 / EN”即时切换。普通入口会记住选择，带 `?lang=zh-CN` 或 `?lang=en` 的分享链接优先使用指定语言。英文车型标识、作品原名和许可名称保留原文。
 
-[V4 变更及数据来源](V4-CHANGES.md) · [V4 测试与实拍对照](V4-QA.md) · [三维资产与接入](src/studio/README.md) · [设计系统](DESIGN.md)
+[滚动叙事与中间帧](CINEMA.md) · [V4 变更及数据来源](V4-CHANGES.md) · [V4 测试与实拍对照](V4-QA.md) · [三维资产与接入](src/studio/README.md) · [设计系统](DESIGN.md)
 
 ### 体验入口
 
@@ -52,7 +52,7 @@ Pull Request 会运行类型检查、生产构建和浏览器测试，并上传 
 
 ### 回滚
 
-本次提交只进入 [独立 PR](https://github.com/jiangjinzhou01-ctrl/audi-global-digital-experience/pull/4)。审核前线上保持原样。审核后如需回滚，可从当时最新 main 另开回滚分支，使用 `git revert <合并后的压缩提交>`，普通双亲合并改用 `git revert -m 1 <合并提交>`，再通过 PR 验收并发布。基准代码可从 `3ab75e68e391a07f1686e70ba8ecdfc3be4f4c31` 检出构建。无需改写历史。回滚后 V4 新路径不能继续使用，原有 Hash 分享与配置存档仍有效。
+V4 与后续滚动叙事重构通过 [PR #4](https://github.com/jiangjinzhou01-ctrl/audi-global-digital-experience/pull/4) 和上述工作流发布。如需回滚，可从当时最新 main 另开回滚分支，使用 `git revert <合并后的压缩提交>`，普通双亲合并改用 `git revert -m 1 <合并提交>`，再通过 PR 验收并发布。基准代码可从 `3ab75e68e391a07f1686e70ba8ecdfc3be4f4c31` 检出构建。无需改写历史。回滚后 V4 新路径不能继续使用，原有 Hash 分享与配置存档仍有效。
 
 ## 浏览器测试
 
@@ -71,8 +71,8 @@ Playwright 启动仓库子路径上的 Vite 生产预览，检查全部路由、
 - `src/data.ts` 管理车型、技术章节、导航与引用。
 - `src/i18n.ts` 和 `src/zh-CN.json` 管理语言偏好、中文界面与车型文案。
 - `src/mobile.css` 与 `src/useCompact.ts` 组织紧凑屏幕与手机横屏的排版和交互。
-- `src/motion.css` 和 `src/motion.ts` 统一交互动效与减少动态效果的偏好。`src/PhotoSwap.tsx` 在图像解码完成后切换照片。
-- `src/Home.tsx` 与 `src/Sequence.tsx` 组织开场、镜头联动与首页各章节。
+- `src/motion.ts` 统一帧调度、视口监听和文字入场。`src/cinema.css` 与 `src/motion.css` 分别控制滚动叙事和基础交互。`src/PhotoSwap.tsx` 在图像解码完成后切换照片。
+- `src/Home.tsx` 与 `src/Sequence.tsx` 组织开场、镜头联动与首页各章节。`src/Stats.tsx` 使用 `src/counter.ts` 做测量值插值和格式化。
 - `src/catalog.ts`、`src/routes.ts` 与 `scripts/generate.mjs` 管理静态内容、元信息和旧路径。
 - `src/Compare.tsx`、`src/collection.tsx` 与 `src/specs.ts` 处理车型对比、收藏和数据出处。
 - `src/studio/` 提供按需加载的三维材质工作台和整车绑定接口。

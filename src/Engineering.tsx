@@ -1,3 +1,4 @@
+import { revealCopy, lens } from "./motion";
 import { link } from "./routes";
 import { tr } from "./i18n";
 import { useCompact } from "./useCompact";
@@ -7,14 +8,14 @@ import { Disclosure, Eyebrow, Icon, Photo, useSwipe } from "./ui";
 import { PhotoSwap } from "./PhotoSwap";
 export function Engineering({ page = false }: { page?: boolean }) {
   const phone = useCompact();
-  const [selected, setSelected] = useState(0),
+  const [selected, setSelected] = useState(page ? 0 : 1),
     subject = subjects[selected],
     swipe = useSwipe((n) =>
       setSelected((selected + n + subjects.length) % subjects.length),
     );
   return (
     <section className="engineering section-pad" data-tone="dark">
-      <div className="section-heading">
+      <div ref={revealCopy} className="section-heading">
         <div>
           <Eyebrow>{tr("Engineering")}</Eyebrow>
           {page ? (
@@ -30,7 +31,7 @@ export function Engineering({ page = false }: { page?: boolean }) {
         )}
       </div>
       <div className="engineering-grid">
-        <figure {...swipe}>
+        <figure ref={lens} {...swipe}>
           <PhotoSwap
             className="engineering-photo"
             photo={selected}

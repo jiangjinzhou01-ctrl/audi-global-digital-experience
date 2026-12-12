@@ -27,20 +27,6 @@
   .rings {
     width: 74px;
   }
-  .stats {
-    row-gap: 17px;
-  }
-  .stat {
-    gap: 10px;
-    padding-left: 15px;
-  }
-  .stat > svg {
-    width: 19px;
-    height: 19px;
-  }
-  .stat-label {
-    margin-top: 3px;
-  }
   .range-toolbar {
     position: relative;
   }
@@ -467,38 +453,6 @@
   .poster-1 .primary {
     background: var(--ink);
     color: white;
-  }
-  .stats {
-    background: var(--ink);
-    display: grid;
-    align-items: start;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 20px;
-    padding: 0 var(--pad) 16px;
-  }
-  .stats .stat {
-    padding: 19px 0;
-    border: 0;
-    border-top: 1px solid #ffffff38;
-  }
-  .stat > svg {
-    display: none;
-  }
-  .stat-value {
-    font-size: clamp(29px, 8.6vw, 42px);
-    line-height: 1.17;
-    font-variant-numeric: tabular-nums;
-  }
-  .stat-label {
-    min-height: 1.4em;
-    font-size: 12px;
-    line-height: 1.4;
-  }
-  :lang(en) .stat-label {
-    min-height: 2.8em;
-  }
-  .stat-value small {
-    font-size: 16px;
   }
   .range .section-heading {
     align-items: start;

@@ -1,3 +1,4 @@
+import { revealCopy } from "./motion";
 import { useState } from "react";
 import { cars, carPhoto, link, type Car } from "./data";
 import { tr, locale } from "./i18n";
@@ -115,6 +116,7 @@ export function DataTable({ models }: { models: Car[] }) {
   ];
   return (
     <section
+      ref={revealCopy}
       className="dimensions section-pad"
       data-single={models.length === 1}
     >
@@ -223,7 +225,7 @@ export default function Compare() {
   const models = ids.map((id) => cars.find((c) => c.id === id)!);
   return (
     <>
-      <section className="compare-page section-pad">
+      <section ref={revealCopy} className="compare-page section-pad">
         <Eyebrow>{zh ? "车型展厅" : "Model range"}</Eyebrow>
         <h1>{tr("Compare models")}</h1>
         <p>

@@ -1,6 +1,6 @@
 # Beyond Form V4 验收记录
 
-2026-12-12 · [PR #4](https://github.com/jiangjinzhou01-ctrl/audi-global-digital-experience/pull/4) · 参照版本 `3ab75e6`。本记录对应未发布的静态生产包。测试使用本地 HTTP 服务与仓库子目录，未将结果外推到线上 CDN 和真实用户。
+2026-12-12 · [PR #4](https://github.com/jiangjinzhou01-ctrl/audi-global-digital-experience/pull/4) · 参照版本 `3ab75e6`。以下是首次 V4 生产包的历史记录。后续滚动叙事、计数和帧间隔复测见 [镜头验收](CINEMA.md)。测试使用本地 HTTP 服务与仓库子目录，未将结果外推到线上 CDN 和真实用户。
 
 ## 视觉核对
 

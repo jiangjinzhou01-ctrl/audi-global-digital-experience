@@ -2,7 +2,9 @@ import { Collect } from "./collection";
 import { DataTable } from "./Compare";
 import { tr } from "./i18n";
 import { asset, cars, carPhoto, link, technicalSource } from "./data";
-import { Eyebrow, Icon, Btn, Photo, Stats } from "./ui";
+import { Stats } from "./Stats";
+import { lens, revealCopy } from "./motion";
+import { Eyebrow, Icon, Btn, Photo } from "./ui";
 import { Gallery } from "./Gallery";
 
 const gtFrames = [
@@ -79,8 +81,8 @@ export function ModelDetail({ id }: { id: string }) {
           {tr("Models ")}
           <span>/</span> {tr(car.name)}
         </a>
-        <div className="model-layout">
-          <div>
+        <div ref={lens} className="model-layout">
+          <div ref={revealCopy}>
             <Eyebrow sport={isRS}>
               {tr(concept ? "Design study" : car.shape + " / " + car.power)}
             </Eyebrow>
@@ -133,7 +135,7 @@ export function ModelDetail({ id }: { id: string }) {
       {isRS && <Stats />}
       <section className="editorial-intro section-pad">
         <Eyebrow>{tr(concept ? "Design philosophy" : "Model profile")}</Eyebrow>
-        <div>
+        <div ref={revealCopy}>
           <h2>
             {tr(
               concept
@@ -176,14 +178,14 @@ export function ModelDetail({ id }: { id: string }) {
 export function Sport() {
   return (
     <>
-      <section className="story-hero sport-story" data-tone="dark">
+      <section ref={lens} className="story-hero sport-story" data-tone="dark">
         <Photo
           priority
           sizes="100vw"
           file="sport-track.webp"
           alt={tr("Audi R8 LMS ultra number 25 racing at Spa-Francorchamps")}
         />
-        <div>
+        <div ref={revealCopy}>
           <Eyebrow sport>{tr("Audi Sport")}</Eyebrow>
           <h1>{tr("Born on the track.")}</h1>
           <p>{tr("The Audi R8 LMS ultra at Spa-Francorchamps.")}</p>
@@ -191,7 +193,7 @@ export function Sport() {
       </section>
       <section className="editorial-intro section-pad">
         <Eyebrow>{tr("Motorsport")}</Eyebrow>
-        <div>
+        <div ref={revealCopy}>
           <h2>{tr("Built for the long run.")}</h2>
           <p>
             {tr(
@@ -200,7 +202,7 @@ export function Sport() {
           </p>
         </div>
       </section>
-      <figure className="wide-editorial reveal">
+      <figure ref={lens} className="wide-editorial reveal">
         <Photo
           file="sport-crest.webp"
           alt={tr("United Autosports number 125 climbing uphill at Spa")}
@@ -212,7 +214,7 @@ export function Sport() {
       </figure>
       <section className="editorial-intro section-pad">
         <Eyebrow sport>{tr("Road performance")}</Eyebrow>
-        <div>
+        <div ref={revealCopy}>
           <h2>{tr("From circuit to road.")}</h2>
           <p>
             {tr(
@@ -229,7 +231,7 @@ export function Electric() {
   return (
     <>
       <section className="electric-intro section-pad">
-        <div>
+        <div ref={revealCopy}>
           <Eyebrow>{tr("Audi electric")}</Eyebrow>
           <h1>{tr("Electric by design.")}</h1>
           <p>{tr("Two interpretations of electric mobility.")}</p>
@@ -238,7 +240,7 @@ export function Electric() {
       </section>
       <section className="electric-models section-pad">
         {[cars[3], cars[4]].map((c) => (
-          <article key={c.id}>
+          <article ref={revealCopy} key={c.id}>
             <span className="metadata">
               {tr(c.shape)}
               {tr(" / Electric")}
@@ -256,7 +258,7 @@ export function Electric() {
           file="detail-platform.webp"
           alt={tr("Audi electric chassis exhibit, IAA Mobility 2023")}
         />
-        <div>
+        <div ref={revealCopy}>
           <Eyebrow>{tr("Electric architecture")}</Eyebrow>
           <h2>
             {tr("From the")}
@@ -279,7 +281,7 @@ export function Discover() {
     <>
       <section className="design-intro section-pad">
         <Eyebrow>{tr("Audi design / Concept study")}</Eyebrow>
-        <div>
+        <div ref={revealCopy}>
           <h1>{tr("The Radical Next.")}</h1>
           <p>
             {tr("Audi Concept C")}
@@ -288,7 +290,7 @@ export function Discover() {
           </p>
         </div>
       </section>
-      <figure className="design-cover">
+      <figure ref={lens} className="design-cover">
         <Photo
           file="concept-c.webp"
           priority
@@ -298,7 +300,7 @@ export function Discover() {
       </figure>
       <section className="editorial-intro section-pad">
         <Eyebrow>{tr("Design philosophy")}</Eyebrow>
-        <div>
+        <div ref={revealCopy}>
           <h2>{tr("Clarity in every line.")}</h2>
           <p>
             {tr(

@@ -4,19 +4,12 @@ import { useCompact } from "./useCompact";
 import { useEffect, useState, useRef, lazy, Suspense } from "react";
 import { posterSources } from "./photography";
 import { asset, link } from "./data";
-import {
-  Eyebrow,
-  Icon,
-  Btn,
-  Stats,
-  useSwipe,
-  Photo,
-  SelectionLine,
-} from "./ui";
+import { Eyebrow, Icon, Btn, useSwipe, Photo, SelectionLine } from "./ui";
 import { Range } from "./Range";
 import { Engineering } from "./Engineering";
 import { PhotoSwap } from "./PhotoSwap";
-import { reduceMotion } from "./motion";
+import { Stats } from "./Stats";
+import { reduceMotion, track, ramp, lens, revealCopy } from "./motion";
 const Configuration = lazy(() => import("./Configuration"));
 const stories = [
   {
@@ -74,28 +67,25 @@ function Hero({
   const step = (n: number) => setI((i + n + stories.length) % stories.length),
     swipe = useSwipe(step);
   useEffect(() => {
-    if (phone || paused) return;
-    let frame = 0;
-    const draw = () => {
-      frame = 0;
-      if (hero.current && window.scrollY < hero.current.offsetHeight)
-        hero.current.style.setProperty(
-          "--dolly",
-          String(Math.min((window.scrollY / innerHeight) * 0.13, 0.13)),
+    const el = hero.current!;
+    return track(el, ({ reduced }) => {
+      const box = el.getBoundingClientRect();
+      const p = reduced || paused ? 0 : ramp(0, box.height, -box.top);
+      return () => {
+        el.style.setProperty("--dolly", String(p * 0.085));
+        el.style.setProperty(
+          "--lift",
+          (p * Math.min(95, box.height * 0.11)).toFixed(2) + "px",
         );
-    };
-    const scroll = () => {
-      if (!frame && !reduceMotion()) frame = requestAnimationFrame(draw);
-    };
-    window.addEventListener("scroll", scroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", scroll);
-      cancelAnimationFrame(frame);
-    };
+        el.style.setProperty("--falloff", String(1 - p * 0.68));
+      };
+    });
   }, [phone, paused]);
   if (phone)
     return (
       <section
+        ref={hero}
+        data-tone="dark"
         className={"poster poster-" + shown}
         aria-label={tr("Featured stories")}
         aria-roledescription={tr("carousel")}
@@ -131,16 +121,14 @@ function Hero({
               {tr(s.tag)}
             </Eyebrow>
           </div>
-          <h1 key={s.to} data-motion>
+          <h1 key={s.to}>
             {locale() === "zh-CN" && shown === 0 ? (
               <>超越形态。</>
             ) : (
               tr(s.title.join(" "))
             )}
           </h1>
-          <p key={s.copy} data-motion>
-            {tr(s.copy)}
-          </p>
+          <p key={s.copy}>{tr(s.copy)}</p>
         </div>
         <div className="poster-foot">
           <div className="poster-navigation">
@@ -277,7 +265,7 @@ function Hero({
         <button
           className="scroll-cue"
           onClick={() =>
-            document.querySelector(".sequence")?.scrollIntoView({
+            document.querySelector(".stats")?.scrollIntoView({
               behavior: reduceMotion() ? "instant" : "smooth",
             })
           }
@@ -291,12 +279,12 @@ function Hero({
 }
 export function SportFeature() {
   return (
-    <section className="sport-feature" data-tone="dark">
+    <section ref={lens} className="sport-feature" data-tone="dark">
       <Photo
         file="sport-track.webp"
         alt={tr("Audi R8 LMS ultra on track at Spa-Francorchamps")}
       />
-      <div>
+      <div ref={revealCopy}>
         <Eyebrow sport>{tr("Audi Sport")}</Eyebrow>
         <h2>{tr("Born on the track.")}</h2>
         <p>{tr("Racing in the bloodline. Precision in every corner.")}</p>
@@ -308,7 +296,7 @@ export function SportFeature() {
 export function FutureFeature() {
   return (
     <section className="future section-pad">
-      <div className="future-copy">
+      <div ref={revealCopy} className="future-copy">
         <Eyebrow>{tr("Future design")}</Eyebrow>
         <h2>
           {tr("The shape")} <br />
@@ -323,7 +311,7 @@ export function FutureFeature() {
           {tr("Discover Concept C")}
         </a>
       </div>
-      <figure className="reveal">
+      <figure ref={lens} className="reveal">
         <Photo
           file="concept-c.webp"
           alt={tr("Audi Concept C, photographed in Munich")}
@@ -370,11 +358,11 @@ export default function Home() {
       <Hero i={story} setI={setStory} shown={shown} setShown={setShown} />
       <Stats story={shown} />
       <Sequence />
-      <Range />
       <Engineering />
-      <StudioPreview />
       <SportFeature />
+      <Range />
       <FutureFeature />
+      <StudioPreview />
     </>
   );
 }

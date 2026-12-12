@@ -1,3 +1,4 @@
+import { revealCopy } from "./motion";
 import { link } from "./routes";
 import { tr, locale } from "./i18n";
 import { useEffect, useState } from "react";
@@ -37,7 +38,7 @@ export function Credits() {
     records.filter((r) => r.source === url),
   );
   return (
-    <section className="info-page section-pad">
+    <section ref={revealCopy} className="info-page section-pad">
       <Eyebrow>{tr("Colophon")}</Eyebrow>
       <h1>{tr("Photography credits.")}</h1>
       <p className="lead">
@@ -128,7 +129,7 @@ export function Credits() {
 }
 export function About() {
   return (
-    <section className="info-page section-pad">
+    <section ref={revealCopy} className="info-page section-pad">
       <Eyebrow>{tr("About this project")}</Eyebrow>
       <h1>
         {tr("An independent")}

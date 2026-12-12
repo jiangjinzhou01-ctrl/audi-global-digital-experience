@@ -13,7 +13,7 @@ import {
   useDialog,
 } from "./ui";
 import { PhotoSwap } from "./PhotoSwap";
-import { reduceMotion } from "./motion";
+import { reduceMotion, revealCopy, lens } from "./motion";
 const types = ["All models", "Saloon", "SUV", "Gran turismo", "Roadster"];
 function FilterSheet({
   close,
@@ -213,7 +213,7 @@ export function Range({
       className={"range section-pad " + (page ? "range-page" : "")}
       id="range"
     >
-      <div className="section-heading">
+      <div ref={revealCopy} className="section-heading">
         <div>
           <Eyebrow>{tr("Model range")}</Eyebrow>
           <Head>{tr("Explore the range.")}</Head>
@@ -282,7 +282,12 @@ export function Range({
       {c ? (
         <>
           {phone && rail}
-          <div className="showroom" data-direction={direction} {...swipe}>
+          <div
+            ref={lens}
+            className="showroom"
+            data-direction={direction}
+            {...swipe}
+          >
             <div className="showroom-copy" key={c.id} data-motion>
               <span className="metadata">
                 {tr(

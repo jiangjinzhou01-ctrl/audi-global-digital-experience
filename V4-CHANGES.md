@@ -6,6 +6,10 @@ Beyond appearance. Beyond motion. Beyond form.
 
 基线为 `3ab75e6`，对应已上线的 V3 连续圆角版本。V4 在 [PR #4](https://github.com/jiangjinzhou01-ctrl/audi-global-digital-experience/pull/4) 中独立审核。保留 React 19、严格 TypeScript、Vite 与 GitHub Pages。
 
+## 滚动叙事修订
+
+在 `e496edb` 上重排首页。四组数据计数、独立镜头运动、柔边交接、全站摄影对焦与分层文字使用同一套视口调度。补充 [截图、参数与验收方法](CINEMA.md)。沿用已署名的车尾、座舱和概念车细节摄影。没有新增模型、字体、第三方脚本或运行时依赖。
+
 ## 体验变化
 
 | 场景 | V4 可用内容 |

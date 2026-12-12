@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { cars, carImage, carPhoto, sections, link, disclaimer } from "./data";
 import { Rings, Icon, Photo, useDialog } from "./ui";
 import { PhotoSwap } from "./PhotoSwap";
-import { reduceMotion } from "./motion";
+import { onFrame, reduceMotion } from "./motion";
 type Panel = "models" | "menu" | "search" | "region";
 function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
   const { ref, dismiss } = useDialog(onClose),
@@ -217,31 +217,24 @@ export function Header({ route }: { route: string }) {
     [atTop, setAtTop] = useState(true);
   useEffect(() => {
     setOpen(null);
-    let id = 0;
-    const read = () => {
-      id = 0;
-      setAtTop(window.scrollY < 12);
-      setDark(
-        window.scrollY > 70 &&
-          Array.from(document.querySelectorAll('[data-tone="dark"]')).some(
-            (el) => {
-              const r = el.getBoundingClientRect();
-              return r.top <= 34 && r.bottom > 34;
-            },
-          ),
-      );
-    };
-    const onScroll = () => {
-      if (!id) id = requestAnimationFrame(read);
-    };
-    read();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const stop = onFrame(() => {
+      const top = scrollY < 12;
+      const onDark = Array.from(
+        document.querySelectorAll('[data-tone="dark"]'),
+      ).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= 34 && r.bottom > 34;
+      });
+      return () => {
+        setAtTop(top);
+        setDark(!top && onDark);
+      };
+    });
     const region = () => setOpen("region");
     window.addEventListener("region-open", region);
     return () => {
       window.removeEventListener("region-open", region);
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(id);
+      stop();
     };
   }, [route]);
   return (

@@ -1,3 +1,4 @@
+import { revealCopy, lens } from "./motion";
 import { link } from "./routes";
 import { asset } from "./data";
 import { tr, locale } from "./i18n";
@@ -63,7 +64,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
     <section
       className={"configuration section-pad " + (page ? "config-page" : "")}
     >
-      <div className="section-heading">
+      <div ref={revealCopy} className="section-heading">
         <div>
           <Eyebrow>{tr("Configuration studio")}</Eyebrow>
           <Head>{tr("Your RS e-tron GT.")}</Head>
@@ -75,7 +76,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
         )}
       </div>
       <div className="config-grid">
-        <div className="config-stage" {...swipe}>
+        <div ref={lens} className="config-stage" {...swipe}>
           <MaterialPhoto
             file={file}
             eager={page}

@@ -25,6 +25,7 @@ import "./pages.css";
 import "./mobile.css";
 import "./motion.css";
 import "./v4.css";
+import "./cinema.css";
 const Configuration = lazy(() => import("./Configuration"));
 const Stories = () => import("./Stories");
 const ModelDetail = lazy(() =>
