@@ -1,0 +1,241 @@
+{
+  "browser": "159.0.8154.6",
+  "cpuThrottle": 4,
+  "viewport": [
+    390,
+    844
+  ],
+  "rows": [
+    {
+      "path": "home",
+      "selectors": [
+        ".poster-navigation .step-controls button:last-child",
+        ".poster-navigation .step-controls button:last-child",
+        ".poster-navigation .step-controls button:last-child",
+        ".nav-actions button:last-child",
+        ".dialog-head button"
+      ],
+      "updatesMs": [
+        128,
+        192
+      ],
+      "eventTiming": [
+        {
+          "type": "pointerdown",
+          "duration": 128,
+          "interaction": 2733
+        },
+        {
+          "type": "pointerup",
+          "duration": 128,
+          "interaction": 2733
+        },
+        {
+          "type": "click",
+          "duration": 128,
+          "interaction": 2733
+        },
+        {
+          "type": "pointerdown",
+          "duration": 80,
+          "interaction": 2740
+        },
+        {
+          "type": "pointerup",
+          "duration": 80,
+          "interaction": 2740
+        },
+        {
+          "type": "click",
+          "duration": 80,
+          "interaction": 2740
+        },
+        {
+          "type": "click",
+          "duration": 64,
+          "interaction": 2747
+        },
+        {
+          "type": "pointerdown",
+          "duration": 192,
+          "interaction": 2754
+        },
+        {
+          "type": "pointerup",
+          "duration": 192,
+          "interaction": 2754
+        },
+        {
+          "type": "click",
+          "duration": 192,
+          "interaction": 2754
+        },
+        {
+          "type": "pointerdown",
+          "duration": 16,
+          "interaction": 2761
+        },
+        {
+          "type": "pointerup",
+          "duration": 16,
+          "interaction": 2761
+        },
+        {
+          "type": "click",
+          "duration": 64,
+          "interaction": 2761
+        }
+      ],
+      "interactions": 5
+    },
+    {
+      "path": "models",
+      "selectors": [
+        ".stage-foot button:last-child",
+        ".stage-foot button:last-child",
+        ".stage-foot button:first-child",
+        ".filter-button",
+        ".sheet-head button"
+      ],
+      "updatesMs": [
+        104,
+        136
+      ],
+      "eventTiming": [
+        {
+          "type": "pointerdown",
+          "duration": 24,
+          "interaction": 6273
+        },
+        {
+          "type": "pointerup",
+          "duration": 24,
+          "interaction": 6273
+        },
+        {
+          "type": "click",
+          "duration": 104,
+          "interaction": 6273
+        },
+        {
+          "type": "click",
+          "duration": 80,
+          "interaction": 6280
+        },
+        {
+          "type": "pointerdown",
+          "duration": 24,
+          "interaction": 6287
+        },
+        {
+          "type": "pointerup",
+          "duration": 24,
+          "interaction": 6287
+        },
+        {
+          "type": "click",
+          "duration": 80,
+          "interaction": 6287
+        },
+        {
+          "type": "click",
+          "duration": 136,
+          "interaction": 6294
+        },
+        {
+          "type": "click",
+          "duration": 136,
+          "interaction": 6301
+        }
+      ],
+      "interactions": 5
+    },
+    {
+      "path": "configure",
+      "selectors": [
+        ".swatch:last-child",
+        ".view-picker button:nth-child(2)",
+        ".option-tabs button:nth-child(2)",
+        ".swatch:last-child",
+        ".option-tabs button:nth-child(3)",
+        ".swatch:last-child",
+        ".studio-tools button"
+      ],
+      "updatesMs": [
+        8,
+        48,
+        56,
+        80,
+        120
+      ],
+      "eventTiming": [
+        {
+          "type": "click",
+          "duration": 48,
+          "interaction": 3363
+        },
+        {
+          "type": "pointerdown",
+          "duration": 24,
+          "interaction": 3370
+        },
+        {
+          "type": "pointerup",
+          "duration": 24,
+          "interaction": 3370
+        },
+        {
+          "type": "click",
+          "duration": 56,
+          "interaction": 3370
+        },
+        {
+          "type": "click",
+          "duration": 56,
+          "interaction": 3377
+        },
+        {
+          "type": "click",
+          "duration": 80,
+          "interaction": 3384
+        },
+        {
+          "type": "click",
+          "duration": 64,
+          "interaction": 3391
+        },
+        {
+          "type": "pointerdown",
+          "duration": 24,
+          "interaction": 3398
+        },
+        {
+          "type": "pointerup",
+          "duration": 24,
+          "interaction": 3398
+        },
+        {
+          "type": "click",
+          "duration": 72,
+          "interaction": 3398
+        },
+        {
+          "type": "pointerdown",
+          "duration": 24,
+          "interaction": 3405
+        },
+        {
+          "type": "pointerup",
+          "duration": 24,
+          "interaction": 3405
+        },
+        {
+          "type": "click",
+          "duration": 120,
+          "interaction": 3405
+        }
+      ],
+      "interactions": 7
+    }
+  ]
+}

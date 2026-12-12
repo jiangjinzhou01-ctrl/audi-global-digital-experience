@@ -183,7 +183,11 @@ body:has(.hero) .header[data-cover] {
     height: 70%;
   }
   .hero.slide-0 .hero-media [data-photo="0"] picture {
-    mask-image: linear-gradient(transparent, black 34% 67%, transparent);
+    width: 139%;
+    height: auto;
+    aspect-ratio: 1983/793;
+    left: -37%;
+    mask-image: linear-gradient(transparent, #000 17% 79%, transparent);
   }
   .hero.slide-0 .hero-shade {
     background: linear-gradient(
@@ -406,8 +410,10 @@ body:has(.hero) .header[data-cover] {
   border-width: 1px 1px 0 0;
   rotate: 45deg;
 }
-.poster .poster-art [data-photo="0"] {
-  align-self: end;
+@media (max-width: 700px) and (orientation: portrait) {
+  .poster .poster-art [data-photo="0"] {
+    align-self: end;
+  }
 }
 .poster .poster-art [data-photo="0"]:after {
   background: linear-gradient(
@@ -513,20 +519,20 @@ body:has(.hero) .header[data-cover] {
   padding: 14px 0;
 }
 @media (min-width: 901px) {
-  .portrait-Concept .model-layout {
-    grid-template-columns: 3fr 6fr;
+  .portrait-Concept .model-layout > div {
+    grid-column: 1 / span 5;
   }
   .portrait-Concept .model-layout img {
     max-height: 66svh;
     object-fit: cover;
   }
-  .portrait-a6 .model-layout,
-  .portrait-q5 .model-layout {
-    grid-template-columns: 7fr 5fr;
+  .portrait-a6 .model-layout > div,
+  .portrait-q5 .model-layout > div {
+    grid-area: 1 / 8 / auto / span 5;
   }
   .portrait-a6 .model-layout img,
   .portrait-q5 .model-layout img {
-    grid-area: 1/1;
+    grid-area: 1 / 1 / auto / span 7;
   }
   .portrait-Q .gallery-grid {
     grid-template-columns: 4fr 6fr;
@@ -610,6 +616,9 @@ body:has(.hero) .header[data-cover] {
 .lead-photo {
   display: contents;
 }
+.lead-photo source {
+  display: none;
+}
 
 .studio-preview:empty,
 .studio-preview > .loader {
@@ -619,5 +628,18 @@ body:has(.hero) .header[data-cover] {
   .studio-preview:empty,
   .studio-preview > .loader {
     min-height: calc(62vw + 685px);
+  }
+}
+
+@media (max-height: 500px) and (max-width: 950px) and (orientation: landscape) {
+  .poster .poster-art [data-photo="0"] {
+    align-self: stretch;
+    height: 100%;
+  }
+  .poster .poster-art [data-photo="0"] img {
+    object-position: 50% 64%;
+  }
+  .poster .poster-art [data-photo="0"]:after {
+    background: linear-gradient(90deg, #101112, transparent 12%);
   }
 }

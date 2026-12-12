@@ -64,6 +64,27 @@ for (const language of ["en", "zh-CN"]) {
               () => document.documentElement.scrollWidth <= innerWidth + 1,
             ),
           ).toBe(true);
+          if (!route) {
+            const cover = page.locator(
+              ".hero-media [data-frame=current] img, .poster-art [data-frame=current] img",
+            );
+            await expect
+              .poll(async () => (await cover.boundingBox())?.height ?? 0)
+              .toBeGreaterThan(120);
+          }
+          if (route.startsWith("models/") && width >= 1280) {
+            expect(
+              await page.locator(".model-layout").evaluate((box) => {
+                const image = box.querySelector("img")!.getBoundingClientRect();
+                const copy = box.querySelector("div")!.getBoundingClientRect();
+                return (
+                  image.width > box.clientWidth * 0.42 &&
+                  image.top < copy.bottom &&
+                  image.bottom > copy.top
+                );
+              }),
+            ).toBe(true);
+          }
           for (const src of images) {
             if (verified.has(src)) continue;
             expect(
