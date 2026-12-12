@@ -382,8 +382,14 @@
   [data-lens] > :is(img, .engineering-photo, .showroom-photo, .material-photo),
   [data-lens] > :is(picture, .lead-photo) img {
     opacity: var(--density, 1);
-    scale: var(--depth, 1);
     filter: var(--focus, none);
+  }
+  /* The mobile showroom already spans the viewport. Keep its clipping
+     window still and dolly only the photographic plate inside it. */
+  [data-lens] > :is(img, .engineering-photo, .material-photo),
+  [data-lens] > .showroom-photo > .photo-frame,
+  [data-lens] > :is(picture, .lead-photo) img {
+    scale: var(--depth, 1);
   }
   .reveal > img,
   .design-cover > img,

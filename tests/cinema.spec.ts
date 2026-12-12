@@ -173,3 +173,29 @@ test("the second source recovers a missing compact chapter photograph", async ({
     )
     .toMatch(/\/detail-wheel\.webp$/);
 });
+
+test("the full-width showroom never widens the page during entry or exit", async ({
+  page,
+}) => {
+  await page.goto("?lang=zh-CN#/");
+  await page.evaluate(() => document.fonts.ready);
+  const stage = page.locator(".showroom");
+  for (const width of [320, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const edge of ["entry", "exit"]) {
+      const offset = await stage.evaluate(async (el, edge) => {
+        const box = el.getBoundingClientRect();
+        const y = edge === "entry" ? innerHeight - 54 : 54 - box.height;
+        window.scrollTo(0, scrollY + box.top - y);
+        for (let frame = 0; frame < 5; frame++)
+          await new Promise(requestAnimationFrame);
+        return [
+          Number((el as HTMLElement).style.getPropertyValue("--depth")),
+          document.documentElement.scrollWidth - innerWidth,
+        ];
+      }, edge);
+      expect(offset[0]).toBeGreaterThan(1);
+      expect(offset[1]).toBe(0);
+    }
+  }
+});
