@@ -308,3 +308,44 @@ test("engineering detail viewer remembers its chapter and returns focus", async 
   await page.keyboard.press("Escape");
   await expect(viewer).toHaveCount(0);
 });
+
+test("the saved studies dialog keeps both columns and actions within a narrow screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "audi-material-studies-v3",
+      JSON.stringify({
+        A: { paint: "green", wheel: "graphite", trim: "anthracite" },
+        B: { paint: "red", wheel: "silver", trim: "cognac" },
+      }),
+    );
+  });
+  await page.goto("?lang=en#/configure");
+  await page.locator(".studio-tools button").click();
+  const modal = page.getByRole("dialog");
+  await expect(modal).toBeVisible();
+  const layout = await modal.evaluate((d) => {
+    const r = d.getBoundingClientRect();
+    const apply = [...d.querySelectorAll(".study-pair .studio-action")].map(
+      (b) => b.getBoundingClientRect().top,
+    );
+    return {
+      fits:
+        r.left > 0 &&
+        r.right < innerWidth &&
+        d.scrollWidth <= d.clientWidth + 1,
+      aligned: Math.abs(apply[0] - apply[1]) < 1,
+      rounded: parseFloat(getComputedStyle(d).borderTopLeftRadius) > 0,
+    };
+  });
+  expect(layout).toEqual({ fits: true, aligned: true, rounded: true });
+  await modal.getByRole("button", { name: "Remove" }).last().click();
+  await expect(modal.getByRole("slider")).toHaveCount(0);
+  await expect(modal.getByRole("button", { name: "Apply study" })).toHaveCount(
+    1,
+  );
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".studio-tools button")).toBeFocused();
+});
