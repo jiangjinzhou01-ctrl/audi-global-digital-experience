@@ -9,6 +9,9 @@
   --silver: #b8babd;
   --paper: #f5f5f5;
   --studio: #f1f2f2;
+  --radius-sheet: 26px;
+  --radius-preview: 15px;
+  --radius-control: 10px;
   --red: #f50537;
   --pad: clamp(26px, 5.15vw, 100px);
   --nav: 74px;
@@ -18,6 +21,21 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+/* Continuous curvature needs a longer tangent than a circular arc. */
+@supports (corner-shape: squircle) {
+  :root {
+    --radius-sheet: 38px;
+    --radius-preview: 22px;
+    --radius-control: 15px;
+  }
+  :is(.study-library, .filter-sheet, .compare-stage, .studio-action, .studio-save,
+    .share-row input, .study-pair img, .compare-a, .compare-b, .sample,
+    .filter-sheet select, .filter-sheet .button, .studio-tools .button,
+    .view-picker .selection-line),
+  .sample::after {
+    corner-shape: squircle;
+  }
 }
 * {
   box-sizing: border-box;
@@ -798,7 +816,6 @@ main {
   color: white;
 }
 .view-picker .selection-line {
-  height: 100%;
   background: var(--ink);
   z-index: -1;
 }
@@ -836,6 +853,7 @@ main {
   position: relative;
   display: block;
   height: clamp(52px, 5.1vw, 82px);
+  border-radius: var(--radius-control);
   background-size: cover;
   background-position: center;
 }
@@ -843,6 +861,7 @@ main {
   content: "";
   position: absolute;
   inset: -4px;
+  border-radius: calc(var(--radius-control) + 4px);
   border: 1px solid var(--ink);
   pointer-events: none;
   opacity: 0;
@@ -855,10 +874,11 @@ main {
 }
 .sample svg {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 5px;
+  right: 5px;
   color: white;
   background: var(--ink);
+  border-radius: 50%;
   padding: 4px;
   width: 23px;
   height: 23px;
@@ -1109,6 +1129,7 @@ footer {
   margin: 0;
 }
 .studio-tools button {
+  border-radius: var(--radius-control);
   display: inline-flex;
   align-items: center;
   gap: 24px;
@@ -1117,33 +1138,78 @@ footer {
 }
 .study-library {
   margin: auto;
-  width: min(640px, calc(100% - 24px));
-  max-height: 90dvh;
-  padding: 0 clamp(18px, 4vw, 32px) 16px;
+  --inset: clamp(18px, 5.4vw, 32px);
+  width: min(628px, calc(100% - clamp(24px, 8vw, 48px)));
+  max-height: min(94dvh, calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  padding: 0 var(--inset) 6px;
+  border-radius: var(--radius-sheet);
+  box-shadow: 0 16px 55px #0002;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-top: 78px;
+}
+:is(.study-library, .filter-sheet)::backdrop {
+  background: rgb(12 14 16 / 42%);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+:is(.study-heading, .sheet-head) button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -5px;
+  border-radius: 50%;
+}
+:is(.study-heading, .sheet-head) button::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  background: #eff0f1;
+  border-radius: 50%;
+  transition: background-color 180ms ease;
+}
+:is(.study-heading, .sheet-head) button svg {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  stroke-width: 2;
+}
+:is(.study-heading, .sheet-head) button:is(:hover, :active)::before {
+  background: #dfe0e1;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :is(.study-library, .filter-sheet)::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 .study-heading {
   position: sticky;
   top: 0;
   z-index: 2;
   background: white;
-  padding-block: 12px 6px;
+  padding-block: calc(var(--inset) - 5px) 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 .study-library h2 {
-  font-size: clamp(25px, 5vw, 36px);
+  font-size: clamp(24px, 5vw, 32px);
+  font-weight: 540;
 }
 .study-library > p {
   color: #565758;
   font-size: 14px;
-  margin-block: 8px 18px;
+  margin-block: 0 20px;
+  line-height: 1.5;
 }
 .compare {
-  margin-block: 18px;
+  margin-block: 8px 12px;
 }
 .compare-stage {
+  border-radius: var(--radius-preview);
   position: relative;
   isolation: isolate;
   aspect-ratio: 5/3;
@@ -1191,12 +1257,26 @@ footer {
   box-shadow: 0 0 1px #333;
   z-index: -1;
 }
+.compare-edge::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  translate: -50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 7px #0003;
+  transition: scale var(--motion-control) var(--ease);
+}
+.compare-stage:has(input:active) .compare-edge::after {
+  scale: 1.09;
+}
 .compare-edge svg {
-  background: var(--ink);
-  color: white;
-  width: 22px;
-  height: 44px;
-  padding-inline: 2px;
+  color: var(--ink);
+  width: 16px;
+  stroke-width: 2;
 }
 .compare-a, .compare-b {
   position: absolute;
@@ -1206,6 +1286,7 @@ footer {
   color: white;
   background: var(--ink);
   padding: 4px 8px;
+  border-radius: calc(var(--radius-control) * 0.6);
 }
 .compare-a { left: 10px; }
 .compare-b { right: 10px; }
@@ -1224,14 +1305,36 @@ footer {
   gap: 15px;
 }
 .study-pair section {
-  border-top: 1px solid #777;
-  padding-top: 13px;
+  border-top: 1px solid #d6d7d9;
+  padding-top: 3px;
+  min-width: 0;
 }
-.study-pair h3 {
-  font-size: 18px;
-  margin-bottom: 10px;
+.slot-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 4px;
+}
+.slot-heading h3 {
+  font-size: clamp(15px, 4.3vw, 18px);
+  font-weight: 560;
+}
+.study-pair .slot-heading .plain-link {
+  color: #64666a;
+  font-size: 12px;
+  padding: 0;
+  min-width: 44px;
+  text-align: right;
+}
+.study-pair .slot-heading .plain-link:is(:focus-visible, :hover) {
+  color: #a5142b;
+}
+.study-pair .studio-action {
+  width: 100%;
 }
 .study-pair img {
+  border-radius: var(--radius-preview);
   width: 100%;
   height: auto;
   aspect-ratio: 5/3;
@@ -1240,11 +1343,11 @@ footer {
 }
 .study-pair dl {
   font-size: 14px;
-  margin: 12px 0;
+  margin: 6px 0 12px;
 }
 .study-pair dl div {
-  border-bottom: 1px solid #ddd;
-  padding: 7px 0;
+  border-bottom: 1px solid #ebebec;
+  padding: 6px 0;
 }
 .study-pair dt {
   font-size: 12px;
@@ -1254,12 +1357,12 @@ footer {
   margin: 3px 0 0;
 }
 .study-pair .different dd {
-  font-weight: 750;
+  font-weight: 630;
 }
 .unused-slot {
-  padding: 20px 0;
+  padding: 3px 0 12px;
   font-size: 14px;
-  color: #595b5c;
+  color: #626468;
 }
 .studio-action,
 .studio-save,
@@ -1267,6 +1370,10 @@ footer {
   min-height: 44px;
   font-size: 13px;
   padding-inline: 9px;
+}
+.studio-action, .studio-save {
+  border-radius: var(--radius-control);
+  font-weight: 580;
 }
 .studio-action {
   color: white;
@@ -1276,27 +1383,38 @@ footer {
   display: block;
   width: 100%;
   margin-top: 6px;
-  border: 1px solid #888;
+  background: #eff0f1;
+}
+.studio-save:hover {
+  background: #e1e3e4;
 }
 .share-label {
   display: block;
-  margin: 24px 0 8px;
+  margin: 20px 0 9px;
   font-size: 14px;
   font-weight: 650;
 }
 .share-row {
   display: flex;
+  gap: 8px;
+}
+.share-row .studio-action {
+  padding-inline: clamp(12px, 4vw, 22px);
 }
 .share-row input {
   min-width: 0;
   flex: 1;
-  padding: 8px;
-  border: 1px solid #888;
-  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid #c8c9ca;
+  border-radius: var(--radius-control);
+  color: #515254;
+  font-size: 16px;
+  text-overflow: ellipsis;
 }
 .study-library .studio-status {
-  margin-bottom: 0;
-  min-height: 1.6em;
+  font-size: 12px;
+  margin: 5px 0 0;
+  min-height: 1.55em;
 }
 .language-toggle {
   min-width: 44px;

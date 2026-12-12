@@ -179,9 +179,13 @@ dialog[open] {
 dialog.filter-sheet[open] {
   --dialog-offset: 26px;
 }
-dialog.lightbox[open],
-dialog.study-library[open] {
+dialog.lightbox[open] {
   --dialog-offset: 10px;
+}
+dialog.study-library[open] {
+  --dialog-offset: 9px;
+  --dialog-scale: 0.97;
+  animation-duration: 300ms;
 }
 dialog[open]::backdrop {
   animation: backdrop-in var(--motion-panel) ease;
@@ -195,7 +199,7 @@ dialog[open][data-closing]::backdrop {
 @keyframes dialog-in {
   from {
     opacity: 0;
-    transform: translateY(var(--dialog-offset));
+    transform: translateY(var(--dialog-offset)) scale(var(--dialog-scale, 1));
   }
   to {
     opacity: 1;
@@ -209,7 +213,7 @@ dialog[open][data-closing]::backdrop {
   }
   to {
     opacity: 0;
-    transform: translateY(calc(var(--dialog-offset) * 0.65));
+    transform: translateY(calc(var(--dialog-offset) * 0.65)) scale(var(--dialog-scale, 1));
   }
 }
 @keyframes backdrop-in {
@@ -306,7 +310,17 @@ dialog[open][data-closing]::backdrop {
   background: currentColor;
   transform-origin: left;
   pointer-events: none;
+  transform: translateX(var(--start)) scaleX(var(--length));
   transition: transform 320ms var(--ease);
+}
+/* Animate the measured width here to keep each corner independent of label length. */
+.view-picker .selection-line {
+  bottom: 4px;
+  height: calc(100% - 8px);
+  width: calc(var(--length) * 1px);
+  border-radius: var(--radius-control);
+  transform: translateX(var(--start));
+  transition: transform 320ms var(--ease), width 320ms var(--ease);
 }
 :is(.poster-pager, .feature-bars) .selection-line {
   bottom: calc(50% - 1px);

@@ -179,7 +179,8 @@ export function SelectionLine({ selection }: { selection: string | number }) {
     );
     if (!line || !group || !item) return;
     const place = () => {
-      line.style.transform = `translateX(${item.offsetLeft}px) scaleX(${item.offsetWidth})`;
+      line.style.setProperty("--start", item.offsetLeft + "px");
+      line.style.setProperty("--length", String(item.offsetWidth));
     };
     place();
     const observer = new ResizeObserver(place);

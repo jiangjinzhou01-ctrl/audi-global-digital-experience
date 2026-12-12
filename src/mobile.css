@@ -597,6 +597,7 @@
     padding: 0;
   }
   .filter-sheet {
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
     inset: auto 0 0;
     width: 100%;
     max-height: 85dvh;
@@ -611,6 +612,9 @@
   }
   .sheet-head button {
     padding: 12px;
+  }
+  .filter-sheet :is(select, .button) {
+    border-radius: var(--radius-control);
   }
   .filter-sheet .filter-row {
     display: grid;

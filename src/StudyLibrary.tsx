@@ -167,7 +167,11 @@ export function StudyLibrary({
           key={JSON.stringify([saved.A, saved.B])}
         />
       ) : (
-        <p>{tr("Keep two finishes side by side on this device.")}</p>
+        <p>
+          {tr(
+            "Save two different studies to compare their finishes with a slider.",
+          )}
+        </p>
       )}
       <div className="study-pair">
         {slots.map((slot) => {
@@ -175,7 +179,14 @@ export function StudyLibrary({
           const title = tr("Study slot") + " " + slot;
           return (
             <section key={slot} aria-label={title}>
-              <h3>{title}</h3>
+              <div className="slot-heading">
+                <h3>{locale() === "en" ? "Study " + slot : title}</h3>
+                {study && (
+                  <button className="plain-link" onClick={() => update(slot)}>
+                    {tr("Remove")}
+                  </button>
+                )}
+              </div>
               {study ? (
                 <>
                   {!(saved.A && saved.B) && (
@@ -215,9 +226,6 @@ export function StudyLibrary({
                     }}
                   >
                     {tr("Apply study")}
-                  </button>
-                  <button className="plain-link" onClick={() => update(slot)}>
-                    {tr("Remove")}
                   </button>
                 </>
               ) : (
