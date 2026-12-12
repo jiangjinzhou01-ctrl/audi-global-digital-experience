@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PhotoSwap } from "./PhotoSwap";
 import { asset } from "./data";
 import { locale, tr } from "./i18n";
 import {
@@ -9,15 +10,95 @@ import {
   persist,
   shareUrl,
   slots,
+  viewFile,
 } from "./materials";
-import type { Build, Slot } from "./materials";
-import { Icon, useDialog } from "./ui";
+import type { Build, Slot, View } from "./materials";
+import { Icon, SelectionLine, useDialog } from "./ui";
 
 export const materialTitles = {
   paint: "Paint",
   wheel: "Wheels",
   trim: "Interior",
 };
+
+function StudyComparison({ left, right }: { left: Build; right: Build }) {
+  const [view, setView] = useState<View>("front");
+  const [split, setSplit] = useState(50);
+  const exterior = left.paint !== right.paint || left.wheel !== right.wheel;
+  const interior = left.trim !== right.trim;
+  if (!exterior && !interior) return <p>{tr("These two studies match.")}</p>;
+  const available: View[] = exterior ? ["front", "rear"] : [];
+  if (interior) available.push("interior");
+  const selected = available.includes(view) ? view : available[0];
+
+  return (
+    <div className="compare">
+      <div className="compare-stage">
+        <PhotoSwap
+          className="compare-photo"
+          photo={selected}
+          render={(frame) =>
+            [left, right].map((build, index) => (
+              <img
+                key={index}
+                alt=""
+                width="500"
+                height="300"
+                src={asset("config/" + viewFile(build, frame) + ".webp")}
+                style={
+                  index ? { clipPath: `inset(0 0 0 ${split}%)` } : undefined
+                }
+              />
+            ))
+          }
+        />
+        <span
+          className="compare-edge"
+          style={{ left: split + "%" }}
+          aria-hidden="true"
+        >
+          <Icon name="prev" size={16} />
+          <Icon name="next" size={16} />
+        </span>
+        <span className="compare-a" aria-hidden="true">
+          A
+        </span>
+        <span className="compare-b" aria-hidden="true">
+          B
+        </span>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={split}
+          aria-label={tr("Compare studies A and B")}
+          aria-valuetext={`A ${split}% · B ${100 - split}%`}
+          onChange={(event) => setSplit(event.currentTarget.valueAsNumber)}
+        />
+      </div>
+      {available.length > 1 && (
+        <div
+          className="option-tabs"
+          role="group"
+          aria-label={tr("Vehicle view")}
+        >
+          {available.map((v) => (
+            <button
+              key={v}
+              aria-pressed={selected === v}
+              onClick={() => setView(v)}
+            >
+              {tr(
+                v === "interior" ? "Detail" : v === "rear" ? "Rear" : "Front",
+              )}
+            </button>
+          ))}
+          <SelectionLine selection={selected} />
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function StudyLibrary({
   build,
@@ -28,7 +109,7 @@ export function StudyLibrary({
   apply: (value: Build) => void;
   close: () => void;
 }) {
-  const dialog = useDialog(close);
+  const { ref: dialog, dismiss } = useDialog(close);
   const [saved, setSaved] = useState(loadLibrary);
   const [message, setMessage] = useState("");
   useEffect(() => {
@@ -73,13 +154,21 @@ export function StudyLibrary({
         <h2 id="studies-title">{tr("Saved studies")}</h2>
         <button
           className="icon-button"
-          onClick={close}
+          onClick={dismiss}
           aria-label={tr("Close panel")}
         >
           <Icon name="close" />
         </button>
       </div>
-      <p>{tr("Keep two finishes side by side on this device.")}</p>
+      {saved.A && saved.B ? (
+        <StudyComparison
+          left={saved.A}
+          right={saved.B}
+          key={JSON.stringify([saved.A, saved.B])}
+        />
+      ) : (
+        <p>{tr("Keep two finishes side by side on this device.")}</p>
+      )}
       <div className="study-pair">
         {slots.map((slot) => {
           const study = saved[slot];
@@ -89,18 +178,20 @@ export function StudyLibrary({
               <h3>{title}</h3>
               {study ? (
                 <>
-                  <img
-                    width="500"
-                    height="300"
-                    src={asset(
-                      "config/front-" +
-                        study.paint +
-                        "-" +
-                        study.wheel +
-                        ".webp",
-                    )}
-                    alt={tr(finishLabel(study, "paint"))}
-                  />
+                  {!(saved.A && saved.B) && (
+                    <img
+                      width="500"
+                      height="300"
+                      src={asset(
+                        "config/front-" +
+                          study.paint +
+                          "-" +
+                          study.wheel +
+                          ".webp",
+                      )}
+                      alt={tr(finishLabel(study, "paint"))}
+                    />
+                  )}
                   <dl>
                     {materials.map((key) => (
                       <div
@@ -120,7 +211,7 @@ export function StudyLibrary({
                     className="studio-action"
                     onClick={() => {
                       apply(study);
-                      close();
+                      dismiss();
                     }}
                   >
                     {tr("Apply study")}
@@ -158,7 +249,11 @@ export function StudyLibrary({
         </button>
       </div>
       <p className="studio-status" role="status">
-        {tr(message)}
+        {message && (
+          <span key={message} data-motion>
+            {tr(message)}
+          </span>
+        )}
       </p>
     </dialog>
   );

@@ -1,93 +1,8 @@
 import { tr } from "./i18n";
-import { useCompact } from "./useCompact";
-import { useEffect, useRef, useState } from "react";
-import { asset, cars, carPhoto, link, subjects, technicalSource } from "./data";
-import { Eyebrow, Icon, Btn, Photo, Stats, useDialog, useSwipe } from "./ui";
-type Frame = { file: string; caption: string };
-function Lightbox({
-  frames,
-  initial,
-  close,
-}: {
-  frames: Frame[];
-  initial: number;
-  close: () => void;
-}) {
-  const [n, setN] = useState(initial),
-    ref = useDialog(close);
-  const step = (v: number) =>
-      setN((x) => (x + v + frames.length) % frames.length),
-    swipe = useSwipe(step);
-  return (
-    <dialog
-      aria-label={tr("Photography viewer")}
-      className="lightbox"
-      ref={ref}
-      onKeyDown={(e) => {
-        if (e.key === "ArrowRight") step(1);
-        if (e.key === "ArrowLeft") step(-1);
-      }}
-    >
-      <button
-        className="lightbox-close"
-        aria-label={tr("Close image")}
-        onClick={close}
-      >
-        <Icon name="close" />
-      </button>
-      <img {...swipe} src={asset(frames[n].file)} alt={tr(frames[n].caption)} />
-      <div className="lightbox-foot">
-        <span>{tr(frames[n].caption)}</span>
-        <div className="step-controls">
-          <button
-            aria-label={tr("Previous photograph")}
-            onClick={() => step(-1)}
-          >
-            <Icon name="prev" />
-          </button>
-          <span>
-            {n + 1} / {frames.length}
-          </span>
-          <button aria-label={tr("Next photograph")} onClick={() => step(1)}>
-            <Icon name="next" />
-          </button>
-        </div>
-      </div>
-    </dialog>
-  );
-}
-function Gallery({ title, frames }: { title: string; frames: Frame[] }) {
-  const [active, setActive] = useState<number | null>(null);
-  return (
-    <section className="gallery section-pad">
-      <h2>{tr(title)}</h2>
-      <div className="gallery-grid">
-        {frames.map((f, i) => (
-          <button
-            key={f.file}
-            onClick={() => setActive(i)}
-            aria-label={tr("Enlarge photograph · " + f.caption)}
-          >
-            <div className="gallery-frame reveal">
-              <Photo file={f.file} alt={tr(f.caption)} />
-              <i>
-                <Icon name="plus" size={19} />
-              </i>
-            </div>
-            <span>{tr(f.caption)}</span>
-          </button>
-        ))}
-      </div>
-      {active !== null && (
-        <Lightbox
-          frames={frames}
-          initial={active}
-          close={() => setActive(null)}
-        />
-      )}
-    </section>
-  );
-}
+import { cars, carPhoto, link, technicalSource } from "./data";
+import { Eyebrow, Icon, Btn, Photo, Stats } from "./ui";
+import { Gallery } from "./Gallery";
+
 const gtFrames = [
   {
     file: "detail-headlight.webp",
@@ -124,7 +39,13 @@ export function ModelDetail({ id }: { id: string }) {
               {tr(concept ? "Design study" : car.shape + " / " + car.power)}
             </Eyebrow>
             <h1>
-              {tr(car.name)}
+              {isRS ? (
+                <>
+                  {tr("Audi RS")} <span>e-tron GT</span>
+                </>
+              ) : (
+                tr(car.name)
+              )}
               {isRS && <small>{tr("performance")}</small>}
             </h1>
             <p className="lead">{tr(car.line)}</p>
@@ -206,7 +127,7 @@ export function ModelDetail({ id }: { id: string }) {
           )}
         >
           {tr(cars[(cars.indexOf(car) + 1) % cars.length].name)}
-          <Icon name="next" size={28} />
+          <Icon name="forward" size={28} />
         </a>
       </section>
     </>
@@ -359,108 +280,9 @@ export function Discover() {
         <span className="metadata">{tr("Concept vehicle")}</span>
         <a href="#/models/concept-c">
           {tr("Audi Concept C ")}
-          <Icon name="next" size={28} />
+          <Icon name="forward" size={28} />
         </a>
       </div>
-    </>
-  );
-}
-export function Technology() {
-  const phone = useCompact();
-  const [current, setCurrent] = useState(0),
-    scrollRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (phone) return;
-    const update = () => {
-      const chapters = Array.from(
-        scrollRef.current?.querySelectorAll("article") || [],
-      );
-      let idx = 0;
-      chapters.forEach((el, i) => {
-        if (el.getBoundingClientRect().top < innerHeight * 0.58) idx = i;
-      });
-      setCurrent(idx);
-    };
-    let f = 0;
-    const scroll = () => {
-      if (!f)
-        f = requestAnimationFrame(() => {
-          update();
-          f = 0;
-        });
-    };
-    update();
-    window.addEventListener("scroll", scroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", scroll);
-      cancelAnimationFrame(f);
-    };
-  }, [phone]);
-  return (
-    <>
-      <section className="technology-title section-pad">
-        <Eyebrow>{tr("Technology")}</Eyebrow>
-        <h1>{tr("Inside the engineering.")}</h1>
-        <p>{tr("Six perspectives on how an Audi works.")}</p>
-      </section>
-      <div className="technical-narrative" ref={scrollRef} data-tone="dark">
-        {!phone && (
-          <div className="tech-sticky">
-            <img
-              key={current}
-              src={asset(subjects[current].image)}
-              alt={tr(subjects[current].alt)}
-            />
-            <span>{tr(subjects[current].alt)}</span>
-            <div className="chapter-picker">
-              {subjects.map((s, i) => (
-                <button
-                  key={s.title}
-                  aria-label={tr("Read " + s.title)}
-                  aria-pressed={current === i}
-                  onClick={() =>
-                    document.getElementById("tech-" + i)?.scrollIntoView({
-                      behavior: matchMedia("(prefers-reduced-motion: reduce)")
-                        .matches
-                        ? "instant"
-                        : "smooth",
-                      block: "center",
-                    })
-                  }
-                />
-              ))}
-            </div>
-          </div>
-        )}
-        <div className="tech-chapters">
-          {subjects.map((s, i) => (
-            <article id={"tech-" + i} key={s.title}>
-              {phone && (
-                <figure>
-                  <Photo file={s.image} alt={tr(s.alt)} priority={i === 0} compactFirstFrame={i === 0} />
-                  <figcaption>0{i + 1} / 06</figcaption>
-                </figure>
-              )}
-              <Eyebrow>{tr(s.title)}</Eyebrow>
-              <h2>{tr(s.sub)}</h2>
-              <p>{tr(s.body)}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-      <Gallery
-        title={tr("In the cockpit.")}
-        frames={[
-          {
-            file: "detail-cockpit.webp",
-            caption: "Audi e-tron GT · driver’s view",
-          },
-          {
-            file: "detail-switchgear.webp",
-            caption: "RS e-tron GT · centre console",
-          },
-        ]}
-      />
     </>
   );
 }

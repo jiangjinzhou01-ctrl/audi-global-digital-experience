@@ -3,6 +3,15 @@ export const finishes = {
   wheel: { graphite: "Graphite", silver: "Bright machined" },
   trim: { anthracite: "Anthracite", cognac: "Cognac" },
 };
+export const views = ["front", "rear", "interior"] as const;
+export type View = (typeof views)[number];
+
+export function viewFile(build: Build, view: View) {
+  return view === "interior"
+    ? "interior-" + build.trim
+    : view + "-" + build.paint + "-" + build.wheel;
+}
+
 export const materials = ["paint", "wheel", "trim"] as const;
 export type Material = (typeof materials)[number];
 export type Build = { [K in Material]: keyof (typeof finishes)[K] };

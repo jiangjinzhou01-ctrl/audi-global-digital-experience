@@ -59,25 +59,27 @@ export function Credits() {
               {rs[0].title.replace(/\.(jpg|jpeg|png)$/i, "")}
               <small>{rs[0].author}</small>
             </summary>
-            <p>
-              <a href={rs[0].source} target="_blank" rel="noreferrer">
-                {tr("Original photograph")}
-              </a>{" "}
-              ·{" "}
-              <a href={rs[0].licenseUrl} target="_blank" rel="noreferrer">
-                {rs[0].license}
-              </a>
-            </p>
-            {rs.map((r) => (
-              <p key={r.file}>
-                <a href={asset(r.file)} target="_blank" rel="noreferrer">
-                  {r.file}
+            <div className="credit-detail">
+              <p>
+                <a href={rs[0].source} target="_blank" rel="noreferrer">
+                  {tr("Original photograph")}
+                </a>{" "}
+                ·{" "}
+                <a href={rs[0].licenseUrl} target="_blank" rel="noreferrer">
+                  {rs[0].license}
                 </a>
-                <br />
-                {tr(r.changes)}{" "}
-                {r.responsive && tr("Responsive " + r.responsive + " edition.")}
               </p>
-            ))}
+              {rs.map((r) => (
+                <p key={r.file}>
+                  <a href={asset(r.file)} target="_blank" rel="noreferrer">
+                    {r.file}
+                  </a>
+                  <br />
+                  {tr(r.changes)}{" "}
+                  {r.responsive && tr("Responsive " + r.responsive + " edition.")}
+                </p>
+              ))}
+            </div>
           </details>
         ))}
       </div>

@@ -1,0 +1,388 @@
+{
+  "summary": [
+    {
+      "case": "before-home",
+      "runs": 3,
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2181.8373,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 756.8372999999999,
+        "total-blocking-time": 23,
+        "speed-index": 1908.756392000047
+      }
+    },
+    {
+      "case": "after-home",
+      "runs": 3,
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2046.7839,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 771.7838999999999,
+        "total-blocking-time": 29.5,
+        "speed-index": 1783.9707457295763
+      }
+    },
+    {
+      "case": "after-models",
+      "runs": 1,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1429.8316,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 754.8316,
+        "total-blocking-time": 11,
+        "speed-index": 908.3732105528201
+      }
+    },
+    {
+      "case": "after-configure",
+      "runs": 1,
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2328.6762,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 754.3380999999999,
+        "total-blocking-time": 28.83095000000003,
+        "speed-index": 1374.910670255515
+      }
+    },
+    {
+      "case": "after-technology",
+      "runs": 3,
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1957.5650999999998,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 757.5651,
+        "total-blocking-time": 18,
+        "speed-index": 1910.0617959999358
+      }
+    }
+  ],
+  "runs": [
+    {
+      "case": "before-home",
+      "run": 1,
+      "lighthouse": "13.8.0",
+      "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2181.8373,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 756.8372999999999,
+        "total-blocking-time": 31.5,
+        "speed-index": 1988.163226000265
+      }
+    },
+    {
+      "case": "before-home",
+      "run": 2,
+      "lighthouse": "13.8.0",
+      "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2179.1521000000002,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 754.1521,
+        "total-blocking-time": 23,
+        "speed-index": 1908.756392000047
+      }
+    },
+    {
+      "case": "before-home",
+      "run": 3,
+      "lighthouse": "13.8.0",
+      "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2184.1054999999997,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 759.1054999999999,
+        "total-blocking-time": 20.5,
+        "speed-index": 1884.7954459999446
+      }
+    },
+    {
+      "case": "after-technology",
+      "run": 1,
+      "lighthouse": "13.8.0",
+      "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1957.5650999999998,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 757.5651,
+        "total-blocking-time": 17.5,
+        "speed-index": 1910.0617959999358
+      }
+    },
+    {
+      "case": "after-home",
+      "run": 1,
+      "lighthouse": "13.8.0",
+      "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2046.7839,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 771.7838999999999,
+        "total-blocking-time": 29.5,
+        "speed-index": 1816.8038196313632
+      }
+    },
+    {
+      "case": "after-models",
+      "run": 1,
+      "lighthouse": "13.8.0",
+      "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1429.8316,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 754.8316,
+        "total-blocking-time": 11,
+        "speed-index": 908.3732105528201
+      }
+    },
+    {
+      "case": "after-configure",
+      "run": 1,
+      "lighthouse": "13.8.0",
+      "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2328.6762,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 754.3380999999999,
+        "total-blocking-time": 28.83095000000003,
+        "speed-index": 1374.910670255515
+      }
+    },
+    {
+      "case": "after-technology",
+      "run": 2,
+      "lighthouse": "13.8.0",
+      "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1954.2898999999998,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 754.2899,
+        "total-blocking-time": 18,
+        "speed-index": 1870.1831840000095
+      }
+    },
+    {
+      "case": "after-home",
+      "run": 2,
+      "lighthouse": "13.8.0",
+      "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2319.0671,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 1480.5671,
+        "total-blocking-time": 27,
+        "speed-index": 1783.9707457295763
+      }
+    },
+    {
+      "case": "after-technology",
+      "run": 3,
+      "lighthouse": "13.8.0",
+      "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1959.2577,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 759.2577000000001,
+        "total-blocking-time": 28,
+        "speed-index": 2094.028361999907
+      }
+    },
+    {
+      "case": "after-home",
+      "run": 3,
+      "lighthouse": "13.8.0",
+      "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2031.3352,
+        "cumulative-layout-shift": 0,
+        "first-contentful-paint": 756.3352,
+        "total-blocking-time": 42.5,
+        "speed-index": 1596.669495967038
+      }
+    }
+  ]
+}

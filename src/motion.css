@@ -1,0 +1,497 @@
+:root {
+  --motion-press: 100ms;
+  --motion-control: 180ms;
+  --motion-panel: 240ms;
+  --motion-media: 300ms;
+}
+
+:where(button, summary, a, select, input) {
+  transition:
+    color var(--motion-control) ease,
+    background-color var(--motion-control) ease,
+    border-color var(--motion-control) ease,
+    opacity var(--motion-control) ease,
+    scale var(--motion-press) var(--ease);
+}
+.button,
+.underlink,
+.text-link {
+  transition:
+    color var(--motion-control) ease,
+    background-color var(--motion-control) ease,
+    border-color var(--motion-control) ease,
+    scale var(--motion-press) var(--ease);
+}
+:where(button:not(:disabled), summary, a):active {
+  scale: 0.98;
+  transition-duration: var(--motion-press);
+}
+:where(
+  .icon-button,
+  .step-controls button,
+  .motion-button,
+  .lightbox-close
+):active {
+  scale: 0.92;
+}
+.search-box {
+  transition: border-color var(--motion-control) ease;
+}
+.search-box:focus-within {
+  border-color: #a5142b;
+}
+.feature-bars i,
+.poster-pager i,
+.chapter-picker button::after,
+.footer-cols summary svg,
+.button svg,
+.plain-link span,
+.gallery-frame i,
+.related svg {
+  transition:
+    opacity var(--motion-control) ease,
+    background-color var(--motion-control) ease,
+    color var(--motion-control) ease,
+    transform var(--motion-control) var(--ease);
+}
+.topnav > :focus-visible::after {
+  transform: scaleX(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:hover svg,
+  .related a:hover svg {
+    transform: translateX(3px);
+  }
+  .foot-top .plain-link:hover span {
+    transform: translateY(-3px);
+  }
+  .gallery-grid button:hover .gallery-frame i {
+    background-color: #151617;
+    color: white;
+  }
+}
+.swatch .sample svg path {
+  stroke-dasharray: 24;
+  animation: check-mark var(--motion-media) ease-out;
+}
+@keyframes check-mark {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.plus-stem {
+  transform-origin: center;
+  transition: transform var(--motion-panel) var(--ease);
+}
+[aria-expanded="true"] .plus-stem {
+  transform: scaleY(0);
+}
+
+.underlink,
+.text-link {
+  position: relative;
+}
+.underlink::after,
+.text-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 300ms var(--ease);
+}
+:is(.underlink, .text-link):is(:hover, :focus-visible, :active)::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.page-enter {
+  animation: page-arrive var(--motion-panel) var(--ease);
+}
+.route-progress {
+  position: fixed;
+  z-index: 21;
+  top: 0;
+  left: 0;
+  width: 32%;
+  height: 2px;
+  background: var(--red);
+  pointer-events: none;
+  transform-origin: left;
+  animation: route-wait 1s var(--ease) 160ms both;
+}
+@keyframes route-wait {
+  from {
+    opacity: 0;
+    transform: scaleX(0.1);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+@keyframes page-arrive {
+  from {
+    opacity: 0.82;
+  }
+  to {
+    opacity: 1;
+  }
+}
+[data-motion],
+.footer-cols details[open] .footer-detail-links,
+.credit-list details[open] .credit-detail {
+  animation: motion-in var(--motion-panel) var(--ease);
+}
+@keyframes motion-in {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.motion-disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--motion-panel) var(--ease),
+    opacity var(--motion-control) ease;
+}
+.motion-disclosure[data-expanded="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.motion-disclosure > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+dialog[open] {
+  --dialog-offset: -14px;
+  animation: dialog-in var(--motion-panel) var(--ease);
+}
+dialog.filter-sheet[open] {
+  --dialog-offset: 26px;
+}
+dialog.lightbox[open],
+dialog.study-library[open] {
+  --dialog-offset: 10px;
+}
+dialog[open]::backdrop {
+  animation: backdrop-in var(--motion-panel) ease;
+}
+dialog[open][data-closing] {
+  animation: dialog-out var(--motion-control) ease both;
+}
+dialog[open][data-closing]::backdrop {
+  animation: backdrop-out var(--motion-control) ease both;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--dialog-offset));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes dialog-out {
+  from {
+    opacity: var(--dialog-opacity, 1);
+    transform: var(--dialog-transform, none);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--dialog-offset) * 0.65));
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes backdrop-out {
+  from {
+    opacity: var(--backdrop-opacity, 1);
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.photo-swap {
+  display: grid;
+  isolation: isolate;
+  min-width: 0;
+}
+.photo-frame {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+}
+.photo-frame[data-frame="pending"] {
+  opacity: 0;
+}
+.photo-frame:not([data-frame="current"]) {
+  pointer-events: none;
+}
+.photo-frame[data-frame="current"] {
+  z-index: 1;
+}
+.photo-frame[data-blend] {
+  animation: photo-arrive var(--motion-media) var(--ease);
+}
+@keyframes photo-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.showroom-photo [data-frame="old"] {
+  animation: backdrop-out var(--motion-media) var(--ease) both;
+}
+.showroom[data-direction="-1"] {
+  --vehicle-offset: -10px;
+}
+.showroom-photo [data-blend] img {
+  animation: vehicle-settle var(--motion-media) var(--ease);
+}
+@keyframes vehicle-settle {
+  from {
+    transform: translateX(var(--vehicle-offset, 10px));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.engineering-photo {
+  height: 100%;
+}
+.engineering figcaption,
+.tech-expand,
+.chapter-picker {
+  z-index: 1;
+}
+.lightbox-photo .photo-frame {
+  background: #101112;
+}
+
+/* The same travelling line connects story, model and material selections. */
+.poster-pager,
+.feature-bars,
+.range-tabs,
+.option-tabs,
+.model-rail {
+  position: relative;
+}
+.selection-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+  pointer-events: none;
+  transition: transform 320ms var(--ease);
+}
+:is(.poster-pager, .feature-bars) .selection-line {
+  bottom: calc(50% - 1px);
+  translate: calc(var(--drag-x, 0px) * -0.6) 0;
+}
+.poster {
+  transition:
+    background-color var(--motion-media) var(--ease),
+    color var(--motion-media) var(--ease);
+}
+:is(.poster, .hero, .showroom, .config-stage, .engineering figure, .lightbox) {
+  touch-action: pan-y pinch-zoom;
+}
+:is(.poster-art, .hero-media, .engineering-photo) img {
+  translate: calc(var(--drag-x, 0px) * 0.25) 0;
+  transition:
+    translate var(--motion-panel) var(--ease),
+    scale var(--motion-panel) var(--ease);
+}
+.showroom-photo img,
+.lightbox-photo img,
+.material-photo img {
+  translate: var(--drag-x, 0px) 0;
+  transition: translate var(--motion-panel) var(--ease);
+}
+[data-dragging] :is(.poster-art, .hero-media, .engineering-photo) img {
+  scale: 1.026;
+}
+[data-dragging] img {
+  transition-duration: 50ms;
+}
+@keyframes caption-rise {
+  from {
+    opacity: 0;
+    translate: 0 9px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.poster-heading h1,
+.hero-content h1,
+.showroom-copy h3,
+.chapter-head h3,
+.menu-grid nav a,
+.search-results a[data-motion] {
+  animation: caption-rise 340ms var(--ease) both;
+}
+.poster-heading p,
+.hero-content p,
+.showroom-copy p,
+.engineering-caption p {
+  animation: caption-rise 380ms var(--ease) 48ms both;
+}
+.poster-heading .eyebrow,
+.hero-content .eyebrow {
+  animation: motion-in var(--motion-panel) ease;
+}
+.menu-grid nav a:nth-child(2) {
+  animation-delay: 24ms;
+}
+.menu-grid nav a:nth-child(3) {
+  animation-delay: 48ms;
+}
+.menu-grid nav a:nth-child(4) {
+  animation-delay: 72ms;
+}
+.menu-grid nav a:nth-child(5) {
+  animation-delay: 96ms;
+}
+.menu-grid nav a:nth-child(6) {
+  animation-delay: 120ms;
+}
+
+:where(.photo-swap) {
+  position: relative;
+}
+.photo-swap[data-failed] .photo-frame {
+  visibility: hidden;
+}
+.photo-swap > .material-error {
+  inset: 50% auto auto 50%;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  translate: -50% -50%;
+  color: var(--ink);
+  z-index: 3;
+}
+.poster-art[data-failed] {
+  z-index: 2;
+  pointer-events: none;
+}
+.poster-art[data-failed] .material-error,
+.hero-media[data-failed] .material-error {
+  pointer-events: auto;
+}
+.hero-media[data-failed] {
+  z-index: 2;
+  pointer-events: none;
+}
+.menu-grid nav a svg,
+.tech-expand svg,
+.step-controls svg,
+.search-results img {
+  transition:
+    translate var(--motion-panel) var(--ease),
+    opacity var(--motion-control);
+}
+.menu-grid nav a svg {
+  opacity: 0.55;
+}
+@media (hover: hover) and (pointer: fine) {
+  .menu-grid nav a:is(:hover, :focus-visible) svg,
+  .step-controls button:last-child:hover svg {
+    translate: 4px 0;
+    opacity: 1;
+  }
+  .step-controls button:first-child:hover svg,
+  .search-results a:is(:hover, :focus-visible) img {
+    translate: -4px 0;
+  }
+  .tech-expand:hover svg {
+    translate: 2px -2px;
+  }
+  .swatch[aria-pressed="false"]:hover .sample::after {
+    opacity: 0.42;
+    scale: 1;
+  }
+}
+
+/* View progress follows native scrolling. Photographs never affect layout. */
+@supports (animation-timeline: view()) {
+  .tech-chapters figure {
+    overflow: hidden;
+  }
+  .tech-chapters figure img,
+  .gallery-frame img,
+  .design-cover img {
+    animation: lens-settle linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 95%;
+  }
+  @keyframes lens-settle {
+    from {
+      scale: 1.055;
+    }
+    to {
+      scale: 1;
+    }
+  }
+  :is(.engineering, .configuration, .range) .section-heading,
+  .editorial-intro > div,
+  .future-copy,
+  .tech-chapters article > :is(h2, p) {
+    animation: story-arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 75%;
+  }
+  @keyframes story-arrive {
+    from {
+      translate: 0 16px;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hero-media {
+    transform: none !important;
+  }
+  .reveal {
+    clip-path: none !important;
+  }
+  :where(button, summary, a):active {
+    scale: none;
+  }
+}

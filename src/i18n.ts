@@ -46,6 +46,8 @@ export function toChinese(value: string): string {
     return toChinese(key.slice(0, -11)) + " 设计详解";
   if (key.startsWith("Show ") && key.endsWith(" story"))
     return "查看" + toChinese(key.slice(5, -6)) + "专题";
+  if (key.startsWith("Enlarge photograph · "))
+    return "放大照片 · " + toChinese(key.slice("Enlarge photograph · ".length));
   if (key.startsWith("Read ")) return "阅读" + toChinese(key.slice(5));
   if (key.startsWith("Audi ")) return "奥迪 " + key.slice(5);
   if (/^\d+ models$/.test(key)) return key.split(" ")[0] + " 款车型";

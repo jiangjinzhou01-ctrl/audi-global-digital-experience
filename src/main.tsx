@@ -7,15 +7,18 @@ import React, {
   useRef,
   lazy,
   Suspense,
+  useTransition,
 } from "react";
 import { createRoot } from "react-dom/client";
 import { Header, Footer } from "./Navigation";
 import { cars, sections } from "./data";
 import Home from "./Home";
+import { Technology } from "./Technology";
 import { Range } from "./Range";
 import "./style.css";
 import "./pages.css";
 import "./mobile.css";
+import "./motion.css";
 const Configuration = lazy(() => import("./Configuration"));
 const Stories = () => import("./Stories");
 const ModelDetail = lazy(() =>
@@ -23,9 +26,6 @@ const ModelDetail = lazy(() =>
 );
 const Electric = lazy(() => Stories().then((m) => ({ default: m.Electric })));
 const Sport = lazy(() => Stories().then((m) => ({ default: m.Sport })));
-const Technology = lazy(() =>
-  Stories().then((m) => ({ default: m.Technology })),
-);
 const Discover = lazy(() => Stories().then((m) => ({ default: m.Discover })));
 const NotFound = lazy(() => Stories().then((m) => ({ default: m.NotFound })));
 const Credits = lazy(() =>
@@ -84,21 +84,31 @@ class PageBoundary extends React.Component<
 }
 function App() {
   const language = useSyncExternalStore(subscribeLocale, locale);
-  const [locationKey, setRoute] = useState(current);
+  const [{ locationKey, entered }, setRoute] = useState(() => ({
+    locationKey: current(),
+    entered: false,
+  }));
+  const [navigating, startTransition] = useTransition();
   const route = locationKey.split("?")[0].replace(/\/$/, "");
-  const initialEntry = useRef(locationKey);
   const positions = useRef(new Map<number, number>());
   useEffect(() => {
-    const go = () => setRoute(current());
+    const go = () => {
+      const next = current();
+      startTransition(() => setRoute({ locationKey: next, entered: true }));
+    };
     window.addEventListener("hashchange", go);
     return () => window.removeEventListener("hashchange", go);
-  }, []);
+  }, [startTransition]);
   useLayoutEffect(() => {
     document.documentElement.lang = language;
     const name =
       cars.find((c) => "models/" + c.id === route)?.name ||
       sections.find((s) => s.route === route)?.name ||
-      (route === "about" ? "About this project" : route === "credits" ? "Photography credits" : undefined);
+      (route === "about"
+        ? "About this project"
+        : route === "credits"
+          ? "Photography credits"
+          : undefined);
     const title = tr("Audi — Form and Motion V3");
     document.title = name ? tr(name) + " | " + title : title;
     const descriptions: Record<string, string> = {
@@ -116,7 +126,10 @@ function App() {
     const routeDescription = Object.hasOwn(descriptions, route)
       ? descriptions[route]
       : "Independent Audi model, engineering and design studies.";
-    const description = tr(cars.find(car => route === "models/" + car.id)?.line ?? routeDescription);
+    const description = tr(
+      cars.find((car) => route === "models/" + car.id)?.line ??
+        routeDescription,
+    );
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", description);
@@ -166,14 +179,8 @@ function App() {
         {tr("Skip to content")}
       </a>
       <Header route={route} />
-      <main
-        className={
-          locationKey !== initialEntry.current ? "page-enter" : undefined
-        }
-        id="main-content"
-        tabIndex={-1}
-        key={locationKey}
-      >
+      {navigating && <div className="route-progress" aria-hidden="true" />}
+      <main id="main-content" tabIndex={-1} aria-busy={navigating || undefined}>
         <Suspense
           fallback={
             <div className="loader" role="status">
@@ -181,9 +188,11 @@ function App() {
             </div>
           }
         >
-          <PageBoundary>
-            <Page route={route} />
-          </PageBoundary>
+          <div className={entered ? "page-enter" : undefined} key={locationKey}>
+            <PageBoundary>
+              <Page route={route} />
+            </PageBoundary>
+          </div>
         </Suspense>
       </main>
       <Footer />

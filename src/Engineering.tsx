@@ -2,7 +2,8 @@ import { tr } from "./i18n";
 import { useCompact } from "./useCompact";
 import { useState } from "react";
 import { subjects } from "./data";
-import { Eyebrow, Icon, Photo, useSwipe } from "./ui";
+import { Disclosure, Eyebrow, Icon, Photo, useSwipe } from "./ui";
+import { PhotoSwap } from "./PhotoSwap";
 export function Engineering({ page = false }: { page?: boolean }) {
   const phone = useCompact();
   const [selected, setSelected] = useState(0),
@@ -29,20 +30,31 @@ export function Engineering({ page = false }: { page?: boolean }) {
       </div>
       <div className="engineering-grid">
         <figure {...swipe}>
-          <Photo
-            key={subject.image}
-            file={subject.image}
-            alt={tr(subject.alt)}
+          <PhotoSwap
+            className="engineering-photo"
+            photo={selected}
+            render={(index) => (
+              <Photo
+                file={subjects[index].image}
+                alt={tr(subjects[index].alt)}
+              />
+            )}
           />
           <figcaption>
-            <span>{tr(subject.alt)}</span>
-            <span>{String(selected + 1).padStart(2, "0")} / 06</span>
+            <span key={subject.alt} data-motion>
+              {tr(subject.alt)}
+            </span>
+            <span key={selected} data-motion>
+              {String(selected + 1).padStart(2, "0")} / 06
+            </span>
           </figcaption>
         </figure>
         {phone ? (
           <div className="engineering-caption">
             <div className="chapter-head">
-              <h3>{tr(subject.title)}</h3>
+              <h3 key={subject.title} data-motion>
+                {tr(subject.title)}
+              </h3>
               <div className="step-controls">
                 {[-1, 1].map((d) => (
                   <button
@@ -54,12 +66,14 @@ export function Engineering({ page = false }: { page?: boolean }) {
                       )
                     }
                   >
-                    <Icon name={d > 0 ? "next" : "prev"} />
+                    <Icon name={d > 0 ? "forward" : "back"} />
                   </button>
                 ))}
               </div>
             </div>
-            <p>{tr(subject.body)}</p>
+            <p key={subject.body} data-motion>
+              {tr(subject.body)}
+            </p>
           </div>
         ) : (
           <div className="engineering-list">
@@ -70,9 +84,11 @@ export function Engineering({ page = false }: { page?: boolean }) {
                   onClick={() => setSelected(i)}
                 >
                   {tr(s.title)}
-                  <Icon name={selected === i ? "minus" : "plus"} size={17} />
+                  <Icon name="plus" size={17} />
                 </button>
-                {selected === i && <p>{tr(s.body)}</p>}
+                <Disclosure open={selected === i}>
+                  <p>{tr(s.body)}</p>
+                </Disclosure>
               </div>
             ))}
           </div>

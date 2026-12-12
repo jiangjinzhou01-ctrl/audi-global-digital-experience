@@ -1,6 +1,7 @@
 import { tr } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import { asset } from "./data";
+import { reduceMotion } from "./motion";
 
 type Frame = { file: string; alt: string };
 type Layers = { current: Frame | null; previous: Frame | null };
@@ -53,7 +54,7 @@ export function MaterialPhoto({ file, alt, eager = false }: Frame & { eager?: bo
       setFailed("");
       setLayers((old) => ({
         current: { file, alt },
-        previous: old.current?.file === file ? old.previous : old.current,
+        previous: reduceMotion() ? null : old.current?.file === file ? old.previous : old.current,
       }));
     };
     image.src = photo(file);

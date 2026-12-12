@@ -1,16 +1,24 @@
 import { useCompact } from "./useCompact";
 import { tr, locale, setLocale, toChinese } from "./i18n";
 import { useEffect, useState } from "react";
-import { cars, carImage, sections, link, disclaimer } from "./data";
-import { Rings, Icon, useDialog } from "./ui";
+import { cars, carImage, carPhoto, sections, link, disclaimer } from "./data";
+import { Rings, Icon, Photo, useDialog } from "./ui";
+import { PhotoSwap } from "./PhotoSwap";
+import { reduceMotion } from "./motion";
 type Panel = "models" | "menu" | "search" | "region";
 function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
-  const ref = useDialog(onClose),
+  const { ref, dismiss } = useDialog(onClose),
     [query, setQuery] = useState(""),
     [hover, setHover] = useState(0);
-  const entries = [
+  const entries: {
+    name: string;
+    route: string;
+    tag: string;
+    photo?: string;
+  }[] = [
     ...cars.map((c) => ({
       name: c.name,
+      photo: c.id === "concept-c" ? "concept-c-cut.webp" : carPhoto(c),
       route: "models/" + c.id,
       tag: c.family === "Concept" ? "Design study" : c.power + " / " + c.shape,
     })),
@@ -35,17 +43,17 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
       className={"nav-dialog " + type}
       ref={ref}
       onClick={(e) => {
-        if (e.target === ref.current) onClose();
+        if (e.target === ref.current) dismiss();
       }}
     >
       <div className="dialog-body">
         <div className="dialog-head">
-          <a href="#/" aria-label={tr("Audi home")} onClick={onClose}>
+          <a href="#/" aria-label={tr("Audi home")} onClick={dismiss}>
             <Rings />
           </a>
           <button
             className="icon-button"
-            onClick={onClose}
+            onClick={dismiss}
             aria-label={tr("Close panel")}
           >
             <Icon name="close" />
@@ -55,7 +63,7 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
           <div className="mega">
             <div>
               <h2>{tr("Models")}</h2>
-              <a className="text-link" href={link("models")} onClick={onClose}>
+              <a className="text-link" href={link("models")} onClick={dismiss}>
                 {tr("View all models")}
               </a>
               <div className="mega-list">
@@ -65,7 +73,7 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
                     key={c.id}
                     onFocus={() => setHover(i)}
                     onMouseEnter={() => setHover(i)}
-                    onClick={onClose}
+                    onClick={dismiss}
                   >
                     {tr(c.name)}
                     {c.family === "Concept" && (
@@ -76,8 +84,16 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
               </div>
             </div>
             <div className="mega-visual">
-              <img src={carImage(cars[hover])} alt={tr(cars[hover].name)} />
-              <span>{tr(cars[hover].caption)}</span>
+              <PhotoSwap
+                className="mega-photo"
+                photo={hover}
+                render={(index) => (
+                  <img src={carImage(cars[index])} alt={tr(cars[index].name)} />
+                )}
+              />
+              <span key={hover} data-motion>
+                {tr(cars[hover].caption)}
+              </span>
             </div>
           </div>
         )}
@@ -85,19 +101,20 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
           <div className="menu-grid">
             <nav aria-label={tr("Full navigation")}>
               {sections.map((s) => (
-                <a key={s.route} href={link(s.route)} onClick={onClose}>
+                <a key={s.route} href={link(s.route)} onClick={dismiss}>
                   {tr(s.name)}
+                  <Icon name="forward" size={22} />
                 </a>
               ))}
             </nav>
             <div className="menu-secondary">
               <p>{tr("Model collection")}</p>
               {cars.map((c) => (
-                <a key={c.id} href={link("models/" + c.id)} onClick={onClose}>
+                <a key={c.id} href={link("models/" + c.id)} onClick={dismiss}>
                   {tr(c.name)}
                 </a>
               ))}
-              <a className="mini-link" href={link("about")} onClick={onClose}>
+              <a className="mini-link" href={link("about")} onClick={dismiss}>
                 {tr("About this design study")}
               </a>
             </div>
@@ -129,14 +146,28 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
             </p>
             <div className="search-results">
               {(query ? hits : hits.slice(0, 6)).map((e) => (
-                <a href={link(e.route)} key={e.route} onClick={onClose}>
-                  {tr(e.name)}
-                  <small>{tr(e.tag)}</small>
+                <a
+                  href={link(e.route)}
+                  key={e.route}
+                  onClick={dismiss}
+                  data-motion
+                >
+                  <span>
+                    {tr(e.name)}
+                    <small>{tr(e.tag)}</small>
+                  </span>
+                  {e.photo ? (
+                    <Photo file={e.photo} alt="" sizes="96px" />
+                  ) : (
+                    <Icon name="forward" size={20} />
+                  )}
                 </a>
               ))}
             </div>
             {!hits.length && (
-              <p>{tr("Try a model name, “electric” or “design”.")}</p>
+              <p data-motion>
+                {tr("Try a model name, “electric” or “design”.")}
+              </p>
             )}
           </div>
         )}
@@ -292,10 +323,7 @@ export function Footer() {
           onClick={() =>
             window.scrollTo({
               top: 0,
-              behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
-                .matches
-                ? "instant"
-                : "smooth",
+              behavior: reduceMotion() ? "instant" : "smooth",
             })
           }
         >
@@ -335,7 +363,7 @@ export function Footer() {
                 {tr(group[0])}
                 <Icon name="down" size={16} />
               </summary>
-              {items}
+              <div className="footer-detail-links">{items}</div>
             </details>
           ) : (
             <div key={group[0]}>

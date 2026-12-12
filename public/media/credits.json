@@ -710,5 +710,25 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "changes": "Resized and WebP encoded.",
     "responsive": "WebP"
+  },
+  {
+    "file": "compact/detail-wheel-640.avif",
+    "title": "2023 Denver Auto Show Audi Wheel 2.jpg",
+    "author": "Corqe",
+    "source": "https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Audi_Wheel_2.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized and AVIF encoded.",
+    "responsive": "AVIF"
+  },
+  {
+    "file": "compact/detail-wheel-1000.avif",
+    "title": "2023 Denver Auto Show Audi Wheel 2.jpg",
+    "author": "Corqe",
+    "source": "https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Audi_Wheel_2.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized and AVIF encoded.",
+    "responsive": "AVIF"
   }
 ]

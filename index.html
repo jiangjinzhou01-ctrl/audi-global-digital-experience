@@ -39,15 +39,16 @@
       if (matchMedia("(max-width: 700px), (max-height: 500px) and (max-width: 950px)").matches) {
         const route = location.hash.replace(/^#\/?/, "").split("?")[0].replace(/\/$/, "");
         const cover = route === "";
-        const name = route === "models" ? "a5-cut" : route === "technology" ? "detail-wheel" : "";
-        if (cover || name) {
+        if (cover || route === "models" || route === "technology") {
           const preload = document.createElement("link");
           preload.rel = "preload";
           preload.as = "image";
-          preload.type = cover ? "image/avif" : "image/webp";
+          preload.type = route === "models" ? "image/webp" : "image/avif";
           preload.imageSrcset = cover
             ? "./media/compact/poster-rs-540.avif 540w, ./media/compact/poster-rs-900.avif 900w"
-            : "./media/compact/" + name + "-640.webp 640w, ./media/compact/" + name + "-1100.webp 1100w";
+            : route === "technology"
+              ? "./media/compact/detail-wheel-640.avif 640w, ./media/compact/detail-wheel-1000.avif 1000w"
+              : "./media/compact/a5-cut-640.webp 640w, ./media/compact/a5-cut-1100.webp 1100w";
           preload.imageSizes = cover ? "(max-height: 500px) and (orientation: landscape) 54vw, 100vw" : "100vw";
           preload.fetchPriority = "high";
           document.head.append(preload);

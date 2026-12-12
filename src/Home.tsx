@@ -3,9 +3,19 @@ import { useCompact } from "./useCompact";
 import { useEffect, useState, useRef, lazy, Suspense } from "react";
 import { posterSources } from "./photography";
 import { asset, link } from "./data";
-import { Eyebrow, Icon, Btn, Stats, useSwipe, Photo } from "./ui";
+import {
+  Eyebrow,
+  Icon,
+  Btn,
+  Stats,
+  useSwipe,
+  Photo,
+  SelectionLine,
+} from "./ui";
 import { Range } from "./Range";
 import { Engineering } from "./Engineering";
+import { PhotoSwap } from "./PhotoSwap";
+import { reduceMotion } from "./motion";
 const Configuration = lazy(() => import("./Configuration"));
 const stories = [
   {
@@ -48,20 +58,25 @@ const stories = [
     secondName: "Discover Audi design",
   },
 ];
-function Hero({ i, setI }: { i: number; setI: (index: number) => void }) {
+function Hero({
+  i,
+  setI,
+  shown,
+  setShown,
+}: {
+  i: number;
+  setI: (index: number) => void;
+  shown: number;
+  setShown: (index: number) => void;
+}) {
   const phone = useCompact();
   const [paused, setPaused] = useState(false),
     hero = useRef<HTMLElement>(null),
-    s = stories[i];
+    s = stories[shown];
   const step = (n: number) => setI((i + n + stories.length) % stories.length),
     swipe = useSwipe(step);
   useEffect(() => {
-    if (
-      phone ||
-      paused ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
+    if (phone || paused) return;
     let frame = 0;
     const draw = () => {
       frame = 0;
@@ -72,7 +87,7 @@ function Hero({ i, setI }: { i: number; setI: (index: number) => void }) {
         );
     };
     const scroll = () => {
-      if (!frame) frame = requestAnimationFrame(draw);
+      if (!frame && !reduceMotion()) frame = requestAnimationFrame(draw);
     };
     window.addEventListener("scroll", scroll, { passive: true });
     return () => {
@@ -83,28 +98,65 @@ function Hero({ i, setI }: { i: number; setI: (index: number) => void }) {
   if (phone)
     return (
       <section
-        className={"poster poster-" + i}
+        className={"poster poster-" + shown}
         aria-label={tr("Featured stories")}
         aria-roledescription={tr("carousel")}
         {...swipe}
       >
-        <picture className="poster-art" key={s.to}>
-          <source
-            type="image/avif"
-            srcSet={posterSources(s.poster)}
-            sizes="(max-height: 500px) and (orientation: landscape) 54vw, 100vw"
-          />
-          <img
-            src={asset(s.poster)}
-            width={900}
-            height={1450}
-            alt=""
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="poster-heading">
+        <PhotoSwap
+          className="poster-art"
+          photo={i}
+          initial={shown}
+          onShown={setShown}
+          onFailure={setI}
+          render={(index) => (
+            <picture>
+              <source
+                type="image/avif"
+                srcSet={posterSources(stories[index].poster)}
+                sizes="(max-height: 500px) and (orientation: landscape) 54vw, 100vw"
+              />
+              <img
+                src={asset(stories[index].poster)}
+                width={900}
+                height={1450}
+                alt=""
+                fetchPriority="high"
+              />
+            </picture>
+          )}
+        />
+        <div className="poster-heading" aria-live="polite" aria-atomic="true">
           <div className="poster-topline">
-            <Eyebrow sport={i === 0}>{tr(s.tag)}</Eyebrow>
+            <Eyebrow key={s.tag} sport={shown === 0}>
+              {tr(s.tag)}
+            </Eyebrow>
+          </div>
+          <h1 key={s.to} data-motion>
+            {locale() === "zh-CN" && shown === 0 ? (
+              <>
+                进取，
+                <br />
+                至纯之形。
+              </>
+            ) : (
+              tr(s.title.join(" "))
+            )}
+          </h1>
+          <p key={s.copy} data-motion>
+            {tr(s.copy)}
+          </p>
+        </div>
+        <div className="poster-foot">
+          <div className="poster-navigation">
+            <span
+              className="story-number"
+              aria-hidden="true"
+              key={i}
+              data-motion
+            >
+              {String(i + 1).padStart(2, "0")}
+            </span>
             <div
               className="poster-pager"
               role="group"
@@ -120,27 +172,31 @@ function Hero({ i, setI }: { i: number; setI: (index: number) => void }) {
                   <i />
                 </button>
               ))}
+              <SelectionLine selection={i} />
+            </div>
+            <span className="story-count" aria-hidden="true">
+              03
+            </span>
+            <div className="step-controls">
+              <button
+                onClick={() => step(-1)}
+                aria-label={tr("Previous story")}
+              >
+                <Icon name="back" size={22} />
+              </button>
+              <button onClick={() => step(1)} aria-label={tr("Next story")}>
+                <Icon name="forward" size={22} />
+              </button>
             </div>
           </div>
-          <h1>
-            {locale() === "zh-CN" && i === 0 ? (
-              <>
-                进取，
-                <br />
-                至纯之形。
-              </>
-            ) : (
-              tr(s.title.join(" "))
-            )}
-          </h1>
-          <p>{tr(s.copy)}</p>
-        </div>
-        <div className="poster-foot">
           <div className="poster-actions">
             <Btn to={s.to}>
-              {tr(s.action)} <Icon name="next" size={15} />
+              {tr(shown === 2 ? "Concept C" : "Explore model")}
+              <Icon name="next" size={15} />
             </Btn>
-            <a href={link(s.second)}>{tr(s.secondName)}</a>
+            <a href={link(s.second)}>
+              {tr(shown === 2 ? "Audi design" : "Audi electric")}
+            </a>
           </div>
         </div>
       </section>
@@ -148,21 +204,35 @@ function Hero({ i, setI }: { i: number; setI: (index: number) => void }) {
   return (
     <section
       ref={hero}
-      className={"hero slide-" + i + (paused ? " paused" : "")}
+      className={"hero slide-" + shown + (paused ? " paused" : "")}
       aria-roledescription={tr("carousel")}
       aria-label={tr("Featured stories")}
       data-tone="dark"
       {...swipe}
     >
-      <div className="hero-media">
-        <picture key={s.image}>
-          <source media="(max-width: 800px)" srcSet={asset(s.mobile)} />
-          <img src={asset(s.image)} alt={tr(s.alt)} fetchPriority="high" />
-        </picture>
-      </div>
+      <PhotoSwap
+        className="hero-media"
+        photo={i}
+        initial={shown}
+        onShown={setShown}
+        onFailure={setI}
+        render={(index) => {
+          const story = stories[index];
+          return (
+            <picture>
+              <source media="(max-width: 800px)" srcSet={asset(story.mobile)} />
+              <img
+                src={asset(story.image)}
+                alt={tr(story.alt)}
+                fetchPriority="high"
+              />
+            </picture>
+          );
+        }}
+      />
       <div className="hero-shade" />
       <div className="hero-content" key={s.title[0]}>
-        <Eyebrow sport={i === 0}>{tr(s.tag)}</Eyebrow>
+        <Eyebrow sport={shown === 0}>{tr(s.tag)}</Eyebrow>
         <h1>
           {tr(s.title[0])}
           <br /> {tr(s.title[1])}
@@ -189,6 +259,7 @@ function Hero({ i, setI }: { i: number; setI: (index: number) => void }) {
                 <i />
               </button>
             ))}
+            <SelectionLine selection={i} />
           </div>
           <span className="pager-total">03</span>
           <button
@@ -206,9 +277,7 @@ function Hero({ i, setI }: { i: number; setI: (index: number) => void }) {
           className="scroll-cue"
           onClick={() =>
             document.getElementById("range")?.scrollIntoView({
-              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-                ? "instant"
-                : "smooth",
+              behavior: reduceMotion() ? "instant" : "smooth",
             })
           }
         >
@@ -268,10 +337,11 @@ export function FutureFeature() {
 }
 export default function Home() {
   const [story, setStory] = useState(0);
+  const [shown, setShown] = useState(0);
   return (
     <>
-      <Hero i={story} setI={setStory} />
-      <Stats story={story} />
+      <Hero i={story} setI={setStory} shown={shown} setShown={setShown} />
+      <Stats story={shown} />
       <Range />
       <Engineering />
       <Suspense fallback={<div className="loader" />}>

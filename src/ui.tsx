@@ -1,9 +1,9 @@
 import { tr } from "./i18n";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { useCompact } from "./useCompact";
 import { photoProps } from "./photography";
 import { link } from "./data";
+import { reduceMotion } from "./motion";
 export function Rings() {
   return (
     <svg
@@ -33,6 +33,8 @@ const shapes: Record<string, ReactNode> = {
     </>
   ),
   close: <path d="m5 5 14 14M19 5 5 19" />,
+  forward: <path d="M2 12h19m-7-7 7 7-7 7" />,
+  back: <path d="M22 12H3m7 7-7-7 7-7" />,
   next: <path d="m9 5 7 7-7 7" />,
   prev: <path d="m15 5-7 7 7 7" />,
   down: <path d="m5 9 7 7 7-7" />,
@@ -82,8 +84,13 @@ const shapes: Record<string, ReactNode> = {
       <circle cx="17" cy="17" r="3" />
     </>
   ),
-  plus: <path d="M12 3v18M3 12h18" />,
-  minus: <path d="M3 12h18" />,
+  plus: (
+    <>
+      <path d="M3 12h18" />
+      <path className="plus-stem" d="M12 3v18" />
+    </>
+  ),
+  expand: <path d="M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6" />,
   external: <path d="M5 19 19 5M6 5h13v13" />,
 };
 export function Icon({ name, size = 20 }: { name: string; size?: number }) {
@@ -161,31 +168,113 @@ export function Photo({
     />
   );
 }
+// Use layout offsets so the indicator stays attached during native horizontal scroll.
+export function SelectionLine({ selection }: { selection: string | number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const line = ref.current;
+    const group = line?.parentElement;
+    const item = group?.querySelector<HTMLElement>(
+      'button[aria-pressed="true"]',
+    );
+    if (!line || !group || !item) return;
+    const place = () => {
+      line.style.transform = `translateX(${item.offsetLeft}px) scaleX(${item.offsetWidth})`;
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(group);
+    group
+      .querySelectorAll("button")
+      .forEach((button) => observer.observe(button));
+    return () => observer.disconnect();
+  }, [selection]);
+  return <span ref={ref} className="selection-line" aria-hidden="true" />;
+}
+
 export function useSwipe(step: (n: number) => void) {
-  const start = useRef<{ x: number; y: number } | null>(null);
+  const start = useRef<{ x: number; y: number; horizontal: boolean } | null>(
+    null,
+  );
+  const reset = (e: React.TouchEvent<HTMLElement>) => {
+    start.current = null;
+    e.currentTarget.removeAttribute("data-dragging");
+    e.currentTarget.style.removeProperty("--drag-x");
+  };
   return {
-    onTouchCancel: () => {
-      start.current = null;
+    onTouchCancel: reset,
+    onTouchStart: (e: React.TouchEvent<HTMLElement>) => {
+      reset(e);
+      if (
+        e.touches.length !== 1 ||
+        (e.target as Element).closest("a,button,input,select")
+      )
+        return;
+      const { clientX: x, clientY: y } = e.touches[0];
+      start.current = { x, y, horizontal: false };
     },
-    onTouchStart: (e: React.TouchEvent) => {
-      start.current =
-        e.touches.length === 1
-          ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
-          : null;
+    onTouchMove: (e: React.TouchEvent<HTMLElement>) => {
+      const origin = start.current;
+      if (!origin) return;
+      if (e.touches.length !== 1) return reset(e);
+      const x = e.touches[0].clientX - origin.x;
+      const y = e.touches[0].clientY - origin.y;
+      if (!origin.horizontal) {
+        if (Math.max(Math.abs(x), Math.abs(y)) < 8) return;
+        if (Math.abs(x) < Math.abs(y) * 1.35) return reset(e);
+        if (reduceMotion()) return;
+        origin.horizontal = true;
+        e.currentTarget.setAttribute("data-dragging", "");
+      }
+      e.currentTarget.style.setProperty(
+        "--drag-x",
+        14 * Math.tanh(x / 96) + "px",
+      );
     },
-    onTouchEnd: (e: React.TouchEvent) => {
+    onTouchEnd: (e: React.TouchEvent<HTMLElement>) => {
       if (!start.current) return;
       const dx = e.changedTouches[0].clientX - start.current.x,
         dy = e.changedTouches[0].clientY - start.current.y;
+      reset(e);
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.35)
         step(dx < 0 ? 1 : -1);
-      start.current = null;
     },
   };
 }
 export function useDialog(close: () => void) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  const onClose = useRef(close);
+  useLayoutEffect(() => {
+    onClose.current = close;
+  }, [close]);
+  const dismiss = () => {
+    const dialog = ref.current;
+    if (!dialog?.open || dialog.hasAttribute("data-closing")) return;
+    if (reduceMotion()) {
+      onClose.current();
+      return;
+    }
+    const state = getComputedStyle(dialog);
+    dialog.style.setProperty("--dialog-opacity", state.opacity);
+    dialog.style.setProperty("--dialog-transform", state.transform);
+    dialog.style.setProperty(
+      "--backdrop-opacity",
+      getComputedStyle(dialog, "::backdrop").opacity,
+    );
+    dialog.setAttribute("data-closing", "");
+    const animation = dialog
+      .getAnimations()
+      .find(
+        (entry) =>
+          entry instanceof CSSAnimation && entry.animationName === "dialog-out",
+      );
+    const finish = () => {
+      if (ref.current === dialog && dialog.open) onClose.current();
+    };
+    if (animation) void animation.finished.then(finish, finish);
+    else finish();
+  };
+  useLayoutEffect(() => {
     const d = ref.current,
       prev = document.activeElement as HTMLElement;
     if (!d) return;
@@ -194,17 +283,34 @@ export function useDialog(close: () => void) {
     document.body.style.overflow = "hidden";
     const cancel = (e: Event) => {
       e.preventDefault();
-      close();
+      dismiss();
     };
     d.addEventListener("cancel", cancel);
     return () => {
       d.removeEventListener("cancel", cancel);
+      const restore =
+        d.contains(document.activeElement) ||
+        document.activeElement === document.body;
       d.close();
       document.body.style.overflow = old;
-      prev?.focus({ preventScroll: true });
+      if (restore) prev?.focus({ preventScroll: true });
     };
   }, []);
-  return ref;
+  return { ref, dismiss };
+}
+
+export function Disclosure({
+  open,
+  children,
+}: {
+  open: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div className="motion-disclosure" data-expanded={open} inert={!open}>
+      <div>{children}</div>
+    </div>
+  );
 }
 const featureFacts = [
   [
@@ -227,22 +333,22 @@ const featureFacts = [
   ],
 ];
 export function Stats({ story = 0 }: { story?: number }) {
-  const compact = useCompact();
   const model = [
     "RS e-tron GT performance",
     "Audi Q6 e-tron",
     "Audi Concept C",
   ][story];
   return (
-    <section
-      data-tone="dark"
-      aria-label={tr(model)}
-      className="stats"
-      tabIndex={compact ? 0 : undefined}
-    >
-      <div className="spec-model">{tr(model)}</div>
+    <section data-tone="dark" aria-label={tr(model)} className="stats">
+      <div
+        className="spec-model"
+        key={model}
+        data-motion={story !== 0 || undefined}
+      >
+        {tr(model)}
+      </div>
       {featureFacts[story].map(([icon, val, unit, label]) => (
-        <div className="stat" key={label}>
+        <div className="stat" key={model + label} data-motion>
           <Icon name={icon} size={26} />
           <div>
             <span className="stat-value">
