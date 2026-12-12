@@ -783,14 +783,14 @@
   .model-layout h1,
   .model-layout .lead,
   .model-layout .button,
-  .model-layout > img {
+  .model-layout img {
     grid-column: 1/-1;
   }
   .model-layout h1 {
     margin: 0;
     grid-row: 2;
   }
-  .model-layout > img {
+  .model-layout img {
     grid-row: 3;
     max-height: 310px;
   }

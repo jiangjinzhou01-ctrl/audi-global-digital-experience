@@ -1,7 +1,7 @@
 import { Collect } from "./collection";
 import { DataTable } from "./Compare";
 import { tr } from "./i18n";
-import { cars, carPhoto, link, technicalSource } from "./data";
+import { asset, cars, carPhoto, link, technicalSource } from "./data";
 import { Eyebrow, Icon, Btn, Photo, Stats } from "./ui";
 import { Gallery } from "./Gallery";
 
@@ -22,11 +22,15 @@ const cFrames = [
 const albums: Record<string, { file: string; caption: string }[]> = {
   a5: [
     { file: "a5-night.webp", caption: "Audi A5 · night study" },
+    { file: "a5-cabin.webp", caption: "Audi A5 Avant B10 · cockpit" },
     { file: "a5-rear.webp", caption: "Audi A5 · rear view" },
+    { file: "a5.webp", caption: "Audi A5 · S line" },
   ],
   a6: [
     { file: "a6.webp", caption: "Audi A6 · front view" },
     { file: "a6-rear.webp", caption: "Audi A6 · rear view" },
+    { file: "a6-cabin.webp", caption: "Audi A6 · cockpit" },
+    { file: "a6-seat.webp", caption: "Audi A6 · driver’s seat" },
     { file: "a6l-cabin.webp", caption: "Audi A6L · China · cockpit" },
     { file: "a6-light.webp", caption: "Audi A6 · rear lighting" },
   ],
@@ -113,7 +117,16 @@ export function ModelDetail({ id }: { id: string }) {
               )}
             </Btn>
           </div>
-          <Photo file={carPhoto(car)} alt={tr(car.caption)} priority />
+          <picture className="lead-photo">
+            <source
+              media="(max-width: 700px)"
+              type="image/avif"
+              srcSet={asset(
+                "compact/" + carPhoto(car).replace(".webp", "-960.avif"),
+              )}
+            />
+            <Photo file={carPhoto(car)} alt={tr(car.caption)} priority />
+          </picture>
         </div>
         <Collect car={car} />
       </section>

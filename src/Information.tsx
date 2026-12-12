@@ -85,38 +85,44 @@ export function Credits() {
           </details>
         ))}
       </div>
-      <h2>
-        {locale() === "zh-CN"
-          ? "光照工作台 · 环境贴图"
-          : "Lighting environments"}
-      </h2>
-      <p>
-        <a className="underlink" href="https://polyhaven.com/license">
-          Poly Haven · CC0
-        </a>
-      </p>
-      <div className="credit-list">
-        {[
-          ["studio_small_08", "Studio Small 08", "Sergej Majboroda"],
-          ["potsdamer_platz", "Potsdamer Platz", "Greg Zaal"],
-          ["shanghai_bund", "Shanghai Bund", "Greg Zaal"],
-        ].map(([id, title, by]) => (
-          <details key={id}>
-            <summary>
-              {title}
-              <small>{by}</small>
-            </summary>
-            <div className="credit-detail">
-              <p>
-                <a href={"https://polyhaven.com/a/" + id}>
-                  Poly Haven · {title}
-                </a>{" "}
-                · <a href={asset("light/" + id + ".hdr")}>1K HDR</a>
-              </p>
-            </div>
-          </details>
-        ))}
-      </div>
+      {records.length === 0 && !error ? (
+        <p role="status">{tr("Loading the collection…")}</p>
+      ) : (
+        <>
+          <h2>
+            {locale() === "zh-CN"
+              ? "光照工作台 · 环境贴图"
+              : "Lighting environments"}
+          </h2>
+          <p>
+            <a className="underlink" href="https://polyhaven.com/license">
+              Poly Haven · CC0
+            </a>
+          </p>
+          <div className="credit-list">
+            {[
+              ["studio_small_08", "Studio Small 08", "Sergej Majboroda"],
+              ["potsdamer_platz", "Potsdamer Platz", "Greg Zaal"],
+              ["shanghai_bund", "Shanghai Bund", "Greg Zaal"],
+            ].map(([id, title, by]) => (
+              <details key={id}>
+                <summary>
+                  {title}
+                  <small>{by}</small>
+                </summary>
+                <div className="credit-detail">
+                  <p>
+                    <a href={"https://polyhaven.com/a/" + id}>
+                      Poly Haven · {title}
+                    </a>{" "}
+                    · <a href={asset("light/" + id + ".hdr")}>1K HDR</a>
+                  </p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }

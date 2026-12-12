@@ -246,7 +246,11 @@ export default function Compare() {
         <div className="compare-cars">
           {models.map((car) => (
             <a data-motion key={car.id} href={link("models/" + car.id)}>
-              <Photo file={carPhoto(car)} alt={tr(car.name)} />
+              <Photo
+                file={carPhoto(car)}
+                sizes={Math.floor(88 / models.length) + "vw"}
+                alt={tr(car.name)}
+              />
               {car.name.slice(5)}
             </a>
           ))}

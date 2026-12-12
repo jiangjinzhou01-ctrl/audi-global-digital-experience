@@ -487,7 +487,7 @@ body:has(.hero) .header[data-cover] {
 .portrait-RS .model-layout h1 small {
   color: #ff4964;
 }
-.portrait-RS .model-layout > img {
+.portrait-RS .model-layout img {
   background: radial-gradient(ellipse closest-side, #a2a49e66, transparent);
   filter: drop-shadow(0 20px 16px #0008);
 }
@@ -516,7 +516,7 @@ body:has(.hero) .header[data-cover] {
   .portrait-Concept .model-layout {
     grid-template-columns: 3fr 6fr;
   }
-  .portrait-Concept .model-layout > img {
+  .portrait-Concept .model-layout img {
     max-height: 66svh;
     object-fit: cover;
   }
@@ -524,8 +524,8 @@ body:has(.hero) .header[data-cover] {
   .portrait-q5 .model-layout {
     grid-template-columns: 7fr 5fr;
   }
-  .portrait-a6 .model-layout > img,
-  .portrait-q5 .model-layout > img {
+  .portrait-a6 .model-layout img,
+  .portrait-q5 .model-layout img {
     grid-area: 1/1;
   }
   .portrait-Q .gallery-grid {
@@ -589,7 +589,7 @@ body:has(.hero) .header[data-cover] {
 }
 @media (prefers-reduced-motion: no-preference) {
   html[data-transfer="collection"] .showroom-photo [data-frame="current"] img,
-  html[data-transfer] .model-layout > img,
+  html[data-transfer] .model-layout img,
   html[data-transfer="cover"]
     :is(.hero-media, .poster-art)
     [data-frame="current"]
@@ -604,5 +604,20 @@ body:has(.hero) .header[data-cover] {
   ::view-transition-new(automobile) {
     height: 100%;
     object-fit: contain;
+  }
+}
+
+.lead-photo {
+  display: contents;
+}
+
+.studio-preview:empty,
+.studio-preview > .loader {
+  min-height: clamp(580px, 60vw, 960px);
+}
+@media (max-width: 700px) {
+  .studio-preview:empty,
+  .studio-preview > .loader {
+    min-height: calc(62vw + 685px);
   }
 }

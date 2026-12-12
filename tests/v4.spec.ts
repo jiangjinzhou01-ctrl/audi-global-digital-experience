@@ -143,3 +143,30 @@ test("shared model transition resolves after navigation with motion enabled", as
   await page.goBack();
   await expect(page.locator(".showroom h3")).toHaveText("Audi A5");
 });
+
+test("slow photography credits cannot move a lighting row under the pointer", async ({
+  page,
+}) => {
+  let resume = () => {};
+  const ready = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route("**/media/credits.json", async (route) => {
+    await ready;
+    await route.continue();
+  });
+  await page.goto("?lang=en#/credits");
+  try {
+    await expect(page.locator(".info-page [role=status]")).toBeVisible();
+    await expect(page.locator(".credit-list summary")).toHaveCount(0);
+  } finally {
+    resume();
+  }
+  await page.locator(".credit-list summary").first().click();
+  await expect(
+    page.getByRole("link", { name: "Original photograph", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Studio Small 08", { exact: false }).first(),
+  ).toBeVisible();
+});

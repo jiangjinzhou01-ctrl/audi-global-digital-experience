@@ -1,5 +1,5 @@
 import { createServer } from "vite";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
 const server = await createServer({
@@ -12,9 +12,58 @@ try {
   const { production, pathFor } = await server.ssrLoadModule("/src/routes.ts");
   const { figures } = await server.ssrLoadModule("/src/specs.ts");
   const { toChinese } = await server.ssrLoadModule("/src/i18n.ts");
-  const { cars, subjects, disclaimer } =
+  const { cars, subjects, disclaimer, carPhoto } =
     await server.ssrLoadModule("/src/data.ts");
-  const template = await readFile("dist/index.html", "utf8");
+  // Start only the module graph for the requested route, including old hash links.
+  const assets = await readdir("dist/assets");
+  const chunks = Object.fromEntries(
+    routes.map((route) => {
+      const names =
+        route === "technology"
+          ? ["Technology", "Gallery"]
+          : route === "configure"
+            ? ["Configuration"]
+            : route === "compare"
+              ? ["Compare"]
+              : route === "about" || route === "credits"
+                ? ["Information"]
+                : route && route !== "models"
+                  ? ["Stories", "Compare", "Gallery"]
+                  : [];
+      return [
+        route,
+        assets.filter((file) => names.includes(file.split("-")[0])),
+      ];
+    }),
+  );
+  const leads = Object.fromEntries(
+    cars.map((car) => [
+      "models/" + car.id,
+      carPhoto(car).replace(".webp", "-960.avif"),
+    ]),
+  );
+  const hints = `
+  const chunks=${JSON.stringify(chunks)}, leads=${JSON.stringify(leads)}
+  if(Object.hasOwn(chunks,route))for(const file of chunks[route]){
+    const link=document.createElement('link')
+    link.rel=file.endsWith('.css')?'stylesheet':'modulepreload'
+    link.href='./assets/'+file
+    document.head.append(link)
+  }
+  if(Object.hasOwn(leads,route)&&matchMedia('(max-width:700px)').matches){
+    const img=document.createElement('link')
+    img.rel='preload'
+    img.as='image'
+    img.type='image/avif'
+    img.fetchPriority='high'
+    img.href='./media/compact/'+leads[route]
+    document.head.append(img)
+  }`;
+  const template = (await readFile("dist/index.html", "utf8")).replace(
+    "/* initial-route */",
+    hints,
+  );
+  await writeFile("dist/index.html", template);
   const esc = (s) =>
     s
       .replaceAll("&", "&amp;")

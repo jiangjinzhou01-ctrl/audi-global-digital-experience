@@ -336,6 +336,32 @@ export function FutureFeature() {
     </section>
   );
 }
+function StudioPreview() {
+  const section = useRef<HTMLDivElement>(null);
+  const [show, open] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          open(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "100% 0px" },
+    );
+    observer.observe(section.current!);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={section} className="studio-preview">
+      {show && (
+        <Suspense fallback={<div className="loader" />}>
+          <Configuration page={false} />
+        </Suspense>
+      )}
+    </div>
+  );
+}
 export default function Home() {
   const [story, setStory] = useState(0);
   const [shown, setShown] = useState(0);
@@ -346,9 +372,7 @@ export default function Home() {
       <Sequence />
       <Range />
       <Engineering />
-      <Suspense fallback={<div className="loader" />}>
-        <Configuration page={false} />
-      </Suspense>
+      <StudioPreview />
       <SportFeature />
       <FutureFeature />
     </>
