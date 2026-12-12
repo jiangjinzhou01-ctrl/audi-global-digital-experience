@@ -1,6 +1,7 @@
+import { link } from "./routes";
 import { asset } from "./data";
-import { tr } from "./i18n";
-import { useEffect, useState } from "react";
+import { tr, locale } from "./i18n";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { MaterialPhoto } from "./MaterialPhoto";
 import { Disclosure, Eyebrow, Icon, SelectionLine, useSwipe } from "./ui";
 import {
@@ -18,7 +19,9 @@ import {
 import type { Build, Material, View } from "./materials";
 import { materialTitles, StudyLibrary } from "./StudyLibrary";
 
+const LightRoom = lazy(() => import("./studio/LightRoom"));
 export default function Configuration({ page = true }: { page?: boolean }) {
+  const [room, showRoom] = useState(false);
   const [build, setBuild] = useState<Build>(loadBuild),
     [view, setView] = useState<View>("front"),
     [tab, setTab] = useState<Material>("paint"),
@@ -66,7 +69,7 @@ export default function Configuration({ page = true }: { page?: boolean }) {
           <Head>{tr("Your RS e-tron GT.")}</Head>
         </div>
         {!page && (
-          <a href="#/configure" className="underlink">
+          <a href={link("configure")} className="underlink">
             {tr("Open the studio")}
           </a>
         )}
@@ -185,6 +188,14 @@ export default function Configuration({ page = true }: { page?: boolean }) {
               ))}
             </dl>
           </Disclosure>
+          {page && (
+            <button className="open-light" onClick={() => showRoom(true)}>
+              {locale() === "zh-CN"
+                ? "实时光照 · 材质样件"
+                : "Real-time material samples"}{" "}
+              <Icon name="expand" size={17} />
+            </button>
+          )}
           <button className="reset" onClick={reset}>
             <Icon name="reset" size={15} />
             {tr("Reset configuration")}
@@ -203,6 +214,17 @@ export default function Configuration({ page = true }: { page?: boolean }) {
           {tr("Save, compare & share")} <Icon name="next" size={14} />
         </button>
       </div>
+      {room && (
+        <Suspense
+          fallback={<div role="status">{tr("Loading the collection…")}</div>}
+        >
+          <LightRoom
+            build={build}
+            apply={setBuild}
+            close={() => showRoom(false)}
+          />
+        </Suspense>
+      )}
       {library && (
         <StudyLibrary
           build={build}

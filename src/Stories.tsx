@@ -1,3 +1,5 @@
+import { Collect } from "./collection";
+import { DataTable } from "./Compare";
 import { tr } from "./i18n";
 import { cars, carPhoto, link, technicalSource } from "./data";
 import { Eyebrow, Icon, Btn, Photo, Stats } from "./ui";
@@ -17,19 +19,59 @@ const cFrames = [
   { file: "concept-wheel.webp", caption: "Concept C · wheel detail" },
   { file: "concept-architecture.webp", caption: "Concept C · vertical frame" },
 ];
+const albums: Record<string, { file: string; caption: string }[]> = {
+  a5: [
+    { file: "a5-night.webp", caption: "Audi A5 · night study" },
+    { file: "a5-rear.webp", caption: "Audi A5 · rear view" },
+  ],
+  a6: [
+    { file: "a6.webp", caption: "Audi A6 · front view" },
+    { file: "a6-rear.webp", caption: "Audi A6 · rear view" },
+    { file: "a6l-cabin.webp", caption: "Audi A6L · China · cockpit" },
+    { file: "a6-light.webp", caption: "Audi A6 · rear lighting" },
+  ],
+  q5: [
+    { file: "q5-rear.webp", caption: "Audi Q5 · rear view" },
+    { file: "q5-cabin.webp", caption: "Audi Q5 · cockpit" },
+  ],
+  q6: [
+    { file: "q6.webp", caption: "Audi Q6 e-tron · exterior" },
+    { file: "cockpit.webp", caption: "Audi Q6 e-tron · cockpit" },
+  ],
+  "rs-gt": [
+    ...gtFrames,
+    { file: "detail-cockpit.webp", caption: "Audi e-tron GT · 2023" },
+    { file: "detail-switchgear.webp", caption: "RS e-tron GT · 2021" },
+  ],
+  "concept-c": [
+    ...cFrames,
+    { file: "concept-fin.webp", caption: "Concept C · rear deck" },
+    { file: "concept-roof.webp", caption: "Concept C · roofline" },
+  ],
+};
 export function ModelDetail({ id }: { id: string }) {
   const car = cars.find((c) => c.id === id);
   if (!car) return <NotFound />;
+  const related = cars
+    .filter(
+      (c) => c.id !== id && (c.shape === car.shape || c.power === car.power),
+    )
+    .sort(
+      (a, b) =>
+        Number(b.family === car.family) - Number(a.family === car.family),
+    )
+    .slice(0, 2);
   const isRS = id === "rs-gt",
     concept = id === "concept-c";
   return (
-    <>
+    <div className={"portrait portrait-" + car.family + " portrait-" + id}>
       <section
+        data-tone={isRS ? "dark" : undefined}
         className={
           "model-intro section-pad " + (concept ? "model-concept" : "")
         }
       >
-        <a className="crumb" href="#/models">
+        <a className="crumb" href={link("models")}>
           {tr("Models ")}
           <span>/</span> {tr(car.name)}
         </a>
@@ -73,6 +115,7 @@ export function ModelDetail({ id }: { id: string }) {
           </div>
           <Photo file={carPhoto(car)} alt={tr(car.caption)} priority />
         </div>
+        <Collect car={car} />
       </section>
       {isRS && <Stats />}
       <section className="editorial-intro section-pad">
@@ -100,37 +143,21 @@ export function ModelDetail({ id }: { id: string }) {
           )}
         </div>
       </section>
-      {isRS ? (
-        <Gallery title={tr("A closer look.")} frames={gtFrames} />
-      ) : concept ? (
-        <Gallery title={tr("In detail.")} frames={cFrames} />
-      ) : (
-        <div className="car-specs section-pad">
-          {[
-            ["Model series", car.family],
-            ["Body style", car.shape],
-            ["Powertrain", car.power],
-            ["Vehicle", car.caption],
-          ].map(([a, b]) => (
-            <div key={a}>
-              <span className="metadata">{tr(a)}</span>
-              <h3>{tr(b)}</h3>
-            </div>
-          ))}
-        </div>
-      )}
+      <Gallery
+        title={tr(isRS ? "A closer look." : "In detail.")}
+        frames={albums[id]}
+      />
+      <DataTable models={[car]} />
       <section className="related section-pad">
-        <span className="metadata">{tr("Next model")}</span>
-        <a
-          href={link(
-            "models/" + cars[(cars.indexOf(car) + 1) % cars.length].id,
-          )}
-        >
-          {tr(cars[(cars.indexOf(car) + 1) % cars.length].name)}
-          <Icon name="forward" size={28} />
-        </a>
+        <span className="metadata">{tr("Related models")}</span>
+        {related.map((m) => (
+          <a href={link("models/" + m.id)} key={m.id}>
+            {tr(m.name)}
+            <Icon name="forward" size={23} />
+          </a>
+        ))}
       </section>
-    </>
+    </div>
   );
 }
 export function Sport() {
@@ -278,7 +305,7 @@ export function Discover() {
       <Gallery title={tr("A study in proportion.")} frames={cFrames} />
       <div className="related section-pad">
         <span className="metadata">{tr("Concept vehicle")}</span>
-        <a href="#/models/concept-c">
+        <a href={link("models/concept-c")}>
           {tr("Audi Concept C ")}
           <Icon name="forward" size={28} />
         </a>

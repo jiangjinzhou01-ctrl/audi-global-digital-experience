@@ -48,7 +48,7 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
     >
       <div className="dialog-body">
         <div className="dialog-head">
-          <a href="#/" aria-label={tr("Audi home")} onClick={dismiss}>
+          <a href={link("")} aria-label={tr("Audi home")} onClick={dismiss}>
             <Rings />
           </a>
           <button
@@ -252,7 +252,7 @@ export function Header({ route }: { route: string }) {
       >
         <div className="nav-wrap">
           <a
-            href="#/"
+            href={link("")}
             aria-label={tr("Audi home")}
             className="brand"
             onClick={() => window.scrollTo(0, 0)}
@@ -315,7 +315,7 @@ export function Footer() {
   return (
     <footer data-tone="dark">
       <div className="foot-top">
-        <a className="brand" href="#/" aria-label={tr("Audi home")}>
+        <a className="brand" href={link("")} aria-label={tr("Audi home")}>
           <Rings />
         </a>
         <button
@@ -336,6 +336,7 @@ export function Footer() {
           [
             ["Models", "models"],
             ["Model collection", "models"],
+            ["Compare models", "compare"],
             ["RS e-tron GT", "models/rs-gt"],
             ["Configuration studio", "configure"],
           ],

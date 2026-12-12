@@ -1,3 +1,4 @@
+import { Collect, useFavorites } from "./collection";
 import { tr } from "./i18n";
 import { useCompact } from "./useCompact";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -56,6 +57,8 @@ export function Range({
   initial?: string;
 }) {
   const phone = useCompact();
+  const favorites = useFavorites();
+  const [only, setOnly] = useState(false);
   const [sheet, setSheet] = useState(false),
     [direction, setDirection] = useState(1);
   const [type, setType] = useState(initial),
@@ -65,11 +68,15 @@ export function Range({
     [index, setIndex] = useState(0);
   const list = cars.filter(
       (c) =>
+        (!only || favorites.ids.includes(c.id)) &&
         (type === "All models" || c.shape === type) &&
         (power === "All" || c.power === power) &&
         (family === "All" || c.family === family),
     ),
     c = list[index] || list[0];
+  useEffect(() => {
+    if (index >= list.length) setIndex(0);
+  }, [index, list.length]);
   const step = (n: number) => {
       setDirection(n);
       if (list.length) setIndex((index + n + list.length) % list.length);
@@ -109,8 +116,8 @@ export function Range({
             setDirection(i < index ? -1 : 1);
             setIndex(i);
           }}
-          className={i === index ? "active" : ""}
-          aria-pressed={i === index}
+          className={m.id === c?.id ? "active" : ""}
+          aria-pressed={m.id === c?.id}
         >
           {tr(m.name.replace("Audi ", ""))}
           {m.family === "Concept" && <small>{tr("Study")}</small>}
@@ -121,6 +128,7 @@ export function Range({
   );
   const Head = page ? "h1" : "h2";
   function reset() {
+    setOnly(false);
     setType("All models");
     setPower("All");
     setFamily("All");
@@ -180,6 +188,16 @@ export function Range({
           ))}
         </select>
       </label>
+      <button
+        className="fav-only"
+        aria-pressed={only}
+        onClick={() => {
+          setOnly(!only);
+          setIndex(0);
+        }}
+      >
+        {tr("Favourites only")} · {favorites.ids.length}
+      </button>
       <button className="plain-link" onClick={reset}>
         {tr("Reset filters")}
       </button>
@@ -246,9 +264,10 @@ export function Range({
         >
           <Icon name="sliders" size={16} />
           {tr("Filters")}
-          {(power !== "All" || family !== "All" || type !== "All models") && (
-            <b aria-hidden="true">•</b>
-          )}
+          {(only ||
+            power !== "All" ||
+            family !== "All" ||
+            type !== "All models") && <b aria-hidden="true">•</b>}
         </button>
       </div>
       {phone ? (
@@ -334,6 +353,7 @@ export function Range({
             </div>
           </div>
           {!phone && rail}
+          <Collect car={c} />
         </>
       ) : (
         <div className="empty-range" data-motion>

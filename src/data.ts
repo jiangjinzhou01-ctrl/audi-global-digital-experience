@@ -1,6 +1,6 @@
 export const asset = (file: string) =>
   import.meta.env.BASE_URL + "media/" + file;
-export const link = (route: string) => "#/" + route;
+export { link } from "./routes";
 export type Car = {
   id: string;
   name: string;
@@ -137,6 +137,7 @@ export const sections = [
   { name: "Technology", route: "technology" },
   { name: "Discover", route: "discover" },
   { name: "Configuration studio", route: "configure" },
+  { name: "Compare models", route: "compare" },
 ];
 export const disclaimer =
   "Unofficial design concept. Created for portfolio and demonstration purposes. Not affiliated with AUDI AG.";

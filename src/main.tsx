@@ -11,14 +11,20 @@ import React, {
 } from "react";
 import { createRoot } from "react-dom/client";
 import { Header, Footer } from "./Navigation";
-import { cars, sections } from "./data";
+import { meta, routes } from "./catalog";
+import { current, localized, pathFor, production } from "./routes";
+import { reduceMotion } from "./motion";
 import Home from "./Home";
-import { Technology } from "./Technology";
+const Technology = lazy(() =>
+  import("./Technology").then((m) => ({ default: m.Technology })),
+);
+const Compare = lazy(() => import("./Compare"));
 import { Range } from "./Range";
 import "./style.css";
 import "./pages.css";
 import "./mobile.css";
 import "./motion.css";
+import "./v4.css";
 const Configuration = lazy(() => import("./Configuration"));
 const Stories = () => import("./Stories");
 const ModelDetail = lazy(() =>
@@ -34,9 +40,6 @@ const Credits = lazy(() =>
 const About = lazy(() =>
   import("./Information").then((m) => ({ default: m.About })),
 );
-function current() {
-  return window.location.hash.replace(/^#\/?/, "").replace(/\/$/, "");
-}
 function Page({ route }: { route: string }) {
   if (route.startsWith("models/")) return <ModelDetail id={route.slice(7)} />;
   switch (route) {
@@ -44,6 +47,8 @@ function Page({ route }: { route: string }) {
       return <Home />;
     case "models":
       return <Range page />;
+    case "compare":
+      return <Compare />;
     case "configure":
       return <Configuration />;
     case "electric":
@@ -91,57 +96,139 @@ function App() {
   const [navigating, startTransition] = useTransition();
   const route = locationKey.split("?")[0].replace(/\/$/, "");
   const positions = useRef(new Map<number, number>());
+  const complete = useRef<(() => void) | undefined>(undefined);
+  useLayoutEffect(() => {
+    complete.current?.();
+    complete.current = undefined;
+  }, [locationKey]);
   useEffect(() => {
     const go = () => {
       const next = current();
+      if (next === locationKey) return;
       startTransition(() => setRoute({ locationKey: next, entered: true }));
     };
+    function navigate(event: MouseEvent) {
+      const a =
+        event.target instanceof Element ? event.target.closest("a") : null;
+      if (
+        !a ||
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        a.target ||
+        a.hasAttribute("download")
+      )
+        return;
+      const url = new URL(a.href);
+      if (url.origin !== location.origin) return;
+      const modern = localized() && !url.hash;
+      const next = modern
+        ? routes.find(
+            (r) =>
+              url.href === new URL(pathFor(language, r), document.baseURI).href,
+          )
+        : url.hash.startsWith("#/")
+          ? url.hash.slice(2)
+          : undefined;
+      if (next === undefined || !routes.includes(next)) return;
+      const transfer = a.closest(".showroom")
+        ? "collection"
+        : a.closest(".poster,.hero")
+          ? "cover"
+          : null;
+      const animate =
+        transfer &&
+        next.startsWith("models/") &&
+        typeof document.startViewTransition === "function" &&
+        !reduceMotion();
+      if (!modern && !animate) return;
+      event.preventDefault();
+      if (next === locationKey) {
+        scrollTo(0, 0);
+        return;
+      }
+      const push = () => {
+        history.pushState(null, "", url);
+        go();
+      };
+      if (!animate) {
+        push();
+        return;
+      }
+      document.documentElement.dataset.transfer = transfer;
+      const transition = document.startViewTransition(
+        () =>
+          new Promise<void>((resolve) => {
+            complete.current = resolve;
+            push();
+            window.setTimeout(resolve, 1200);
+          }),
+      );
+      void transition.finished.finally(() => {
+        delete document.documentElement.dataset.transfer;
+      });
+    }
+    window.addEventListener("click", navigate);
     window.addEventListener("hashchange", go);
-    return () => window.removeEventListener("hashchange", go);
-  }, [startTransition]);
+    window.addEventListener("popstate", go);
+    return () => {
+      window.removeEventListener("click", navigate);
+      window.removeEventListener("hashchange", go);
+      window.removeEventListener("popstate", go);
+    };
+  }, [language, locationKey, startTransition]);
   useLayoutEffect(() => {
     document.documentElement.lang = language;
-    const name =
-      cars.find((c) => "models/" + c.id === route)?.name ||
-      sections.find((s) => s.route === route)?.name ||
-      (route === "about"
-        ? "About this project"
-        : route === "credits"
-          ? "Photography credits"
-          : undefined);
-    const title = tr("Audi — Form and Motion V3");
-    document.title = name ? tr(name) + " | " + title : title;
-    const descriptions: Record<string, string> = {
-      models:
-        "Explore six photographed models by body style, powertrain and series.",
-      configure:
-        "A photographic material studio for the RS e-tron GT performance.",
-      electric: "Two interpretations of electric mobility.",
-      technology: "Six perspectives on how an Audi works.",
-      sport: "The Audi R8 LMS ultra at Spa-Francorchamps.",
-      discover: "A new design language. The Audi Concept C.",
-      credits: "Photography credits.",
-      about: "About this project",
-    };
-    const routeDescription = Object.hasOwn(descriptions, route)
-      ? descriptions[route]
-      : "Independent Audi model, engineering and design studies.";
-    const description = tr(
-      cars.find((car) => route === "models/" + car.id)?.line ??
-        routeDescription,
+    const { title, description, url, schema, image, heading } = meta(
+      route,
+      language,
     );
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", description);
-    document
-      .querySelector('meta[property="og:description"]')
-      ?.setAttribute("content", description);
-    document
-      .querySelector('meta[property="og:title"]')
-      ?.setAttribute("content", document.title);
-    document
-      .querySelector('meta[property="og:locale"]')
-      ?.setAttribute("content", language === "en" ? "en_US" : "zh_CN");
+    document.title = title;
+    function field(key: string, value: string) {
+      const item =
+        document.head.querySelector<HTMLMetaElement>(
+          "meta[" +
+            (key === "description" ? "name" : "property") +
+            '="' +
+            key +
+            '"]',
+        ) ?? document.createElement("meta");
+      item.setAttribute(key === "description" ? "name" : "property", key);
+      item.content = value;
+      if (!item.isConnected) document.head.append(item);
+    }
+    field("description", description);
+    for (const [key, value] of Object.entries({
+      description,
+      title,
+      url,
+      image,
+      "image:alt": heading,
+      locale: language === "en" ? "en_US" : "zh_CN",
+    }))
+      field("og:" + key, value);
+    function canonical(rel: string, href: string, lang = "") {
+      const element =
+        document.head.querySelector<HTMLLinkElement>(
+          'link[rel="' + rel + '"]' + (lang ? '[hreflang="' + lang + '"]' : ""),
+        ) ?? document.createElement("link");
+      element.rel = rel;
+      element.href = href;
+      if (lang) element.hreflang = lang;
+      if (!element.isConnected) document.head.append(element);
+    }
+    canonical("canonical", url);
+    for (const lang of ["zh-CN", "en"])
+      canonical("alternate", production + pathFor(lang, route), lang);
+    const json =
+      document.head.querySelector('script[type="application/ld+json"]') ??
+      document.createElement("script");
+    json.setAttribute("type", "application/ld+json");
+    json.textContent = JSON.stringify(schema);
+    if (!json.isConnected) document.head.append(json);
   }, [route, language]);
   useLayoutEffect(() => {
     // Hash links create history entries. Back/forward reuses the saved entry.
@@ -204,3 +291,9 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </React.StrictMode>,
 );
+
+if ("requestIdleCallback" in window)
+  window.requestIdleCallback(() => void import("./vitals").catch(() => {}), {
+    timeout: 2300,
+  });
+else setTimeout(() => void import("./vitals").catch(() => {}), 1200);

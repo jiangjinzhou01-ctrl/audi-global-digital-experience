@@ -16,6 +16,7 @@ const sizes = [
 const routes = [
   "",
   "models",
+  "compare",
   "configure",
   "electric",
   "sport",
@@ -89,7 +90,7 @@ for (const language of ["en", "zh-CN"]) {
           url.hash === "#main-content"
         )
           continue;
-        if (url.hash) expect(routes).toContain(url.hash.slice(2));
+        if (url.hash) expect(routes).toContain(url.hash.slice(2).split("?")[0]);
         else expect((await request.get(href)).ok()).toBe(true);
       }
       expect(errors).toEqual([]);

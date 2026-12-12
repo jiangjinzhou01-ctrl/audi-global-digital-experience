@@ -20,7 +20,7 @@
       crossorigin
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Audi — Form and Motion V3" />
+    <meta property="og:title" content="Audi — Beyond Form V4" />
     <meta property="og:locale" content="en_US" />
     <meta
       property="og:description"
@@ -34,10 +34,12 @@
       property="og:image:alt"
       content="RS e-tron GT performance in a concrete pavilion"
     />
-    <title>Audi — Form and Motion V3</title>
+    <title>Audi — Beyond Form V4</title>
     <script>
+      const rootBase=document.querySelector("base");
+      if(rootBase) rootBase.href=rootBase.href;
       if (matchMedia("(max-width: 700px), (max-height: 500px) and (max-width: 950px)").matches) {
-        const route = location.hash.replace(/^#\/?/, "").split("?")[0].replace(/\/$/, "");
+        const route = !location.hash && document.documentElement.dataset.route || location.hash.replace(/^#\/?/, "").split("?")[0].replace(/\/$/, "");
         const cover = route === "";
         if (cover || route === "models" || route === "technology") {
           const preload = document.createElement("link");

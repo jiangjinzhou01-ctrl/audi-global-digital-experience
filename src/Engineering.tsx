@@ -1,3 +1,4 @@
+import { link } from "./routes";
 import { tr } from "./i18n";
 import { useCompact } from "./useCompact";
 import { useState } from "react";
@@ -23,7 +24,7 @@ export function Engineering({ page = false }: { page?: boolean }) {
           )}
         </div>
         {!page && (
-          <a href="#/technology" className="underlink">
+          <a href={link("technology")} className="underlink">
             {tr("Explore technology")}
           </a>
         )}

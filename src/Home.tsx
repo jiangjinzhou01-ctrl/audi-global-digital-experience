@@ -1,3 +1,4 @@
+import { Signature, Sequence } from "./Sequence";
 import { tr, locale } from "./i18n";
 import { useCompact } from "./useCompact";
 import { useEffect, useState, useRef, lazy, Suspense } from "react";
@@ -20,10 +21,9 @@ const Configuration = lazy(() => import("./Configuration"));
 const stories = [
   {
     tag: "Audi Sport",
-    title: ["Progress in its", "purest form."],
+    title: ["Beyond", "form."],
     copy: "The Audi RS e-tron GT performance.",
     image: "hero-desktop.webp",
-    mobile: "hero-mobile.webp",
     poster: "poster-rs.webp",
     alt: "Bedford green Audi RS e-tron GT performance in a concrete pavilion",
     to: "models/rs-gt",
@@ -36,7 +36,6 @@ const stories = [
     title: ["Electric by", "design."],
     copy: "Explore the Audi Q6 e-tron.",
     image: "cockpit.webp",
-    mobile: "cockpit.webp",
     poster: "poster-q6.webp",
     alt: "Q6 e-tron cockpit with curved panoramic display",
     to: "models/q6",
@@ -49,7 +48,6 @@ const stories = [
     title: ["The shape", "of tomorrow."],
     copy: "A new design language. The Audi Concept C.",
     image: "concept-c.webp",
-    mobile: "concept-c.webp",
     poster: "poster-concept.webp",
     alt: "Silver Audi Concept C in an architectural exhibition space",
     to: "models/concept-c",
@@ -82,8 +80,8 @@ function Hero({
       frame = 0;
       if (hero.current && window.scrollY < hero.current.offsetHeight)
         hero.current.style.setProperty(
-          "--parallax",
-          Math.min(window.scrollY * 0.09, 35) + "px",
+          "--dolly",
+          String(Math.min((window.scrollY / innerHeight) * 0.13, 0.13)),
         );
     };
     const scroll = () => {
@@ -123,6 +121,7 @@ function Hero({
                 alt=""
                 fetchPriority="high"
               />
+              {index === 0 && <Signature compact />}
             </picture>
           )}
         />
@@ -134,11 +133,7 @@ function Hero({
           </div>
           <h1 key={s.to} data-motion>
             {locale() === "zh-CN" && shown === 0 ? (
-              <>
-                进取，
-                <br />
-                至纯之形。
-              </>
+              <>超越形态。</>
             ) : (
               tr(s.title.join(" "))
             )}
@@ -220,7 +215,7 @@ function Hero({
           const story = stories[index];
           return (
             <picture>
-              <source media="(max-width: 800px)" srcSet={asset(story.mobile)} />
+              {index === 0 && <Signature />}
               <img
                 src={asset(story.image)}
                 alt={tr(story.alt)}
@@ -234,8 +229,14 @@ function Hero({
       <div className="hero-content" key={s.title[0]}>
         <Eyebrow sport={shown === 0}>{tr(s.tag)}</Eyebrow>
         <h1>
-          {tr(s.title[0])}
-          <br /> {tr(s.title[1])}
+          {shown === 0 && locale() === "zh-CN" ? (
+            "超越形态。"
+          ) : (
+            <>
+              {tr(s.title[0])}
+              <br /> {tr(s.title[1])}
+            </>
+          )}
         </h1>
         <p>{tr(s.copy)}</p>
         <div className="actions">
@@ -276,7 +277,7 @@ function Hero({
         <button
           className="scroll-cue"
           onClick={() =>
-            document.getElementById("range")?.scrollIntoView({
+            document.querySelector(".sequence")?.scrollIntoView({
               behavior: reduceMotion() ? "instant" : "smooth",
             })
           }
@@ -342,6 +343,7 @@ export default function Home() {
     <>
       <Hero i={story} setI={setStory} shown={shown} setShown={setShown} />
       <Stats story={shown} />
+      <Sequence />
       <Range />
       <Engineering />
       <Suspense fallback={<div className="loader" />}>

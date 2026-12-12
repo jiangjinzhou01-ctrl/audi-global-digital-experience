@@ -78,5 +78,41 @@
   "detail-wheel.webp": [
     1800,
     1350
+  ],
+  "a5-night.webp": [
+    1650,
+    1237
+  ],
+  "a5-rear.webp": [
+    1650,
+    1237
+  ],
+  "a6-rear.webp": [
+    1650,
+    1238
+  ],
+  "q5-rear.webp": [
+    1650,
+    894
+  ],
+  "q5-cabin.webp": [
+    1650,
+    1103
+  ],
+  "a6l-cabin.webp": [
+    1650,
+    1101
+  ],
+  "a6-light.webp": [
+    1650,
+    1238
+  ],
+  "concept-fin.webp": [
+    1650,
+    1238
+  ],
+  "concept-roof.webp": [
+    1650,
+    1238
   ]
 }

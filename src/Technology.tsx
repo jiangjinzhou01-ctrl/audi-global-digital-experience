@@ -1,3 +1,4 @@
+import { Lab } from "./Lab";
 import { useEffect, useRef, useState } from "react";
 import { tr } from "./i18n";
 import { useCompact } from "./useCompact";
@@ -130,6 +131,7 @@ export function Technology() {
               <Eyebrow>{tr(s.title)}</Eyebrow>
               <h2>{tr(s.sub)}</h2>
               <p>{tr(s.body)}</p>
+              <Lab id={i} />
             </article>
           ))}
         </div>

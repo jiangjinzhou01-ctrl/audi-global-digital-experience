@@ -1,0 +1,143 @@
+.light-room {
+  margin: auto;
+  width: min(1080px, 95vw);
+  border-radius: var(--radius-sheet);
+  corner-shape: squircle;
+  background: #d5d4d2;
+  box-shadow: var(--depth);
+  max-height: 96dvh;
+  padding: clamp(16px, 3vw, 44px);
+  display: flex;
+  flex-direction: column;
+}
+.light-room[data-light="1"] {
+  background: #e5e9ec;
+}
+.light-room[data-light="2"] {
+  background: #202225;
+  color: white;
+}
+.room-top,
+.room-controls,
+.room-base,
+.room-base > div,
+.room-select {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.room-top h2 {
+  font-size: clamp(18px, 3.5vw, 42px);
+  letter-spacing: -0.04em;
+}
+.light-room p {
+  font-size: clamp(0.8rem, 1vw, 1rem);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.room-view {
+  position: relative;
+  flex: 1 0 clamp(210px, 50dvh, 570px);
+  overflow: hidden;
+}
+.room-view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  transition: opacity 0.35s;
+}
+.room-view canvas:active {
+  cursor: grabbing;
+}
+.room-view span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  white-space: nowrap;
+}
+.light-room button {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+}
+.light-room button[aria-pressed="true"] {
+  border-bottom: 2px solid currentColor;
+}
+.room-base > div + div {
+  gap: 18px;
+  font-size: 0.89rem;
+}
+.room-select {
+  gap: 9px;
+  flex-wrap: nowrap;
+  margin-top: 22px;
+  border-top: 1px solid #8888;
+  padding-top: 16px;
+}
+.room-select label {
+  min-width: 0;
+  flex: 1;
+  font-size: 0.84rem;
+}
+.room-select select {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  text-overflow: ellipsis;
+}
+.room-select option {
+  background: white;
+  color: black;
+}
+.room-fail {
+  padding: 10vh 0;
+}
+.room-fail button {
+  margin-top: 24px;
+}
+@media (max-width: 600px) {
+  .room-base {
+    justify-content: center;
+    gap: 4px;
+  }
+  .room-view {
+    flex-basis: 40svh;
+  }
+  .room-select label {
+    font-size: 0.78rem;
+  }
+  .room-select {
+    margin-top: 10px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .light-room {
+    display: grid;
+    grid-template-columns: 55% 45%;
+    padding: 14px;
+  }
+  .room-view {
+    grid-area: 1/1/5/2;
+    min-height: 75dvh;
+  }
+  .room-base {
+    font-size: 0.8rem;
+  }
+  .room-select {
+    margin-top: 4px;
+    padding: 0;
+  }
+  .light-room p {
+    margin: 0;
+  }
+}

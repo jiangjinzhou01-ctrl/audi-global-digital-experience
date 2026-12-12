@@ -1,11 +1,15 @@
+import { localized, current, pathFor } from "./routes";
 import zh from "./zh-CN.json";
 
 type Language = "en" | "zh-CN";
 const labels: Record<string, string> = zh;
 const storageKey = "audi-display-language";
 function initialLanguage(): Language {
+  if (typeof window === "undefined") return "en";
   const requested = new URLSearchParams(location.search).get("lang");
   if (requested === "zh-CN" || requested === "en") return requested;
+  if (localized())
+    return document.documentElement.lang === "zh-CN" ? "zh-CN" : "en";
   try {
     const saved = localStorage.getItem(storageKey);
     if (saved === "zh-CN" || saved === "en") return saved;
@@ -26,6 +30,12 @@ export const subscribeLocale = (listener: () => void) => {
 export function setLocale(value: Language) {
   active = value;
   const url = new URL(location.href);
+  document.documentElement.lang = value;
+  if (localized()) {
+    const route = current().split("?")[0];
+    url.pathname = new URL(pathFor(value, route), document.baseURI).pathname;
+    history.replaceState(history.state, "", url);
+  }
   if (url.searchParams.has("lang")) {
     url.searchParams.set("lang", value);
     history.replaceState(history.state, "", url);
