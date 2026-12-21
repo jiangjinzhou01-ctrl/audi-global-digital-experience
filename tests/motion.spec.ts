@@ -301,7 +301,9 @@ test("engineering detail viewer remembers its chapter and returns focus", async 
   await page.keyboard.press("Escape");
   await expect(open).toBeFocused();
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.locator(".tech-expand").click();
+  const desktopOpen = page.locator(".tech-expand");
+  await expect(desktopOpen).toHaveCount(1);
+  await desktopOpen.click();
   await expect(viewer).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(viewer).toHaveCount(0);
