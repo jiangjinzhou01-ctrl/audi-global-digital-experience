@@ -208,7 +208,7 @@ export function useSwipe(step: (n: number) => void) {
       reset(e);
       if (
         e.touches.length !== 1 ||
-        (e.target as Element).closest("a,button,input,select")
+        (e.target as Element).closest("a:not([data-swipe]),button,input,select")
       )
         return;
       const { clientX: x, clientY: y } = e.touches[0];

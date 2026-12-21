@@ -68,6 +68,7 @@ export function onFrame(read: Reader) {
 // Only near-viewport scenes participate, including just before reverse entry.
 export function track(node: HTMLElement, read: Reader, margin = "180px") {
   let stop: (() => void) | undefined;
+  if (!window.IntersectionObserver) return onFrame(read);
   const io = new IntersectionObserver(
     ([entry]) => {
       stop?.();
@@ -125,7 +126,7 @@ export function lens(node: HTMLElement | null) {
 
 export function revealCopy(group: HTMLElement | null) {
   if (!group) return;
-  if (reduceMotion()) return;
+  if (reduceMotion() || !window.IntersectionObserver || !group.animate) return;
   const targets = group.querySelectorAll<HTMLElement>(
     ":scope > :is(.eyebrow,h1,h2,p,.lead,.button,.underlink,.metadata), :scope > div:first-child > :is(.eyebrow,h1,h2)",
   );
@@ -144,31 +145,29 @@ export function revealCopy(group: HTMLElement | null) {
       target.removeAttribute("data-cue");
       io.unobserve(target);
       const title = target.matches("h1,h2");
-      const delay = title
-        ? 78
-        : target.matches("a")
-          ? 245
-          : target.matches("p")
-            ? 162
-            : 0;
-      const mask = title
-        ? { clipPath: "inset(0 -4% 85% -4%)", filter: "blur(1.6px)" }
-        : {};
+      // The image and the title share a leading edge. Keep running copy steady.
+      const marker = target.matches(".eyebrow,.metadata");
       const anim = target.animate(
-        [
-          { opacity: 0, translate: title ? "0 17px" : "0 9px", ...mask },
-          {
-            opacity: 1,
-            translate: "0 0",
-            ...(title
-              ? { clipPath: "inset(0 -4% -8% -4%)", filter: "blur(0)" }
-              : {}),
-          },
-        ],
+        title
+          ? [
+              {
+                clipPath: "inset(-10% 78% -20% -6%)",
+                opacity: 0.34,
+                translate: "-.09em 0",
+              },
+              {
+                clipPath: "inset(-10% -6% -20% -6%)",
+                opacity: 1,
+                translate: "0 0",
+              },
+            ]
+          : marker
+            ? [{ opacity: 0.28, letterSpacing: ".22em" }, { opacity: 1 }]
+            : [{ opacity: 0.5 }, { opacity: 1 }],
         {
-          duration: title ? 780 : 590,
-          delay,
-          easing: "cubic-bezier(.2,.68,.23,1)",
+          duration: title ? 730 : marker ? 510 : 410,
+          delay: title ? 30 : marker ? 0 : 110,
+          easing: "cubic-bezier(.19,.76,.21,1)",
           fill: "backwards",
         },
       );
@@ -177,6 +176,7 @@ export function revealCopy(group: HTMLElement | null) {
     }
   });
   targets.forEach((target) => {
+    if (target.getBoundingClientRect().top < innerHeight) return;
     target.setAttribute("data-cue", "");
     io.observe(target);
   });

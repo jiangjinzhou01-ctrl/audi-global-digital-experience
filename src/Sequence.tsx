@@ -1,47 +1,16 @@
 import { useEffect, useRef, useState } from "react";
+import { Icon } from "./ui";
 import { link } from "./data";
 import { locale } from "./i18n";
 import { reduceMotion, track, clamp, ramp, invalidate } from "./motion";
 import { photoProps } from "./photography";
-
-// Coordinates traced on the two licensed compositions. Move the whole optical
-// layer together, so the light never separates from the lens on resize.
-export function Signature({ compact = false }: { compact?: boolean }) {
-  return (
-    <svg
-      className="signature"
-      aria-hidden="true"
-      viewBox={compact ? "0 0 900 1450" : "0 0 1983 793"}
-      preserveAspectRatio={compact ? "xMidYMid slice" : "xMidYMid meet"}
-    >
-      <g transform={compact ? "translate(260 800)" : "translate(1150 360)"}>
-        <path
-          pathLength="1"
-          d={
-            compact
-              ? "M40 86 L189 70 Q198 69 206 73"
-              : "M34 83 L216 65 Q233 63 244 70"
-          }
-        />
-        <path
-          pathLength="1"
-          d={
-            compact
-              ? "M51 81 L91 77 M103 76 L152 70 L167 62"
-              : "M49 77 L105 72 M116 71 L188 62 L205 51"
-          }
-        />
-      </g>
-    </svg>
-  );
-}
 
 const cuts = [
   [
     "detail-surfacing.webp",
     "RS e-tron GT performance",
     "Beyond appearance.",
-    "超越外观。",
+    "光落肩线。",
     "The rear shoulder catches the last line of light.",
     "光沿肩线滑过，在后轮拱处收紧。",
     "models/rs-gt",
@@ -50,7 +19,7 @@ const cuts = [
     "detail-wheel.webp",
     "quattro",
     "Beyond motion.",
-    "超越运动。",
+    "四轮同向发力。",
     "Two motors. Drive at both axles. Explore electric quattro.",
     "双电机，前后轴协同驱动。探索电动 quattro。",
     "technology",
@@ -60,8 +29,8 @@ const cuts = [
     "RS e-tron GT performance",
     "A line of light.",
     "以光为线。",
-    "Look inside the signature of the GT.",
-    "沿着日行灯的折线，读懂 GT 的神情。",
+    "A single crease follows the upper edge of the GT headlamp.",
+    "一条折线，勾勒出 GT 的日行灯。",
     "models/rs-gt",
   ],
   [
@@ -134,6 +103,14 @@ export function Sequence() {
           }
           playhead.style.setProperty("--position", String(progress));
           pin.toggleAttribute("data-entering", entry < 1);
+          pin.style.setProperty(
+            "--raise",
+            String(
+              reduced
+                ? 0
+                : ramp(0.15, 0.9, index) * (1 - ramp(2.15, 2.9, index)),
+            ),
+          );
           pin.style.setProperty("--matte", ((1 - entry) * 6).toFixed(2) + "%");
           pin.style.setProperty(
             "--feather",
@@ -142,7 +119,7 @@ export function Sequence() {
           pin.style.setProperty("--controls", String(ramp(0.55, 0.97, entry)));
           pin.style.setProperty(
             "--cadence",
-            String(reduced ? 1 : 1 - ramp(0.36, 0.5, index - focus) * 0.42),
+            String(reduced ? 1 : 1 - ramp(0.36, 0.5, index - focus) * 0.18),
           );
           pin.style.setProperty(
             "--projection",
@@ -164,12 +141,12 @@ export function Sequence() {
             // halfway between differently aligned subjects.
             const wipe = blend < 1 && !reduced;
             frame.style.maskImage = wipe
-              ? "linear-gradient(102deg, black 45%, transparent 55%)"
+              ? "linear-gradient(102deg, black 48.5%, transparent 51.5%)"
               : "none";
             frame.style.maskPosition = wipe
               ? (100 * (1 - blend)).toFixed(2) + "% 50%"
               : "";
-            frame.style.opacity = String(wipe ? 0.97 + 0.03 * blend : 1);
+            frame.style.opacity = "1";
             frame.style.transform = reduced
               ? "none"
               : "translate3d(" +
@@ -204,13 +181,13 @@ export function Sequence() {
       data-tone="dark"
       ref={reel}
     >
-      <div className="pin">
+      <div className="pin" data-active={active}>
         {cuts.map(([file], i) => (
           <div className={"shot shot-" + i} key={file}>
             {started && (
               <img
                 {...photoProps(file, "100vw", false)}
-                alt=""
+                alt={cuts[i][1] + " · " + cuts[i][zh ? 3 : 2]}
                 decoding="async"
                 fetchPriority={i === active ? "auto" : "low"}
                 onError={(event) => {
@@ -268,6 +245,7 @@ export function Sequence() {
           <p key={"desc" + active}>{current[zh ? 5 : 4]}</p>
           <a className="underlink" href={link(current[6])}>
             {zh ? "深入了解" : "Explore in detail"}
+            <Icon name="forward" />
           </a>
         </div>
         <a href={link("models")} className="cut-skip">

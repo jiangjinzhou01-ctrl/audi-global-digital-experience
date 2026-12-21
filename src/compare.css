@@ -1,5 +1,6 @@
 .compare-page {
-  background: var(--studio);
+  background: linear-gradient(#131618, #292c2e);
+  color: white;
   padding-block: var(--deck);
 }
 .compare-page h1 {
@@ -7,7 +8,9 @@
   letter-spacing: -0.055em;
   margin: 0.25em 0;
 }
-.compare-page p,
+.compare-page p {
+  color: #dedfe1;
+}
 .dimensions p {
   font-size: clamp(0.86rem, 1.07vw, 1.13rem);
   line-height: 1.6;
@@ -19,7 +22,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px var(--rail);
+  gap: 12px var(--rail);
   margin-top: 24px;
 }
 .choose-cars button {
@@ -32,7 +35,7 @@
   border-color: var(--signal);
 }
 .choose-cars button:disabled {
-  color: #717476;
+  color: #ccd2d5;
 }
 .copy-cars input {
   width: min(100%, 32rem);
@@ -55,7 +58,7 @@
   object-fit: contain;
   display: block;
   margin-bottom: 18px;
-  mix-blend-mode: multiply;
+  filter: drop-shadow(0 8px 6px #0005);
 }
 .dimensions {
   padding-block: var(--deck);
@@ -149,5 +152,67 @@
   .dimensions figcaption a {
     display: block;
     overflow-wrap: anywhere;
+  }
+}
+
+.choose-cars {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-block: var(--deck) 20px;
+}
+.choose-cars button {
+  padding: 4px 0 14px;
+  color: #ebecee;
+  border-color: #777;
+  transition:
+    opacity 0.25s,
+    border-color 0.3s;
+}
+.choose-cars img {
+  width: 100%;
+  height: 8vw;
+  object-fit: contain;
+  margin-bottom: 18px;
+  transition: translate 0.45s var(--glide);
+}
+.choose-cars button:hover:not(:disabled) img {
+  translate: 0 -4px;
+}
+.choose-cars button[aria-pressed="true"] {
+  border-color: var(--red);
+}
+.compare-cars a {
+  max-width: 45%;
+  text-align: center;
+}
+.compare-cars {
+  justify-content: center;
+}
+.compare-page input {
+  background: #393b40;
+  color: white;
+  border: 1px solid #ccc;
+}
+.dimensions {
+  background: var(--paper);
+}
+.dimensions[data-single="true"] > div:first-child {
+  position: sticky;
+  top: calc(var(--nav) + 25px);
+  align-self: start;
+}
+@media (max-width: 850px) {
+  .dimensions[data-single="true"] > div:first-child {
+    position: static;
+  }
+  .choose-cars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+  .choose-cars button {
+    font-size: 13px;
+  }
+  .choose-cars img {
+    height: 16vw;
   }
 }

@@ -225,7 +225,11 @@ export default function Compare() {
   const models = ids.map((id) => cars.find((c) => c.id === id)!);
   return (
     <>
-      <section ref={revealCopy} className="compare-page section-pad">
+      <section
+        ref={revealCopy}
+        className="compare-page section-pad"
+        data-tone="dark"
+      >
         <Eyebrow>{zh ? "车型展厅" : "Model range"}</Eyebrow>
         <h1>{tr("Compare models")}</h1>
         <p>
@@ -241,22 +245,35 @@ export default function Compare() {
               onClick={() => change(car.id)}
               disabled={ids.length === 3 && !ids.includes(car.id)}
             >
+              <Photo
+                file={
+                  car.id === "concept-c" ? "concept-c-cut.webp" : carPhoto(car)
+                }
+                sizes="(max-width:700px) 28vw,14vw"
+                alt=""
+              />
               {car.name.slice(5)}
             </button>
           ))}
         </div>
-        <div className="compare-cars">
-          {models.map((car) => (
-            <a data-motion key={car.id} href={link("models/" + car.id)}>
-              <Photo
-                file={carPhoto(car)}
-                sizes={Math.floor(88 / models.length) + "vw"}
-                alt={tr(car.name)}
-              />
-              {car.name.slice(5)}
-            </a>
-          ))}
-        </div>
+        {ids.length > 0 && (
+          <div className="compare-cars">
+            {models.map((car) => (
+              <a data-motion key={car.id} href={link("models/" + car.id)}>
+                <Photo
+                  file={
+                    car.id === "concept-c"
+                      ? "concept-c-cut.webp"
+                      : carPhoto(car)
+                  }
+                  sizes={Math.floor(88 / models.length) + "vw"}
+                  alt={tr(car.name)}
+                />
+                {car.name.slice(5)}
+              </a>
+            ))}
+          </div>
+        )}
         {ids.length > 0 && (
           <div className="copy-cars">
             <button

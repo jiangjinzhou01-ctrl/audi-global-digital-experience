@@ -58,14 +58,25 @@ export function Range({
 }) {
   const phone = useCompact();
   const favorites = useFavorites();
-  const [only, setOnly] = useState(false);
+  // Persist the exhibition in its history entry only. New visits get a fresh selection.
+  const restored = useRef(history.state?.showroom).current;
+  const [only, setOnly] = useState<boolean>(restored?.only ?? false);
   const [sheet, setSheet] = useState(false),
     [direction, setDirection] = useState(1);
-  const [type, setType] = useState(initial),
-    [power, setPower] = useState("All"),
-    [family, setFamily] = useState("All"),
-    [filters, setFilters] = useState(page),
-    [index, setIndex] = useState(0);
+  const [type, setType] = useState<string>(restored?.type ?? initial),
+    [power, setPower] = useState<string>(restored?.power ?? "All"),
+    [family, setFamily] = useState<string>(restored?.family ?? "All"),
+    [filters, setFilters] = useState<boolean>(restored?.filters ?? page),
+    [index, setIndex] = useState<number>(restored?.index ?? 0);
+  useEffect(() => {
+    history.replaceState(
+      {
+        ...history.state,
+        showroom: { only, type, power, family, filters, index },
+      },
+      "",
+    );
+  }, [only, type, power, family, filters, index]);
   const list = cars.filter(
       (c) =>
         (!only || favorites.ids.includes(c.id)) &&
@@ -212,10 +223,11 @@ export function Range({
     <section
       className={"range section-pad " + (page ? "range-page" : "")}
       id="range"
+      data-family={c?.family}
     >
       <div ref={revealCopy} className="section-heading">
         <div>
-          <Eyebrow>{tr("Model range")}</Eyebrow>
+          <Eyebrow>{String(list.length).padStart(2, "0")} / 06</Eyebrow>
           <Head>{tr("Explore the range.")}</Head>
         </div>
         {!page && (
@@ -300,6 +312,7 @@ export function Range({
               <p>{tr(c.line)}</p>
               <a className="underlink" href={link("models/" + c.id)}>
                 {tr("Explore model")}
+                <Icon name="forward" size={18} />
               </a>
             </div>
             <PhotoSwap
@@ -308,20 +321,27 @@ export function Range({
               render={(i) => {
                 const model = cars[i];
                 return (
-                  <Photo
-                    file={
-                      phone && model.id === "concept-c"
-                        ? "concept-c-cut.webp"
-                        : carPhoto(model)
-                    }
-                    alt={tr(model.caption)}
-                    className={
-                      "showroom-car " +
-                      (model.id === "concept-c" ? "concept-car" : "")
-                    }
-                    priority={page}
-                    compactFirstFrame={page && phone && model.id === "a5"}
-                  />
+                  <a
+                    className="view-vehicle"
+                    data-swipe=""
+                    href={model === c ? link("models/" + model.id) : undefined}
+                    draggable={false}
+                  >
+                    <Photo
+                      file={
+                        model.id === "concept-c"
+                          ? "concept-c-cut.webp"
+                          : carPhoto(model)
+                      }
+                      alt={tr(model.caption)}
+                      className={
+                        "showroom-car " +
+                        (model.id === "concept-c" ? "concept-car" : "")
+                      }
+                      priority={page}
+                      compactFirstFrame={page && phone && model.id === "a5"}
+                    />
+                  </a>
                 );
               }}
             />

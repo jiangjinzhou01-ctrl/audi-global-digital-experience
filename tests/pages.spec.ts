@@ -1,3 +1,4 @@
+import { routes } from "./paths";
 import { test, expect } from "@playwright/test";
 
 const sizes = [
@@ -9,24 +10,14 @@ const sizes = [
   [430, 932],
   [768, 1024],
   [844, 390],
+  [1024, 768],
+  [1280, 720],
   [1280, 800],
   [1440, 900],
   [1920, 1080],
+  [2560, 1440],
+  [2560, 1080],
 ];
-const routes = [
-  "",
-  "models",
-  "compare",
-  "configure",
-  "electric",
-  "sport",
-  "technology",
-  "discover",
-  "credits",
-  "about",
-  ...["a5", "a6", "q5", "q6", "rs-gt", "concept-c"].map((id) => "models/" + id),
-];
-
 for (const language of ["en", "zh-CN"]) {
   for (const route of routes) {
     test(language + " /" + route, async ({ page, request }) => {

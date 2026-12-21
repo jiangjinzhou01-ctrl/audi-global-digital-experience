@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#101112" />
     <meta
       name="description"
       content="An independent digital design study of Audi. Explore six models, the engineering behind them and a photographic configuration studio."
@@ -20,7 +20,7 @@
       crossorigin
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Audi — Beyond Form V4" />
+    <meta property="og:title" content="Audi — Beyond Form V5" />
     <meta property="og:locale" content="en_US" />
     <meta
       property="og:description"
@@ -34,7 +34,7 @@
       property="og:image:alt"
       content="RS e-tron GT performance in a concrete pavilion"
     />
-    <title>Audi — Beyond Form V4</title>
+    <title>Audi — Beyond Form V5</title>
     <script>
       const rootBase = document.querySelector("base");
       if (rootBase) rootBase.href = rootBase.href;
@@ -67,25 +67,39 @@
         preview.fetchPriority = "high";
         document.head.append(preview);
       }
+      if (route === "") {
+        for (const file of [
+          "pavilion.webp",
+          matchMedia(
+            "(max-width: 1550px) and (max-resolution: 1.5dppx), (max-width: 700px)",
+          ).matches
+            ? "compact/rs-gt-front-cutout-960.avif"
+            : "rs-gt-front-cutout.webp",
+        ]) {
+          const hint = document.createElement("link");
+          hint.rel = "preload";
+          hint.as = "image";
+          hint.fetchPriority = "high";
+          hint.type = file.endsWith("avif") ? "image/avif" : "image/webp";
+          hint.href = "./media/" + file;
+          document.head.append(hint);
+        }
+      }
       if (
         matchMedia(
           "(max-width: 700px), (max-height: 500px) and (max-width: 950px)",
         ).matches
       ) {
-        const cover = route === "";
-        if (cover || route === "models" || route === "technology") {
+        if (route === "models" || route === "technology") {
           const preload = document.createElement("link");
           preload.rel = "preload";
           preload.as = "image";
           preload.type = route === "models" ? "image/webp" : "image/avif";
-          preload.imageSrcset = cover
-            ? "./media/compact/poster-rs-540.avif 540w, ./media/compact/poster-rs-900.avif 900w"
-            : route === "technology"
+          preload.imageSrcset =
+            route === "technology"
               ? "./media/compact/detail-wheel-640.avif 640w, ./media/compact/detail-wheel-1000.avif 1000w"
               : "./media/compact/a5-cut-640.webp 640w, ./media/compact/a5-cut-1100.webp 1100w";
-          preload.imageSizes = cover
-            ? "(max-height: 500px) and (orientation: landscape) 54vw, 100vw"
-            : "100vw";
+          preload.imageSizes = "100vw";
           preload.fetchPriority = "high";
           document.head.append(preload);
         }

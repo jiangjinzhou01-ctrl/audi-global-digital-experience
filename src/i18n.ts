@@ -19,6 +19,17 @@ function initialLanguage(): Language {
   return navigator.language.toLowerCase().startsWith("zh") ? "zh-CN" : "en";
 }
 let active = initialLanguage();
+export function followHistoryLanguage() {
+  if (!localized()) return;
+  const lang = location.pathname
+    .slice(new URL(document.baseURI).pathname.length)
+    .split("/")[0];
+  if ((lang === "en" || lang === "zh-CN") && lang !== active) {
+    active = lang;
+    document.documentElement.lang = lang;
+    listeners.forEach((notify) => notify());
+  }
+}
 const listeners = new Set<() => void>();
 export const locale = () => active;
 export const subscribeLocale = (listener: () => void) => {

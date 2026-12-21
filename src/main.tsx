@@ -1,4 +1,10 @@
-import { locale, subscribeLocale, tr } from "./i18n";
+import {
+  setLocale,
+  followHistoryLanguage,
+  locale,
+  subscribeLocale,
+  tr,
+} from "./i18n";
 import React, {
   useEffect,
   useLayoutEffect,
@@ -21,11 +27,13 @@ const Technology = lazy(() =>
 const Compare = lazy(() => import("./Compare"));
 import { Range } from "./Range";
 import "./style.css";
-import "./pages.css";
-import "./mobile.css";
+import "./navigation.css";
+import "./collection.css";
 import "./motion.css";
-import "./v4.css";
+import "./opening.css";
 import "./cinema.css";
+import "./engineering.css";
+import "./editorial.css";
 const Configuration = lazy(() => import("./Configuration"));
 const Stories = () => import("./Stories");
 const ModelDetail = lazy(() =>
@@ -88,6 +96,17 @@ class PageBoundary extends React.Component<
     );
   }
 }
+// Establish the entry before child effects can store their state.
+function ensureEntry() {
+  if (history.state?.audiEntry == null)
+    history.replaceState(
+      {
+        ...history.state,
+        audiEntry: performance.timeOrigin + performance.now(),
+      },
+      "",
+    );
+}
 function App() {
   const language = useSyncExternalStore(subscribeLocale, locale);
   const [{ locationKey, entered }, setRoute] = useState(() => ({
@@ -104,6 +123,8 @@ function App() {
   }, [locationKey]);
   useEffect(() => {
     const go = () => {
+      ensureEntry();
+      followHistoryLanguage();
       const next = current();
       if (next === locationKey) return;
       startTransition(() => setRoute({ locationKey: next, entered: true }));
@@ -135,14 +156,18 @@ function App() {
           ? url.hash.slice(2)
           : undefined;
       if (next === undefined || !routes.includes(next)) return;
-      const transfer = a.closest(".showroom")
-        ? "collection"
-        : a.closest(".poster,.hero")
-          ? "cover"
-          : null;
+      const transfer =
+        next === "technology" && a.closest(".engineering")
+          ? "engineering"
+          : !next.startsWith("models/")
+            ? null
+            : a.closest(".showroom")
+              ? "collection"
+              : a.closest(".poster,.hero")
+                ? "cover"
+                : null;
       const animate =
         transfer &&
-        next.startsWith("models/") &&
         typeof document.startViewTransition === "function" &&
         !reduceMotion();
       if (!modern && !animate) return;
@@ -168,9 +193,11 @@ function App() {
             window.setTimeout(resolve, 1200);
           }),
       );
-      void transition.finished.finally(() => {
-        delete document.documentElement.dataset.transfer;
-      });
+      void transition.finished
+        .catch(() => {})
+        .finally(() => {
+          delete document.documentElement.dataset.transfer;
+        });
     }
     window.addEventListener("click", navigate);
     window.addEventListener("hashchange", go);
@@ -187,7 +214,21 @@ function App() {
       route,
       language,
     );
-    document.title = title;
+    const missing = !routes.includes(route);
+    document.title = missing
+      ? tr("Page not found.") + " | " + tr("Audi — Beyond Form V5")
+      : title;
+    let robots = document.head.querySelector<HTMLMetaElement>(
+      'meta[name="robots"]',
+    );
+    if (missing) {
+      if (!robots) {
+        robots = document.createElement("meta");
+        robots.name = "robots";
+        document.head.append(robots);
+      }
+      robots.content = "noindex";
+    } else robots?.remove();
     function field(key: string, value: string) {
       const item =
         document.head.querySelector<HTMLMetaElement>(
@@ -224,6 +265,7 @@ function App() {
     canonical("canonical", url);
     for (const lang of ["zh-CN", "en"])
       canonical("alternate", production + pathFor(lang, route), lang);
+    canonical("alternate", production + pathFor("en", route), "x-default");
     const json =
       document.head.querySelector('script[type="application/ld+json"]') ??
       document.createElement("script");
@@ -234,11 +276,13 @@ function App() {
   useLayoutEffect(() => {
     // Hash links create history entries. Back/forward reuses the saved entry.
     history.scrollRestoration = "manual";
-    const entry =
-      history.state?.audiEntry ?? performance.timeOrigin + performance.now();
-    history.replaceState({ ...history.state, audiEntry: entry }, "");
+    const entry = history.state.audiEntry;
     const top = positions.current.get(entry) ?? 0;
-    const remember = () => positions.current.set(entry, window.scrollY);
+    const remember = () => {
+      positions.current.set(entry, window.scrollY);
+      if (positions.current.size > 100)
+        positions.current.delete(positions.current.keys().next().value!);
+    };
     const restore = () => {
       window.scrollTo(0, top);
       if (window.scrollY >= top - 1) observer.disconnect();
@@ -287,6 +331,10 @@ function App() {
     </>
   );
 }
+ensureEntry();
+if (localized() && document.documentElement.lang !== locale())
+  setLocale(locale());
+document.documentElement.lang = locale();
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />

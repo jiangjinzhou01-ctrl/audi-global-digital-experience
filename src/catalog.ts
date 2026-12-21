@@ -44,12 +44,12 @@ const pages: Record<string, [string, string, string]> = {
   ],
   about: [
     "About this project",
-    "About this project",
+    "Unofficial design concept. Created for portfolio and demonstration purposes. Not affiliated with AUDI AG.",
     "concept-architecture.webp",
   ],
   credits: [
     "Photography credits",
-    "Photography credits.",
+    "Each photographic adaptation is available under its source licence. Expand a photograph to view its local files and modifications.",
     "detail-surfacing.webp",
   ],
 };
@@ -68,7 +68,7 @@ export function meta(route: string, lang: string) {
     : Object.hasOwn(pages, route)
       ? pages[route]
       : pages[""];
-  const brand = t("Audi — Beyond Form V4");
+  const brand = t("Audi — Beyond Form V5");
   const title = heading ? t(heading) + " | " + brand : brand;
   const url = production + pathFor(lang, route);
   const image = production + "media/" + file;

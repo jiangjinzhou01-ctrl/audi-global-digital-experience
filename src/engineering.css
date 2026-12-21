@@ -1,0 +1,289 @@
+.engineering-grid {
+  display: grid;
+  grid-template-columns: 7fr 4.4fr;
+  gap: 7%;
+  align-items: center;
+}
+.engineering figure {
+  position: relative;
+  height: clamp(370px, 35vw, 570px);
+  background: #242526;
+  overflow: hidden;
+}
+.engineering figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.engineering figcaption {
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 40px 20px 16px;
+  background: linear-gradient(0deg, #000a, transparent);
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.engineering-list > div {
+  border-top: 1px solid #454547;
+}
+.engineering-list > div:last-child {
+  border-bottom: 1px solid #454547;
+}
+.engineering-list button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(1.05rem, 1.4vw, 1.55rem);
+  font-weight: 450;
+  padding: 15px 0;
+  letter-spacing: -0.02em;
+}
+.engineering-list .active button {
+  color: #fff;
+}
+.engineering-list p {
+  color: #c5c5c5;
+  font-size: 0.92rem;
+  padding: 0 30px 19px 0;
+}
+
+.technical-narrative {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  background: #151617;
+  color: #fff;
+}
+.tech-sticky {
+  align-self: start;
+  position: sticky;
+  top: var(--nav);
+  height: calc(100svh - var(--nav));
+  overflow: hidden;
+  background: #252628;
+}
+.tech-photo,
+.tech-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tech-expand {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 60px 5% 24px;
+  width: 100%;
+  font-size: 0.82rem;
+  letter-spacing: 0.025em;
+  color: white;
+  background: linear-gradient(0deg, #000b, transparent);
+}
+.tech-expand:focus-visible {
+  outline-offset: -4px;
+}
+.chapter-picker {
+  position: absolute;
+  display: flex;
+  top: 16px;
+  left: 5%;
+}
+.chapter-picker button {
+  width: clamp(30px, 3vw, 48px);
+  height: 44px;
+  display: grid;
+  align-items: center;
+}
+.chapter-picker button:after {
+  content: "";
+  height: 2px;
+  background: #0007;
+}
+.chapter-picker .selection-line {
+  bottom: calc(50% - 1px);
+}
+.tech-chapters {
+  padding: 0 var(--pad) 0 4vw;
+}
+.tech-chapters article {
+  min-height: 65svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: 1px solid #393a3b;
+}
+.tech-chapters h2 {
+  font-size: clamp(2.2rem, 3.1vw, 4rem);
+  margin: 24px 0 15px;
+}
+.tech-chapters p {
+  color: #c6c6c6;
+}
+
+@media (max-width: 700px), (max-height: 500px) and (max-width: 950px) {
+  .engineering-grid {
+    display: block;
+  }
+  .engineering figure {
+    margin: 0 calc(-1 * var(--pad));
+    height: auto;
+    aspect-ratio: 1.2;
+  }
+  .engineering figure img {
+    height: 100%;
+  }
+  .engineering-caption {
+    padding-top: 16px;
+  }
+  .chapter-head h3 {
+    font-size: 27px;
+  }
+  .engineering-caption p {
+    font-size: 16px;
+    color: #d4d4d4;
+    margin-top: 12px;
+  }
+  .technical-narrative {
+    display: block;
+  }
+  .tech-chapters {
+    padding: 0;
+  }
+  .tech-chapters article {
+    display: block;
+    min-height: 0;
+    padding: 0 var(--pad) 60px;
+    border: 0;
+  }
+  .tech-chapters figure {
+    position: relative;
+    margin: 0 calc(-1 * var(--pad)) 25px;
+  }
+  .tech-chapters figure img {
+    width: 100%;
+    height: 55svh;
+    max-height: 450px;
+    object-fit: cover;
+  }
+  .tech-expand {
+    padding: 52px var(--pad) 20px;
+    font-size: 12px;
+    letter-spacing: 0.09em;
+  }
+  .tech-chapters h2 {
+    margin: 12px 0;
+  }
+}
+.technology-title {
+  display: grid;
+  grid-template-columns: var(--columns);
+  align-items: end;
+  column-gap: var(--rail);
+  background: var(--carbon);
+  color: white;
+  padding-block: 5.5vw 4vw;
+}
+.technology-title .eyebrow {
+  grid-column: 1/-1;
+  color: #bcc0c2;
+  margin-bottom: 22px;
+}
+.technology-title h1 {
+  grid-column: 1/10;
+  font-size: clamp(50px, 5.7vw, 125px);
+}
+.technology-title > p {
+  grid-column: 10/-1;
+  color: #d7d8d9;
+  padding-bottom: 0.35em;
+  max-width: 25ch;
+}
+.tech-photo,
+.engineering-photo {
+  grid-template: 100%/100%;
+}
+.engineering .section-heading {
+  align-items: center;
+}
+.engineering figure {
+  height: clamp(390px, 40vw, 780px);
+}
+.engineering-list button {
+  color: #b7babc;
+}
+.engineering-list button:hover {
+  color: white;
+}
+.engineering-list .active svg {
+  color: #ff3759;
+}
+.tech-sticky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#0007, transparent 22%);
+  z-index: 1;
+}
+.chapter-picker button:after {
+  background: #fffa;
+}
+.chapter-picker .selection-line {
+  background: var(--red);
+}
+.tech-chapters article {
+  padding-block: 58px;
+  min-height: calc(95svh - var(--nav));
+}
+.tech-chapters .eyebrow {
+  color: #d9dbdf;
+}
+.tech-chapters figure img {
+  object-position: 50% 63%;
+}
+@media (max-width: 900px) {
+  .technology-title {
+    display: block;
+    padding-block: 40px;
+  }
+  .technology-title h1 {
+    font-size: var(--display);
+    margin-bottom: 15px;
+  }
+  .technology-title p {
+    max-width: none;
+  }
+}
+@media (max-width: 700px), (max-height: 500px) and (max-width: 950px) {
+  .engineering figure {
+    height: auto;
+    aspect-ratio: 1.25;
+  }
+  .engineering .section-heading {
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .engineering .section-heading a {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+  }
+  .tech-chapters article {
+    padding: 0 var(--pad) 56px;
+    min-height: 0;
+  }
+  .tech-chapters article:nth-child(even) figure {
+    margin-left: 0;
+  }
+  .tech-chapters article:nth-child(even) figure img {
+    height: auto;
+    aspect-ratio: 1.2;
+  }
+}

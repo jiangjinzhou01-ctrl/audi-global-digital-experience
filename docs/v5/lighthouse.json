@@ -1,0 +1,110 @@
+[
+  {
+    "url": "http://localhost:3000/en/",
+    "preset": "desktop",
+    "version": "13.9.1",
+    "throttling": "simulate",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCPms": 493,
+    "CLS": 0,
+    "TBTms": 0,
+    "FCPms": 427,
+    "bytes": 287037
+  },
+  {
+    "url": "http://localhost:3000/zh-CN/configure/",
+    "preset": "desktop",
+    "version": "13.9.1",
+    "throttling": "simulate",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCPms": 461,
+    "CLS": 0,
+    "TBTms": 0,
+    "FCPms": 254,
+    "bytes": 280453
+  },
+  {
+    "url": "http://localhost:3000/en/models/",
+    "preset": "mobile",
+    "version": "13.9.1",
+    "throttling": "simulate",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCPms": 1682,
+    "CLS": 0,
+    "TBTms": 2,
+    "FCPms": 907,
+    "bytes": 200429
+  },
+  {
+    "url": "http://localhost:3000/en/technology/",
+    "preset": "mobile",
+    "version": "13.9.1",
+    "throttling": "simulate",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCPms": 2495,
+    "CLS": 0,
+    "TBTms": 0,
+    "FCPms": 913,
+    "bytes": 730189
+  },
+  {
+    "url": "http://localhost:3000/zh-CN/configure/",
+    "preset": "mobile",
+    "version": "13.9.1",
+    "throttling": "simulate",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCPms": 2046,
+    "CLS": 0,
+    "TBTms": 6.5,
+    "FCPms": 917,
+    "bytes": 280453
+  },
+  {
+    "url": "http://localhost:3000/zh-CN/",
+    "preset": "mobile",
+    "version": "13.9.1",
+    "throttling": "simulate",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCPms": 1928,
+    "CLS": 0,
+    "TBTms": 61,
+    "FCPms": 908,
+    "bytes": 287228
+  }
+]

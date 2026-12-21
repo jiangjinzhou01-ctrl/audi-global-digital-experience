@@ -3,7 +3,7 @@ import { link } from "./routes";
 import { tr, locale } from "./i18n";
 import { useEffect, useState } from "react";
 import { asset, disclaimer } from "./data";
-import { Eyebrow } from "./ui";
+import { Eyebrow, Photo } from "./ui";
 type Credit = {
   file: string;
   title: string;
@@ -39,6 +39,14 @@ export function Credits() {
   );
   return (
     <section ref={revealCopy} className="info-page section-pad">
+      <figure className="folio">
+        <Photo
+          priority
+          file="detail-surfacing.webp"
+          alt={tr("RS e-tron GT performance · rear bodywork")}
+          sizes="35vw"
+        />
+      </figure>
       <Eyebrow>{tr("Colophon")}</Eyebrow>
       <h1>{tr("Photography credits.")}</h1>
       <p className="lead">
@@ -62,6 +70,12 @@ export function Credits() {
               <small>{rs[0].author}</small>
             </summary>
             <div className="credit-detail">
+              <img
+                className="credit-photo"
+                loading="lazy"
+                alt=""
+                src={asset(rs[0].file)}
+              />
               <p>
                 <a href={rs[0].source} target="_blank" rel="noreferrer">
                   {tr("Original photograph")}
@@ -130,6 +144,14 @@ export function Credits() {
 export function About() {
   return (
     <section ref={revealCopy} className="info-page section-pad">
+      <figure className="folio">
+        <Photo
+          priority
+          file="concept-wheel.webp"
+          alt={tr("Concept C · wheel detail")}
+          sizes="35vw"
+        />
+      </figure>
       <Eyebrow>{tr("About this project")}</Eyebrow>
       <h1>
         {tr("An independent")}

@@ -33,7 +33,11 @@ export function Technology() {
   }, [phone]);
   return (
     <>
-      <section ref={revealCopy} className="technology-title section-pad">
+      <section
+        ref={revealCopy}
+        className="technology-title section-pad"
+        data-tone="dark"
+      >
         <Eyebrow>{tr("Technology")}</Eyebrow>
         <h1>{tr("Inside the engineering.")}</h1>
         <p>{tr("Six perspectives on how an Audi works.")}</p>

@@ -16,6 +16,7 @@ export function current() {
     .split("/")
     .slice(1)
     .join("/")
+    .replace(/(^|\/)index\.html$/, "")
     .replace(/\/$/, "");
 }
 export function link(route: string) {

@@ -1,3 +1,4 @@
+import { reader, escape as esc } from "./reader.mjs";
 import { createServer } from "vite";
 import { mkdir, readFile, writeFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -10,6 +11,7 @@ const server = await createServer({
 try {
   const { routes, meta } = await server.ssrLoadModule("/src/catalog.ts");
   const { production, pathFor } = await server.ssrLoadModule("/src/routes.ts");
+  const { editions } = await server.ssrLoadModule("/src/editions.ts");
   const { figures } = await server.ssrLoadModule("/src/specs.ts");
   const { toChinese } = await server.ssrLoadModule("/src/i18n.ts");
   const { cars, subjects, disclaimer, carPhoto } =
@@ -63,12 +65,28 @@ try {
     "/* initial-route */",
     hints,
   );
-  await writeFile("dist/index.html", template);
-  const esc = (s) =>
-    s
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll('"', "&quot;");
+  const chooser =
+    '<main class="reader"><h1>Audi — Beyond Form V5</h1><nav><a lang="zh-CN" href="zh-CN/">简体中文</a><a href="en/">English</a></nav><p>' +
+    esc(disclaimer) +
+    "</p></main>";
+  await writeFile(
+    "dist/index.html",
+    template.replace(
+      '<div id="root"></div>',
+      '<div id="root">' + chooser + "</div>",
+    ),
+  );
+  await writeFile(
+    "dist/robots.txt",
+    "User-agent: *\nAllow: /\nSitemap: " + production + "sitemap.xml\n",
+  );
+  const site = new URL(production).pathname;
+  // Pages serves this file at arbitrary depths. Use one self-contained
+  // bilingual document, including usable production links without JavaScript.
+  await writeFile(
+    "dist/404.html",
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 | Audi — Beyond Form V5</title><style>body{margin:0;background:#101214;color:white;font:18px system-ui}main{padding:12svh 7vw}h1{font:300 clamp(80px,18vw,350px)/1 system-ui;margin:0 0 4vh;letter-spacing:-.06em}p{color:#d0d3d6}nav{display:flex;gap:3em;margin-top:10vh}a{color:inherit;text-underline-offset:8px;padding:12px 0}a:hover{color:#ff5d77}</style></head><body><main>Audi — Beyond Form<h1>404</h1><p>Page not found. <span lang="zh-CN">未找到页面。</span></p><nav><a lang="zh-CN" href="${site}zh-CN/">返回首页 →</a><a href="${site}en/">Home →</a></nav></main><script>if(!location.pathname.startsWith(${JSON.stringify(site)}))for(const a of document.links)a.href=a.lang==="zh-CN"?"/zh-CN/":"/en/"</script></body></html>`,
+  );
   const sitemap = [];
   const languages = ["en", "zh-CN"];
   for (const lang of languages)
@@ -79,8 +97,6 @@ try {
         route,
         lang,
       );
-      const car = cars.find((c) => "models/" + c.id === route);
-      const data = car && figures[car.id];
       const alternates = languages
         .map(
           (l) =>
@@ -92,53 +108,19 @@ try {
             '"/>',
         )
         .join("");
-      const nav = routes
-        .map(
-          (r) =>
-            '<a href="' +
-            pathFor(lang, r) +
-            '">' +
-            esc(meta(r, lang).heading) +
-            "</a>",
-        )
-        .join(" · ");
-      const article = [
-        '<main class="reader"><h1>' +
-          esc(heading) +
-          "</h1><p>" +
-          esc(description) +
-          "</p>",
-        car ? "<p>" + esc(t(car.detail)) + "</p>" : "",
-        data
-          ? "<p>" +
-            esc(data.version) +
-            " · DE · " +
-            data.date +
-            " · " +
-            data.power +
-            ' kW · <a href="' +
-            esc(data.source) +
-            '">Audi PDF</a></p>'
-          : "",
-        route === "technology"
-          ? subjects
-              .map(
-                (s) =>
-                  "<h2>" +
-                  esc(t(s.title)) +
-                  "</h2><p>" +
-                  esc(t(s.body)) +
-                  "</p>",
-              )
-              .join("")
-          : "",
-        route === "credits"
-          ? '<a href="media/credits.json">' +
-            esc(t("Photography credits")) +
-            "</a>"
-          : "",
-        "<nav>" + nav + "</nav><p>" + esc(t(disclaimer)) + "</p></main>",
-      ].join("");
+      const article = reader({
+        route,
+        lang,
+        meta,
+        routes,
+        pathFor,
+        cars,
+        figures,
+        subjects,
+        editions,
+        disclaimer,
+        t,
+      });
       const html = template
         .replace(
           '<html lang="en">',
@@ -163,6 +145,10 @@ try {
             url +
             '"/>' +
             alternates +
+            '<link rel="alternate" hreflang="x-default" href="' +
+            production +
+            pathFor("en", route) +
+            '"/>' +
             Object.entries({
               title,
               description,
@@ -226,6 +212,7 @@ const credits = JSON.parse(await readFile("dist/media/credits.json", "utf8"));
 const { stat } = await import("node:fs/promises");
 for (const file of [
   ...new Set(credits.map((c) => c.file)),
+  "pavilion.webp",
   ...["studio_small_08", "potsdamer_platz", "shanghai_bund"].map(
     (id) => "light/" + id + ".hdr",
   ),

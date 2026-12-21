@@ -2,6 +2,7 @@ import { Collect } from "./collection";
 import { DataTable } from "./Compare";
 import { tr } from "./i18n";
 import { asset, cars, carPhoto, link, technicalSource } from "./data";
+import { figures } from "./specs";
 import { Stats } from "./Stats";
 import { lens, revealCopy } from "./motion";
 import { Eyebrow, Icon, Btn, Photo } from "./ui";
@@ -58,6 +59,7 @@ const albums: Record<string, { file: string; caption: string }[]> = {
 export function ModelDetail({ id }: { id: string }) {
   const car = cars.find((c) => c.id === id);
   if (!car) return <NotFound />;
+  const spec = figures[id];
   const related = cars
     .filter(
       (c) => c.id !== id && (c.shape === car.shape || c.power === car.power),
@@ -82,6 +84,11 @@ export function ModelDetail({ id }: { id: string }) {
           <span>/</span> {tr(car.name)}
         </a>
         <div ref={lens} className="model-layout">
+          {!concept && (
+            <span className="imprint" aria-hidden="true">
+              {car.family === "RS" ? "RS" : id.toUpperCase()}
+            </span>
+          )}
           <div ref={revealCopy}>
             <Eyebrow sport={isRS}>
               {tr(concept ? "Design study" : car.shape + " / " + car.power)}
@@ -127,14 +134,57 @@ export function ModelDetail({ id }: { id: string }) {
                 "compact/" + carPhoto(car).replace(".webp", "-960.avif"),
               )}
             />
-            <Photo file={carPhoto(car)} alt={tr(car.caption)} priority />
+            <Photo
+              file={carPhoto(car)}
+              alt={tr(car.caption)}
+              priority
+              sizes="(max-width:900px) 92vw, 55vw"
+            />
           </picture>
         </div>
-        <Collect car={car} />
+        <div className="model-base">
+          <Collect car={car} />
+          <button
+            type="button"
+            className="profile-jump"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("profile")?.focus();
+            }}
+          >
+            {tr("Model profile")} <Icon name="scroll" size={16} />
+          </button>
+        </div>
       </section>
       {isRS && <Stats />}
-      <section className="editorial-intro section-pad">
-        <Eyebrow>{tr(concept ? "Design philosophy" : "Model profile")}</Eyebrow>
+      <section
+        id="profile"
+        tabIndex={-1}
+        className="editorial-intro section-pad"
+      >
+        <div className="profile-key">
+          <Eyebrow>
+            {tr(concept ? "Design philosophy" : "Model profile")}
+          </Eyebrow>
+          {spec ? (
+            <>
+              <strong>
+                {spec.electric?.range ?? spec.wheelbase}{" "}
+                <small>{spec.electric ? "km" : "mm"}</small>
+              </strong>
+              <span>
+                {tr(
+                  spec.electric
+                    ? "Combined range · WLTP"
+                    : "Wheelbase at full load",
+                )}
+              </span>
+              <small>{spec.version} · DE</small>
+            </>
+          ) : (
+            <strong>2025</strong>
+          )}
+        </div>
         <div ref={revealCopy}>
           <h2>
             {tr(
@@ -142,7 +192,14 @@ export function ModelDetail({ id }: { id: string }) {
                 ? "A new point of view."
                 : isRS
                   ? "The electric grand tourer."
-                  : car.name + " in detail.",
+                  : (
+                      {
+                        a5: "The roofline of a coupé.",
+                        a6: "A line across the rear.",
+                        q5: "A higher eye point.",
+                        q6: "Space between the axles.",
+                      } as Record<string, string>
+                    )[id],
             )}
           </h2>
           <p>{tr(car.detail)}</p>
@@ -167,6 +224,11 @@ export function ModelDetail({ id }: { id: string }) {
         <span className="metadata">{tr("Related models")}</span>
         {related.map((m) => (
           <a href={link("models/" + m.id)} key={m.id}>
+            <Photo
+              file={m.id === "concept-c" ? "concept-c-cut.webp" : carPhoto(m)}
+              sizes="160px"
+              alt=""
+            />
             {tr(m.name)}
             <Icon name="forward" size={23} />
           </a>
@@ -230,17 +292,31 @@ export function Sport() {
 export function Electric() {
   return (
     <>
-      <section className="electric-intro section-pad">
+      <section className="electric-intro section-pad" data-tone="dark">
         <div ref={revealCopy}>
           <Eyebrow>{tr("Audi electric")}</Eyebrow>
           <h1>{tr("Electric by design.")}</h1>
           <p>{tr("Two interpretations of electric mobility.")}</p>
         </div>
-        <Photo file={carPhoto(cars[3])} alt={tr("Audi Q6 e-tron")} priority />
+        <figure ref={lens}>
+          <Photo
+            file="cockpit.webp"
+            alt={tr("Q6 e-tron · panoramic display")}
+            sizes="100vw"
+            priority
+          />
+        </figure>
       </section>
       <section className="electric-models section-pad">
         {[cars[3], cars[4]].map((c) => (
           <article ref={revealCopy} key={c.id}>
+            <figure ref={lens}>
+              <Photo
+                file={carPhoto(c)}
+                alt={tr(c.name)}
+                sizes="(max-width:700px) 91vw, 42vw"
+              />
+            </figure>
             <span className="metadata">
               {tr(c.shape)}
               {tr(" / Electric")}
@@ -279,7 +355,7 @@ export function Electric() {
 export function Discover() {
   return (
     <>
-      <section className="design-intro section-pad">
+      <section className="design-intro section-pad" data-tone="dark">
         <Eyebrow>{tr("Audi design / Concept study")}</Eyebrow>
         <div ref={revealCopy}>
           <h1>{tr("The Radical Next.")}</h1>
@@ -292,10 +368,10 @@ export function Discover() {
       </section>
       <figure ref={lens} className="design-cover">
         <Photo
-          file="concept-c.webp"
+          file="concept-architecture.webp"
           priority
           sizes="100vw"
-          alt={tr("Silver Audi Concept C in the Munich exhibition pavilion")}
+          alt={tr("Concept C · vertical frame")}
         />
       </figure>
       <section className="editorial-intro section-pad">
@@ -330,7 +406,8 @@ export function Discover() {
 }
 export function NotFound() {
   return (
-    <section className="section-pad not-found">
+    <section className="section-pad not-found" data-tone="dark">
+      <Photo file="sport-crest.webp" alt="" sizes="100vw" priority />
       <Eyebrow>404</Eyebrow>
       <h1>{tr("Page not found.")}</h1>
       <Btn to="">{tr("Return to Audi")}</Btn>

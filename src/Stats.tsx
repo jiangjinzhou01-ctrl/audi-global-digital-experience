@@ -1,58 +1,36 @@
 import { counter } from "./counter";
 import { useLayoutEffect, useRef, useState } from "react";
 import { tr, locale } from "./i18n";
-import { clamp, play, ramp, reduceMotion, track, revealCopy } from "./motion";
+import {
+  clamp,
+  onFrame,
+  play,
+  ramp,
+  reduceMotion,
+  track,
+  revealCopy,
+} from "./motion";
 import { photoProps } from "./photography";
 import { Eyebrow } from "./ui";
 
-const editions = [
-  {
-    model: "RS e-tron GT performance",
-    plate: "detail-taillight.webp",
-    facts: [
-      ["680", "kW", "Peak power with launch control"],
-      ["2.5", "s", "Acceleration 0–100 km/h"],
-      ["800", "V", "Electrical architecture"],
-      ["4", "wheels", "All-wheel drive"],
-    ],
-  },
-  {
-    model: "Audi Q6 e-tron",
-    plate: "cockpit.webp",
-    facts: [
-      ["PPE", "", "Electric architecture"],
-      ["SUV", "", "Body style"],
-      ["Electric", "", "Powertrain"],
-      ["Q6", "", "Model series"],
-    ],
-  },
-  {
-    model: "Audi Concept C",
-    plate: "concept-fin.webp",
-    facts: [
-      ["Roadster", "", "Body style"],
-      ["Electric", "", "Powertrain"],
-      ["2", "", "Seats"],
-      ["2025", "", "Design study"],
-    ],
-  },
-] as const;
-
+import { editions } from "./editions";
 const duration = 1850;
 const stagger = 140;
 
 export function Stats({ story = 0 }: { story?: number }) {
   const { model, plate, facts } = editions[story];
+  const lang = locale();
   const stage = useRef<HTMLElement>(null);
-  const seen = useRef(new Set<number>());
+  const seen = useRef(new Set<number>(history.state?.measurements ?? []));
   const [near, prime] = useState(false);
   useLayoutEffect(() => {
     const el = stage.current!;
+    const entry = history.state?.audiEntry;
     const group = el.querySelector<HTMLElement>(".figures")!;
     const meters = [...group.querySelectorAll<HTMLElement>("[data-count]")].map(
       (node, i) => ({
         node,
-        format: counter(facts[i][0]),
+        format: counter(facts[i][0], locale()),
         offset: i * stagger,
       }),
     );
@@ -63,6 +41,11 @@ export function Stats({ story = 0 }: { story?: number }) {
       stopTimer?.();
       started = true;
       seen.current.add(story);
+      if (history.state?.audiEntry === entry)
+        history.replaceState(
+          { ...history.state, measurements: [...seen.current] },
+          "",
+        );
       el.dataset.phase = "complete";
       meters.forEach(({ node, format }) => {
         if (format) node.textContent = format(1);
@@ -94,12 +77,23 @@ export function Stats({ story = 0 }: { story?: number }) {
         if (format) node.textContent = format(0);
       });
     }
+    // A jump past the entire section may never trigger intersection.
+    const unwatch = started
+      ? undefined
+      : onFrame(() => {
+          if (started || group.getBoundingClientRect().bottom <= 0)
+            return () => {
+              unwatch?.();
+              if (!started) finish();
+            };
+        });
     const stop = track(
       el,
       ({ height, reduced }) => {
         const box = el.getBoundingClientRect();
         const row = group.getBoundingClientRect();
         const distance = height - row.top;
+        const passed = row.bottom <= 0;
         const cue =
           row.bottom > 0 &&
           distance > Math.min(row.height * 0.36, height * 0.17);
@@ -113,20 +107,21 @@ export function Stats({ story = 0 }: { story?: number }) {
             loaded = true;
             prime(true);
           }
-          if (reduced && !seen.current.has(story)) finish();
+          if ((reduced || passed) && !seen.current.has(story)) finish();
           else if (!started && cue) run();
           el.style.setProperty("--pan", ((pan - 0.5) * 19).toFixed(2) + "%");
           el.style.setProperty("--iris", ((1 - open) * 22).toFixed(2) + "%");
           el.style.setProperty("--exposure", (0.3 + 0.7 * open).toFixed(3));
         };
       },
-      "120px",
+      "240px",
     );
     return () => {
+      unwatch?.();
       stop();
       stopTimer?.();
     };
-  }, [story]);
+  }, [story, lang]);
 
   return (
     <section
@@ -138,6 +133,13 @@ export function Stats({ story = 0 }: { story?: number }) {
     >
       <div ref={revealCopy} className="readout" key={model}>
         <Eyebrow sport={story === 0}>{tr(model)}</Eyebrow>
+        <h2>
+          {tr(
+            ["Precision in motion.", "Electric architecture", "Concept C"][
+              story
+            ],
+          )}
+        </h2>
         <div className="figures">
           {facts.map(([value, unit, label], i) => (
             <div

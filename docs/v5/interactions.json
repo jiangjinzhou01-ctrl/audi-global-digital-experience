@@ -1,0 +1,48 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "lang": "en",
+    "browser": "156.0.8078.79",
+    "metrics": [
+      {
+        "name": "CLS",
+        "value": 0,
+        "rating": "good"
+      },
+      {
+        "name": "LCP",
+        "value": 484,
+        "rating": "good"
+      },
+      {
+        "name": "INP",
+        "value": 144,
+        "rating": "good"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "lang": "zh-CN",
+    "browser": "156.0.8078.79",
+    "metrics": [
+      {
+        "name": "CLS",
+        "value": 0,
+        "rating": "good"
+      },
+      {
+        "name": "LCP",
+        "value": 396,
+        "rating": "good"
+      },
+      {
+        "name": "INP",
+        "value": 64,
+        "rating": "good"
+      }
+    ]
+  }
+]

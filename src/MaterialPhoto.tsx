@@ -7,7 +7,11 @@ type Frame = { file: string; alt: string };
 type Layers = { current: Frame | null; previous: Frame | null };
 const photo = (file: string) => asset("config/" + file + ".webp");
 
-export function MaterialPhoto({ file, alt, eager = false }: Frame & { eager?: boolean }) {
+export function MaterialPhoto({
+  file,
+  alt,
+  eager = false,
+}: Frame & { eager?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(eager);
   const [layers, setLayers] = useState<Layers>({
@@ -19,6 +23,10 @@ export function MaterialPhoto({ file, alt, eager = false }: Frame & { eager?: bo
 
   useEffect(() => {
     if (eager) return;
+    if (!window.IntersectionObserver) {
+      setVisible(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -54,7 +62,11 @@ export function MaterialPhoto({ file, alt, eager = false }: Frame & { eager?: bo
       setFailed("");
       setLayers((old) => ({
         current: { file, alt },
-        previous: reduceMotion() ? null : old.current?.file === file ? old.previous : old.current,
+        previous: reduceMotion()
+          ? null
+          : old.current?.file === file
+            ? old.previous
+            : old.current,
       }));
     };
     image.src = photo(file);
@@ -77,7 +89,9 @@ export function MaterialPhoto({ file, alt, eager = false }: Frame & { eager?: bo
             <img
               key={frame.file}
               src={photo(frame.file)}
-              fetchPriority={eager && frame === layers.current ? "high" : undefined}
+              fetchPriority={
+                eager && frame === layers.current ? "high" : undefined
+              }
               className={
                 frame === layers.current ? "material-current" : undefined
               }

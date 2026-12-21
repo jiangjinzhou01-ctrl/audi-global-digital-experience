@@ -6,7 +6,15 @@ import { Rings, Icon, Photo, useDialog } from "./ui";
 import { PhotoSwap } from "./PhotoSwap";
 import { onFrame, reduceMotion } from "./motion";
 type Panel = "models" | "menu" | "search" | "region";
-function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
+function PanelContent({
+  type,
+  route,
+  onClose,
+}: {
+  type: Panel;
+  route: string;
+  onClose: () => void;
+}) {
   const { ref, dismiss } = useDialog(onClose),
     [query, setQuery] = useState(""),
     [hover, setHover] = useState(0);
@@ -101,7 +109,12 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
           <div className="menu-grid">
             <nav aria-label={tr("Full navigation")}>
               {sections.map((s) => (
-                <a key={s.route} href={link(s.route)} onClick={dismiss}>
+                <a
+                  key={s.route}
+                  href={link(s.route)}
+                  aria-current={route === s.route ? "page" : undefined}
+                  onClick={dismiss}
+                >
                   {tr(s.name)}
                   <Icon name="forward" size={22} />
                 </a>
@@ -117,6 +130,13 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
               <a className="mini-link" href={link("about")} onClick={dismiss}>
                 {tr("About this design study")}
               </a>
+            </div>
+            <div className="menu-art">
+              <Photo
+                file="detail-headlight.webp"
+                alt={tr("RS e-tron GT performance · headlamp")}
+                sizes="34vw"
+              />
             </div>
           </div>
         )}
@@ -214,20 +234,27 @@ function PanelContent({ type, onClose }: { type: Panel; onClose: () => void }) {
 export function Header({ route }: { route: string }) {
   const [open, setOpen] = useState<Panel | null>(null),
     [dark, setDark] = useState(false),
+    [compact, setCompact] = useState(false),
     [atTop, setAtTop] = useState(true);
   useEffect(() => {
     setOpen(null);
-    const stop = onFrame(() => {
+    let last = window.scrollY;
+    const stop = onFrame(({ reduced }) => {
       const top = scrollY < 12;
+      const y = window.scrollY;
+      const shrink = !reduced && y > 135;
       const onDark = Array.from(
         document.querySelectorAll('[data-tone="dark"]'),
       ).some((el) => {
         const r = el.getBoundingClientRect();
-        return r.top <= 34 && r.bottom > 34;
+        return r.top <= (top ? 110 : 34) && r.bottom > 34;
       });
       return () => {
+        if (!shrink || last - y > 6) setCompact(false);
+        else if (y - last > 6) setCompact(true);
+        if (Math.abs(y - last) > 6) last = y;
         setAtTop(top);
-        setDark(!top && onDark);
+        setDark(onDark);
       };
     });
     const region = () => setOpen("region");
@@ -240,6 +267,7 @@ export function Header({ route }: { route: string }) {
   return (
     <>
       <header
+        data-compact={compact || undefined}
         data-cover={(route === "" && atTop) || undefined}
         className={"header " + (dark ? "header-dark" : "")}
       >
@@ -255,6 +283,7 @@ export function Header({ route }: { route: string }) {
           <nav className="topnav" aria-label={tr("Main navigation")}>
             <button
               aria-haspopup="dialog"
+              aria-expanded={open === "models"}
               onClick={() => setOpen("models")}
               className={route.startsWith("models") ? "selected" : ""}
             >
@@ -263,6 +292,7 @@ export function Header({ route }: { route: string }) {
             {sections.slice(1, 5).map((s) => (
               <a
                 key={s.route}
+                aria-current={route === s.route ? "page" : undefined}
                 className={route === s.route ? "selected" : ""}
                 href={link(s.route)}
               >
@@ -284,6 +314,8 @@ export function Header({ route }: { route: string }) {
             <button
               className="icon-button"
               aria-label={tr("Search")}
+              aria-haspopup="dialog"
+              aria-expanded={open === "search"}
               onClick={() => setOpen("search")}
             >
               <Icon name="search" size={22} />
@@ -292,6 +324,8 @@ export function Header({ route }: { route: string }) {
             <button
               className="icon-button"
               aria-label={tr("Open menu")}
+              aria-haspopup="dialog"
+              aria-expanded={open === "menu"}
               onClick={() => setOpen("menu")}
             >
               <Icon name="menu" size={24} />
@@ -299,7 +333,9 @@ export function Header({ route }: { route: string }) {
           </div>
         </div>
       </header>
-      {open && <PanelContent type={open} onClose={() => setOpen(null)} />}
+      {open && (
+        <PanelContent route={route} type={open} onClose={() => setOpen(null)} />
+      )}
     </>
   );
 }
@@ -308,8 +344,13 @@ export function Footer() {
   return (
     <footer data-tone="dark">
       <div className="foot-top">
-        <a className="brand" href={link("")} aria-label={tr("Audi home")}>
+        <a
+          className="brand"
+          href={link("")}
+          aria-label={"Beyond Form · " + tr("Audi home")}
+        >
           <Rings />
+          <span>Beyond Form</span>
         </a>
         <button
           className="plain-link"

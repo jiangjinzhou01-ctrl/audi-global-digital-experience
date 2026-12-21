@@ -1,4 +1,6 @@
-# Beyond Form · 滚动叙事
+# V4 存档 · 滚动叙事
+
+V5 的镜头、取景与验收记录见 [设计系统](DESIGN.md) 和 [V5 验收](docs/v5/README.md)。以下截图与数字保留作历史对照。
 
 2026-12-12 · [中文体验](https://jiangjinzhou01-ctrl.github.io/audi-global-digital-experience/zh-CN/) · [变更及车型数据](V4-CHANGES.md) · [部署和回滚](README.md#回滚)
 

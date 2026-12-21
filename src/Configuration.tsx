@@ -1,3 +1,4 @@
+import "./configuration.css";
 import { revealCopy, lens } from "./motion";
 import { link } from "./routes";
 import { asset } from "./data";
@@ -113,10 +114,14 @@ export default function Configuration({ page = true }: { page?: boolean }) {
         </div>
         <div className="config-controls">
           <span className="metadata">{tr("Photographic material study")}</span>
-          <h3 aria-level={page ? 2 : undefined}>
-            {tr("RS e-tron GT")}
-            <br />
-            {tr(" performance")}
+          <h3
+            className="finish-name"
+            aria-live="polite"
+            aria-level={page ? 2 : undefined}
+          >
+            <span key={tab + active} data-motion>
+              {tr(finishLabel(build, tab))}
+            </span>
           </h3>
           <div className="option-tabs">
             {materials.map((t) => (
@@ -166,11 +171,6 @@ export default function Configuration({ page = true }: { page?: boolean }) {
               </button>
             ))}
           </div>
-          <p aria-live="polite" className="finish-name">
-            <span key={tab + active} data-motion>
-              {tr(finishLabel(build, tab))}
-            </span>
-          </p>
           <button
             className="summary-trigger"
             aria-expanded={summary}

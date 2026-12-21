@@ -1,8 +1,8 @@
 :root {
-  --motion-press: 100ms;
+  --motion-press: 130ms;
   --motion-control: 180ms;
   --motion-panel: 240ms;
-  --motion-media: 300ms;
+  --motion-media: 420ms;
 }
 
 :where(button, summary, a, select, input) {
@@ -114,7 +114,7 @@
 }
 .route-progress {
   position: fixed;
-  z-index: 21;
+  z-index: var(--z-feedback);
   top: 0;
   left: 0;
   width: 32%;
@@ -213,7 +213,8 @@ dialog[open][data-closing]::backdrop {
   }
   to {
     opacity: 0;
-    transform: translateY(calc(var(--dialog-offset) * 0.65)) scale(var(--dialog-scale, 1));
+    transform: translateY(calc(var(--dialog-offset) * 0.65))
+      scale(var(--dialog-scale, 1));
   }
 }
 @keyframes backdrop-in {
@@ -320,7 +321,9 @@ dialog[open][data-closing]::backdrop {
   width: calc(var(--length) * 1px);
   border-radius: var(--radius-control);
   transform: translateX(var(--start));
-  transition: transform 320ms var(--ease), width 320ms var(--ease);
+  transition:
+    transform 320ms var(--ease),
+    width 320ms var(--ease);
 }
 :is(.poster-pager, .feature-bars) .selection-line {
   bottom: calc(50% - 1px);
@@ -462,5 +465,40 @@ dialog[open][data-closing]::backdrop {
   }
   :where(button, summary, a):active {
     scale: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-transfer="collection"] .showroom-photo [data-frame="current"] img,
+  html[data-transfer] .model-layout img,
+  html[data-transfer="cover"]
+    :is(.hero-media, .poster-art)
+    [data-frame="current"]
+    img {
+    view-transition-name: automobile;
+  }
+  ::view-transition-group(automobile) {
+    animation-duration: 0.52s;
+    animation-timing-function: var(--glide);
+  }
+  ::view-transition-old(automobile),
+  ::view-transition-new(automobile) {
+    height: 100%;
+    object-fit: contain;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-transfer="engineering"] .engineering h2,
+  html[data-transfer="engineering"] .technology-title h1 {
+    view-transition-name: engineering;
+  }
+  html[data-transfer="collection"] .showroom-copy h3,
+  html[data-transfer="collection"] .model-layout h1 {
+    view-transition-name: model-title;
+  }
+  ::view-transition-group(model-title),
+  ::view-transition-group(engineering) {
+    animation-duration: 0.51s;
+    animation-timing-function: var(--glide);
   }
 }
